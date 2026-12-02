@@ -282,7 +282,7 @@ const AREA = (function () {
     '> link   sensor/temporal ......... <em>OFFLINE</em>',
     '> auth   personnel-registry ...... <em>READY</em>',
     '',
-    'WARNING: 本站点状态 CRITICAL / LIMITED OPERATION',
+    'WARNING: 本站点状态 TOTAL FAILURE / SITE LOST',
     '',
     '等待人员身份核验 ……'
   ];
@@ -683,6 +683,16 @@ const AREA = (function () {
     console.log('%cTakal Underground Complex · Build 372.0.8', dim);
     console.log('%c输入 area372.help() 查看可用指令。', dim);
 
+    /* 控制台指令：仅开发者可用 */
+    if (!hasAnyGrant()) {
+      console.log('%c[锁] 控制台指令未授权。', 'color:#7e7e7a;font-family:monospace');
+      window.area372 = {
+        help: () => '未授权。',
+        whoami: () => ({ locked: true, note: '未授权' }),
+      };
+      return;
+    }
+
     window.area372 = {
       whoami: () => sess,
       help: () => {
@@ -701,7 +711,7 @@ const AREA = (function () {
         return 'ok';
       },
       status: () => {
-        console.log('%cAREA-372 · CRITICAL / LIMITED OPERATION', style);
+        console.log('%cAREA-372 · TOTAL FAILURE / SITE LOST', style);
         console.log('  许可等级  ' + sess.clearance + ' 级');
         console.log('  收容项目  19 在押 / 1 预留 / 1 已无效化');
         console.log('  封锁区域  特殊收容区、办公区外围部分走廊、M-17 支道');

@@ -7,10 +7,10 @@
     "motto": "SECURE. CONTAIN. PROTECT.",
     "slogan": "我们向下掘进，我们向上守望。",
     "sloganEn": "WE DIG DOWNWARD. WE STAND WATCH ABOVE.",
-    "statusZh": "临界 / 有限运作",
-    "statusEn": "CRITICAL / LIMITED OPERATION",
+    "statusZh": "全面失效 / 站点失控",
+    "statusEn": "TOTAL FAILURE / SITE LOST",
     "version": "REV. 20██-██",
-    "build": "372.1.26",
+    "build": "372.1.45",
     "wiki": {
       "href": "https://scp-wiki-cn.wikidot.com/",
       "zh": "SCP 总站点资料库",
