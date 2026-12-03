@@ -1,0 +1,271 @@
+{
+  "classification": "Restricted to authorized Omega-1 \"Law's Left Hand\" investigators and designated ethics oversight personnel",
+  "fileNo": "AREA-372/IS-O1/FINAL-SUBMISSION-01",
+  "submittedBy": "IS-12, incumbent Internal Security Agent, AREA-372",
+  "signature": "Original signature credentials sealed in independent evidence bag IS12-SEAL-04; personally identifying information about the compilers has been removed from this copy",
+  "forbiddenFor": ["Facility Director", "Security Chief"],
+  "deniedNote": "The principal subjects of this file include the management chain to which the currently logged-in account belongs. Under the access-isolation requirement, a management chain under investigation may not screen, review, or close original records concerning itself; this account's request for access has been refused by the system, and the refusal has been written to the audit log.",
+
+  "statement": "In my capacity as the incumbent Internal Security Agent of AREA-372, I submit this file to Omega-1 \"Law's Left Hand.\" It is neither a situation summary prepared by the Site Director's office nor a finding that asks the investigative group to accept every allegation at once. What I submit are records that can be located, re-obtained, and cross-compared, together with the contradictions between those records that ordinary negligence does not adequately explain.",
+  "request": [
+    "That Omega-1 take independent control of all investigative material connected with the Director's office;",
+    "That the evidence be preserved and the management personnel concerned be prevented from further rewriting accounts, inventory, and personnel records;",
+    "That the death of IS-07 be reopened as an independent investigation, verified together with the timelines of armory procurement, facility maintenance, and evidence destruction."
+  ],
+  "evidenceLevels": [
+    { "code": "E1", "zh": "Original records or physical items cross-corroborated by two or more independent sources", "note": "May still require authentication" },
+    { "code": "E2", "zh": "Multiple mutually consistent anomalous records, but key original material or forensic confirmation is absent", "note": "" },
+    { "code": "E3", "zh": "Single source, hearsay, anonymous statement, or a copy not yet authenticated", "note": "Investigative lead only" }
+  ],
+  "targets": [
+    { "code": "Dr.████", "role": "Site Director, AREA-372", "detail": "Holds, or has in practice exercised, approval authority over major procurement, cross-department budget adjustments, engineering changes, anomalous material transfers, and disciplinary action against high-risk personnel." },
+    { "code": "FIN-03", "role": "Finance Director", "detail": "Responsible for payments, cost-center transfers, vendor settlement, and part of the payroll and supply budget reporting." },
+    { "code": "PR-11", "role": "Procurement Director", "detail": "Responsible for vendor admission, tender documents, contract amendments, and delivery manifests." },
+    { "code": "ARM-06", "role": "Armory Storage Supervisor", "detail": "Responsible for the registration, status marking, and issue records of weapons, ammunition, body armor, and protective equipment." },
+    { "code": "ENG-02", "role": "Deputy Head, Engineering (Complainant)", "detail": "Demoted after refusing to sign a conformity opinion for the W-17 replacement material. Listed in this file as a complainant whose records must be restored, not as an accused party." },
+    { "code": "SEC-02", "role": "Security Duty Supervisor", "detail": "Named as an investigative subject solely in respect of access control, patrol, and surveillance handling on the night of the IS-07 death; until evidence is secured, this individual should not be treated directly as the killer or as a co-conspirator." }
+  ],
+
+  "groups": [
+    { "no": "GROUP I", "code": "ARMORY", "zh": "Armory discrepancy: settled as modern equipment, while the actual inventory contains World War II firearms", "accent": "warn",
+      "body": "The audit found multiple lots of World War II service-pattern firearms and obsolete associated supplies in Armory B-2, the decommissioned equipment store, and the tactical element rotation lockers. The presence of these older firearms does not by itself establish wrongdoing: historical stock may lawfully be retained for reserve, training, or collection purposes. What is genuinely anomalous is that these items are recorded as \"modern standard tactical equipment\" on several recent issue sheets, while procurement and maintenance accounts for the same period were settled at the rates of new equipment, modern accessories, and inspection services.",
+      "bullets": [
+        "The model category stated in procurement contracts differs from the category of the physical items held in the armory lockers;",
+        "Purchase orders for new equipment show delivery completed, yet no acceptance photographs, serial-number lists, or receiving-unit sign-off matching the quantities can be found;",
+        "Status labels on obsolete stock were updated to indicate a recent inspection pass, while the corresponding testing agency's appointment records and instrument logs are incomplete;",
+        "Several firearm serial numbers appear repeatedly on issue sheets for different months, and some serial formats do not conform to the current asset registration rules;",
+        "The quantities recorded as \"sealed / decommissioned\" in the armory management system cannot be reconciled with the physical count in the storage areas;",
+        "Some tactical personnel submitted written complaints that their equipment did not match the manifest; after those complaints, the relevant issue sheets were amended to \"confirmed, no objection\"."
+      ],
+      "boundary": "This file does not determine whether a given class of obsolete weapon is necessarily unusable under all conditions. What can be confirmed is that the procurement accounts, the asset register, the delivery certificates, and the actual issue records do not form a reliable closed loop." },
+
+    { "no": "GROUP II", "code": "IS-07", "zh": "Death of former Internal Security Agent IS-07", "accent": "finale",
+      "body": "IS-07 had been responsible for preliminary verification of vendor relationships, night-shift access-control anomalies, and the closure of maintenance work orders. The surviving case register shows that the death was initially classified as \"an accident in a restricted maintenance area.\" Three mutually independent record sources, however, conflict.",
+      "bullets": [
+        "Hours before the death, IS-07's personal workstation created a joint evidence index covering armory procurement and engineering acceptance;",
+        "The access-control log shows that a temporary pass belonging to a management duty clearance was used in that area, but the original identity mapping table is later missing;",
+        "The patrol time recorded in the maintenance-area entry log does not agree with the automatic event time of the on-site system;",
+        "The initial incident summary states that \"no other personnel entered\" the area at the time, yet door-state records recovered from an independent backup show at least one access-control state change within the critical window that the summary does not explain;",
+        "The personal-effects inventory omits the evidence storage media that IS-07 was registered as carrying; the subsequent handover record does not state who received the media, when it was sealed, or whether it was copied;",
+        "The first summary of the death was reviewed by a duty supervisor with a working relationship to the procurement chain under investigation."
+      ],
+      "boundary": "There is substantial suspicion of deliberate killing subsequently packaged as an accident, sufficient to require that the case be reopened along a suspected-homicide line; the access-control contradictions alone still do not establish the perpetrator, the motive, or the source of the order." },
+
+    { "no": "GROUP III", "code": "KICKBACK", "zh": "Procurement kickbacks and vendor affiliation", "accent": "warn",
+      "body": "Several contracts name different vendors, yet their agent contacts, contact terminals, delivery signatures, or payment accounts repeat. Some vendors declare independence in their admission files while using the same administrative service address or document templates of identical format. Multiple payments were split across adjacent dates, each amount falling below certain internal thresholds that would require additional review.",
+      "bullets": [
+        "The anomalies concentrate most heavily in modern armory and protective equipment procurement, SCP-vein-572 peripheral maintenance materials, suppression equipment spares, ventilation filter consumables, medical and Class-D living supply, and post-incident emergency contracting services;",
+        "Contracts frequently carry the statuses \"delivered,\" \"accepted,\" and \"emergency surcharge,\" while warehouse, work-order, or using-department sign-off provides support of no comparable strength;",
+        "Priority verification targets: beneficial controllers, final receiving accounts, conflict-of-interest declarations, tender document metadata, contract versions, freight and tax receipts, receiving weigh tickets, bin-location records, and the access-control records of the signing officers."
+      ],
+      "boundary": "An affiliation must not be equated automatically with a kickback, and the mere existence of an invoice must not be taken as proof that goods were actually delivered." },
+
+    { "no": "GROUP IV", "code": "MAINTENANCE", "zh": "Fabricated maintenance and risk to the SCP-vein-572 suppression system", "accent": "finale",
+      "body": "The downstream equipment and monitoring loops of the core suppression system are independently designed, but some legacy upstream power distribution and switching facilities were formerly shared by several zones. The maintenance system contains numerous work orders marked \"completed\" while on-site logs show the same equipment continuing to alarm later, spares issue lists lack the corresponding serial numbers, or the technician's account shows no entry into the relevant area within the closure window.",
+      "bullets": [
+        "The same equipment carries repeated \"serviced\" records within a short period, without corresponding test curves, on-site confirmation, or spare-part serial numbers;",
+        "Work orders were closed earlier than the entry time shown in the personnel access-control record, and some were closed while the work area was under lockdown;",
+        "Spare parts already purchased on the books cannot be located in the warehouse, at the maintenance site, or in scrap-recovery records;",
+        "The risk of a shared upstream power node was recorded repeatedly, yet the rectification budget was reallocated to procurement projects lacking acceptance documentation;",
+        "Employee reports concerning maintenance defects were reclassified as \"repeated alarms / operator error,\" while the original reports remain recoverable in cache."
+      ],
+      "boundary": "Maintenance fraud has materially degraded reliability, but the specific failure path must still be established by an engineering investigation. Absent direct causal evidence, maintenance fraud must not be written as the sole cause of EC-68G or of any single incident." },
+
+    { "no": "GROUP V", "code": "RATIONS", "zh": "Budget diversion in payroll, rations, medical care, and living supply", "accent": "warn",
+      "body": "Employee wage supplements, night-shift allowances, medical supplies, filter consumables, and Class-D rations were reduced within the same period, while the budget narrative cites only \"overall cost pressure\" or \"contingency reserve.\" At the same time, several management and contracting programs increased their emergency service fees, consulting fees, and warehousing management fees.",
+      "bullets": [
+        "Foodstuffs, filter materials, disposable medical consumables, and work protective equipment show discrepancies between book issues and actual drawings;",
+        "Some supply sheets were closed as \"bulk loss\" without waste handover, damage records, or medical safety approval;",
+        "Employees reported reduced rations, increased overtime, and shortages of protective equipment in formal complaints; several of the complainants were subsequently flagged as \"insubordinate\" or \"in contact with external parties.\""
+      ],
+      "boundary": "Genuine inventory loss and operational shortage do exist; but where loss records are reused, procurement increases without goods arriving, and post-complaint disciplinary action lacks independent review, the whole of the problem can no longer be attributed to supply-chain difficulty." },
+
+    { "no": "GROUP VI", "code": "RETALIATION", "zh": "Suppression of dissent through internal security allegations", "accent": "finale",
+      "body": "Multiple employees who raised objections concerning procurement, engineering, or rations were rapidly reclassified as \"defected,\" \"absent without authorization,\" \"in contact with an external organization,\" or \"low-credibility Class-D personnel.\" In some cases no investigation record, original correspondence, independent witness, or approval chain can be found; in individual cases the disciplinary action predates the supposed investigative finding.",
+      "bullets": [
+        "After ENG-02 refused to sign the acceptance of the W-17 replacement material, ENG-02 was alleged to be \"in contact with the Chaos Insurgency,\" yet the current evidence packet provides no verifiable communications record or proof of external contact;",
+        "After the Nutrition and Supply Director, Dr.███, raised concerns about ration risk, the personnel status changed from \"under investigation\" to \"defected,\" although no departure record can be found;",
+        "After the Security Chief ██ questioned the absence of signatures on an anomalous material transfer, access permissions were suspended, and the personnel system subsequently closed the matter as \"absent without authorization.\""
+      ],
+      "boundary": "Internal security labels must rest on evidence and must not become evidence in themselves. Where an individual has in fact violated regulations, the matter should proceed through normal investigative procedure, and records unfavourable to management must not be disregarded in order to sustain a particular narrative." },
+
+    { "no": "GROUP VII", "code": "TRANSFER", "zh": "Transfer of anomaly-related material without complete authorization", "accent": "warn",
+      "body": "At least several lots of material connected with SCP-vein-572 research or suppression maintenance were registered as \"routine engineering consumables,\" \"unused samples,\" or \"scrap from decommissioned equipment,\" while their origin markings, risk classification, receiving signatures, and destination records are incomplete.",
+      "bullets": [
+        "TR-372-06: registered as a sensor component pending re-review; the transfer column shows an outbound time but lacks a receiving signature;",
+        "TR-372-11: originally classified as \"anomalous origin, unidentified,\" later changed to \"ordinary electronic component,\" with the reason-for-change field left empty;",
+        "TR-372-14: warehouse records show destroyed, but there is no corresponding destruction witness record or waste handover sheet."
+      ],
+      "boundary": "The material referred to here is not equivalent to the SCP-vein-572 vein body itself; the available material does not support the claim that the vein was removed or transferred in its entirety. Any unauthorized transfer carried out on the pretext of \"supplementary maintenance funding\" damages both the containment chain and the chain of evidence." }
+  ],
+
+  "evidence": [
+    { "code": "O1-SUBMISSION", "zh": "Submission of the investigation request to O-1 Law's Left Hand", "en": "INVESTIGATION REQUEST",
+      "fileNo": "AREA-372/O1-SUBMISSION/CASE-07", "level": "E2",
+      "summary": "Requests that an investigative unit outside the AREA-372 Site Director's chain of command independently review site maintenance funding, procurement settlement, engineering acceptance, personnel discipline, and anomalous material handover records.",
+      "bullets": [
+        "The chronological order of the W-17 wall material substitution and the reclassification of ENG-02 as \"low-credibility Class-D personnel\";",
+        "Whether equipment, materials, and services were actually delivered after maintenance funds were moved into \"emergency procurement\";",
+        "Whether undisclosed interests exist among the agent contacts and receiving accounts of several vendors and site management personnel;",
+        "Whether funds were redirected to other projects during the period in which Class-D supply, employee wages, and medical expenditure fell;",
+        "Whether anomalous items transferred without a complete approval chain have completed registration, risk assessment, and recipient sign-off."
+      ],
+      "status": "Accepted for review / evidence preservation prioritized" },
+
+    { "code": "O1-A", "zh": "Vendor linkage and suspected kickbacks", "en": "VENDOR LINKAGE / SUSPECTED KICKBACKS",
+      "fileNo": "AREA-372/O1-A/PROCUREMENT", "level": "E2",
+      "summary": "Across three consecutive financial periods, several maintenance and material contracts were undertaken by vendors of different names, yet the registration data show identical agent e-mail addresses, contact addresses of similar format, and repeatedly used receiving intermediary accounts.",
+      "bullets": [
+        "PO-372-114 Distribution component renewal: paid; the warehouse system holds only partial inbound records and no complete acceptance sheet;",
+        "PO-372-129 Ventilation isolation material: settled quantity exceeds the quantity drawn on site; the difference is unexplained;",
+        "PO-372-141 Structural repair service: payment closed, yet the engineering log still lists the corresponding area as \"awaiting repair\";",
+        "PO-372-155 Spare monitoring components: the vendor name differs from that of another contract, but the agent contact field is identical."
+      ],
+      "status": "Anomalous pattern present; personal gain not yet quantified" },
+
+    { "code": "O1-B", "zh": "False maintenance closure and repeated repair requests", "en": "FALSE MAINTENANCE CLOSURE",
+      "fileNo": "AREA-372/O1-B/MAINTENANCE", "level": "E1",
+      "summary": "The same batch of equipment failed repeatedly within a short period, yet multiple repair orders in the system are marked \"completed.\" Some closure times precede the actual arrival of engineering personnel; other work orders carry no technician signature, replacement-part serial number, or retest result.",
+      "bullets": [
+        "M-572-031 Upstream switching node fault: the system shows it repaired; the TUC-13 handover sheet still records \"awaiting compliant spare parts\";",
+        "M-372-088 Access-control controller fault: the repair order states the control module was replaced; the warehouse system holds no corresponding outbound record;",
+        "M-372-102 Environmental monitoring line repeatedly dropping: the closure note reads \"software restart completed\"; the same fault recurred on the next shift;",
+        "M-372-117 Isolation passage air-pressure reading anomaly: maintenance logged as \"no action required,\" with no risk assessment attached."
+      ],
+      "status": "Partially cross-corroborated; work orders that engineering personnel requested be left open were closed in bulk by an account holding Director's office privileges" },
+
+    { "code": "O1-C", "zh": "Transfer of anomalous material without complete authorization", "en": "UNAUTHORIZED ANOMALOUS TRANSFER",
+      "fileNo": "AREA-372/O1-C/TRANSFER", "level": "E2",
+      "summary": "Several anomalous items registered as \"non-critical research material\" were removed from the site warehouse inventory without complete principal-investigator approval, risk assessment, or bilateral receipt records. Some item numbers were subsequently changed to those of ordinary industrial parts or scrapped equipment.",
+      "bullets": [
+        "TR-372-06: registered as a sensor component pending re-review; the transfer column shows an outbound time but lacks a receiving signature;",
+        "TR-372-11: originally classified as \"anomalous origin, unidentified,\" later changed to \"ordinary electronic component,\" with the reason-for-change field left empty;",
+        "TR-372-14: warehouse records show destroyed, but there is no corresponding destruction witness record or waste handover sheet."
+      ],
+      "status": "Investigation open; the \"latent robot\" hypothesis must not be adopted directly as a finding" },
+
+    { "code": "O1-D", "zh": "Payroll and personnel supply budget diversion", "en": "PAYROLL / SUPPLY BUDGET DIVERSION",
+      "fileNo": "AREA-372/O1-D/PERSONNEL-FUNDS", "level": "E2",
+      "summary": "Within the same period, the net wages of some employees, night-shift compensation, and the daily supply of Class-D personnel were all reduced; management explained this as \"across-the-board economizing under facility criticality.\" The financial ledger, however, shows part of the savings moved into \"emergency services\" and \"administrative consulting\" items that carry no complete proof of delivery.",
+      "bullets": [
+        "The scheduling system still retains overtime hours, yet the corresponding compensation was deleted from wage statements or converted to \"time off in lieu\";",
+        "The medical zone register contains multiple assessments related to fatigue, dehydration, or insufficient supply, while the procurement summary marks several basic supply items as \"satisfied\";",
+        "Two different versions of the Class-D supply sheet exist: the field execution version is lower than the version archived in the Director's office, and no formal risk assessment is attached;",
+        "One \"personnel support services\" payment lacks a service list and acceptance signature, and its amount corresponds approximately to the supply budget reduced in the same period."
+      ],
+      "status": "Supports independent verification, but a budget reduction alone does not prove that every difference was misappropriated" },
+
+    { "code": "O1-E", "zh": "Suppression of internal dissent through external-contact allegations", "en": "RETALIATORY DISCIPLINE",
+      "fileNo": "AREA-372/O1-E/RETALIATION", "level": "E2",
+      "summary": "Several employees who raised issues concerning procurement, material acceptance, personnel supply, or anomalous material handover had their access restricted, were reassigned, or were reclassified as low-credibility Class-D personnel shortly after filing written objections, on the grounds of \"contact with the Chaos Insurgency,\" \"absence without authorization,\" or \"violation of security regulations.\"",
+      "bullets": [
+        "After ENG-02 refused to sign the acceptance of the W-17 wall material, the Director's office raised an external-contact allegation; ENG-02's engineering permissions were then frozen and ENG-02 demoted;",
+        "After the Nutrition and Supply Director, Dr.███, raised ration risk concerns, the personnel status changed from \"under investigation\" to \"defected,\" although no departure record can be found;",
+        "After the Security Chief ██ questioned the absence of signatures on an anomalous material transfer, access permissions were suspended; the personnel system subsequently closed the matter as \"absent without authorization.\""
+      ],
+      "status": "Evidence quality varies between cases; a similar pattern does not establish that every allegation was fabricated" },
+
+    { "code": "O1-F", "zh": "Audio transcript from the Director's office and chain-of-custody statement", "en": "AUDIO TRANSCRIPT / CHAIN OF CUSTODY",
+      "fileNo": "AREA-372/O1-F/RECORD-INTEGRITY", "level": "E3",
+      "summary": "Two recovered office audio segments concern procurement budgets, engineering acceptance, and personnel discipline. Speaker identity is provisionally inferred from voice characteristics and the duty roster for that day, and still requires voiceprint analysis and testimony from those present for confirmation.",
+      "bullets": [
+        "The audio contains statements requiring that work orders \"be closed first,\" that \"material discrepancies not be written into the formal acceptance sheet,\" and that permissions \"be frozen before any investigation\";",
+        "After an engineering objection e-mail was opened on a Director's office terminal, the number of attachments in the formal work-order version fell from four to two;",
+        "The scanned signature image on one acceptance sheet is highly similar in size and stain position to a signature image in another, older file;",
+        "A vendor price comparison table was replaced, before payment was closed, with a version containing a single quotation."
+      ],
+      "status": "Audio provenance pending authentication; the summary is not a verbatim transcript" },
+
+    { "code": "O1-G", "zh": "Fund-flow and incident-risk cross timeline", "en": "FUND-FLOW / RISK CROSS TIMELINE",
+      "fileNo": "AREA-372/O1-G/CROSS-REFERENCE", "level": "—",
+      "summary": "Provided to assist independent investigators in locating the relevant original files; this table does not substitute for a formal financial audit.",
+      "bullets": [
+        "Point A | Maintenance budget reclassification — multiple maintenance budgets moved into \"emergency procurement\"; duplicate repair work orders appear in the same period;",
+        "Point B | Personnel supply and wage reductions — payments for incomplete contracts and for administrative services lacking proof of delivery increase in the same period;",
+        "Point C | W-17 wall material change — the Deputy Head of Engineering refused to sign, was accused of external contact, and was demoted;",
+        "Point D | Anomalous item catalogue changes — gaps exist in classification, outbound, and destruction records; some records were rewritten as ordinary industrial material;",
+        "Point E | Major incident and subsequent rectification — part of the historical maintenance record is insufficient to show that critical systems had been effectively retested before the incident."
+      ],
+      "status": "Temporal proximity is not causation; a budget difference is not confirmed personal gain" }
+  ],
+
+  "attachments": [
+    { "code": "A", "zh": "Physical armory count and the World War II firearms anomaly", "desc": "Compares modern equipment procurement contracts, historical stock, and current issue sheets. The age of the items is not itself evidence of wrongdoing; the core anomaly is the inconsistency of procurement category, price, acceptance, and asset numbering." },
+    { "code": "B", "zh": "Request to reopen the investigation into the death of former Internal Security Agent IS-07", "desc": "Sets out the contradictions between the official \"maintenance area accident\" finding and the access-control, evidence-index, and patrol records. Recommends reopening along a suspected-homicide line; the perpetrators and the chain of command remain to be established." },
+    { "code": "C", "zh": "IS-07 incident timeline and access-control log summary", "desc": "Timestamp summary drawn from multiple systems; original logs must be reviewed by independent forensic personnel for time zone, clock drift, and modification history." },
+    { "code": "D", "zh": "Linked vendor accounts and split-payment anomalies", "desc": "Repeated contacts, delivery signatures, and receiving relationships appear across different vendors; the affiliation requires further confirmation and does not automatically equal a kickback." },
+    { "code": "E", "zh": "Equipment delivery, armory issue, and book inventory comparison", "desc": "Shows the divergence between modern equipment recorded as \"received\" on the books and the actual locker inventory." },
+    { "code": "F", "zh": "Suppression system maintenance closure anomalies and engineering risk summary", "desc": "Repair requests, access control, spares, and test records conflict; containment safety is affected and an independent engineering group must follow up." },
+    { "code": "G", "zh": "Destination of payroll, food, medical, and protective supply budgets", "desc": "Compares reductions, cost-center transfers, inventory issues, and actual drawings." },
+    { "code": "H", "zh": "Witness statement summaries with credibility annotations", "desc": "Separates direct observation, hearsay, anonymous statements, and material that cannot be verified." },
+    { "code": "I", "zh": "Personnel discipline and misuse of internal security labels", "desc": "Priority verification of the ENG-02 case and those of other complainants; the \"external contact\" label must not be treated as actual evidence." },
+    { "code": "J", "zh": "Handover and destination gaps for anomaly-related material", "desc": "Concerns only attachments, samples, instruments, or fragments whose authorization chain is unconfirmed; it does not claim that the SCP-vein-572 vein body has been transferred." },
+    { "code": "K", "zh": "Evidence sealing chain, digital forensics, and counter-evidence list", "desc": "Provides minimum preservation steps and lists the categories of material capable of overturning or weakening the present hypotheses." },
+    { "code": "L", "zh": "Independent investigation interview outline and access-isolation recommendations", "desc": "For Omega-1 use in sequencing interviews and evidence retrieval." }
+  ],
+
+  "related": [
+    { "fileNo": "AREA-372/ENG-AUDIT/FOAM-04", "zh": "Engineering audit report | Foam-substituted wall, false acceptance, and retaliatory demotion", "accent": "finale",
+      "summary": "The Site Director verbally ordered that the compliant material specified for the W-17 isolation wall be replaced with low-cost foam core, with the outer surface covered by only a thin cementitious finish, while the acceptance documents were to be filed as though the specified compliant material had been used. The Deputy Head of Engineering, ENG-02, refused to sign the safety acceptance opinion, was thereupon alleged to be \"in contact with the Chaos Insurgency,\" and within less than a day was demoted to \"Class-D personnel — low credibility.\"",
+      "bullets": [
+        "The surviving independent inspection record found foam-type core residue beneath the finish that does not match the declared material, together with integrity defects at some joints;",
+        "ENG-02's objection e-mail was deleted from the formal work-order system but survives in an independent backup, timestamped earlier than the internal notice issued against ENG-02;",
+        "The construction acceptance sheet bears the Deputy Head's electronic signature image, while the permission log shows that the account was already suspended at the time of submission."
+      ],
+      "status": "Open / suspected abuse of authority by the Director and falsified engineering acceptance" },
+    { "fileNo": "AREA-372/SEC-██-01", "zh": "Site top-secret file | Unauthorized transfer of anomalous items", "accent": "warn",
+      "summary": "The recording shows the Site Director agreeing with an unidentified GOC liaison that \"the items have been moved to the transit holding point per the manifest, and payment has entered the designated account as agreed.\" The Security Chief entered midway and questioned why the transfer sheet bore no signature from the containment control department; that individual's permissions were disabled later the same day, the personnel record was changed to \"absent without authorization,\" and no corresponding investigative finding exists.",
+      "bullets": [
+        "At least several anomalous items registered as low-risk or utility-class left AREA-372 without a complete approval chain;",
+        "The recipient identity and the payment records correspond in part, but the item manifest, risk assessment, transport record, and receiving signature are incomplete."
+      ],
+      "status": "Involves cross-organization illicit transaction; investigation open" },
+    { "fileNo": "AREA-372/SEC-FIN/██-02", "zh": "Site internal top-secret file | Maintenance funds and account transfer records", "accent": "warn",
+      "summary": "The Finance Director reported to the Site Director that maintenance funds for the vein suppression system, Class-D personnel supply funds, and several equipment renewal funds had been reclassified as \"emergency procurement,\" that part of the total had already been transferred out through the accounts of designated vendors, and that some vendors had no corresponding acceptance report. The Director replied, \"Handle it as usual. Keep the books clear of gaps for now.\"",
+      "bullets": [
+        "Multiple maintenance payments were moved into procurement projects lacking verifiable delivery documentation;",
+        "Several vendors share agent contacts or receiving accounts, yet the related interests were not disclosed in the procurement files;",
+        "Part of the funds ultimately reached intermediary accounts controlled by the Site Director, and there are indications of transfers to an account associated with an O4 commander."
+      ],
+      "status": "Unauthorized copy; authenticity requires cross-verification against the general ledger" },
+    { "fileNo": "AREA-372/AUDIT/UNAUTH-██", "zh": "Corruption evidence | Unauthorized financial and management audit summary", "accent": "mono",
+      "summary": "Summarizes suspected financial irregularities, diversion of maintenance budgets, and abuses of personnel management authority involving the Site Director and related management personnel, graded by evidentiary strength as \"cross-corroborated,\" \"highly suspect,\" and \"pending confirmation.\"",
+      "bullets": [
+        "Personnel and incident leads: the armory engineer ███ (personnel record incomplete after an objection), the Nutrition and Supply Director Dr.███ (registered as defected after opposing the ration reduction), the Security Chief ██ (permissions disabled after questioning the transfer), and several employee representatives (removed after filing complaints);",
+        "Note not sent by the investigator: \"If this record is archived as a forgery, verify the original timestamps and the backup directory first; do not rely solely on summaries supplied by the Director's office.\""
+      ],
+      "status": "Investigation in progress; not to be regarded on its own as a final ruling on all allegations" },
+    { "fileNo": "AREA-372/HR-AUDIT/██", "zh": "Personnel attrition and protest records", "accent": "warn",
+      "summary": "Recovered attendance records show that some research, engineering, and logistics posts were assigned extended shift rotations for several consecutive months; the net wages of multiple employees fell to roughly 30 percent of the original standard, a situation management attributed to \"budget austerity.\"",
+      "bullets": [
+        "After the researcher Angela submitted a joint statement on working hours, Angela was ordered to undergo a compulsory psychological evaluation and was transferred away from the original post;",
+        "The engineer Nakle died during an equipment maintenance operation; the official record classifies the death as an accident, but the engineering log and the independent investigative record are incomplete;",
+        "Several employee representatives were removed on suspicion of \"contact with an external organization\" after requesting verification of wages, supply, and maintenance expenditure; five representatives were subsequently registered uniformly as \"defected,\" with no departure access-control record, transport arrangement, or complete investigative material found."
+      ],
+      "status": "The material shows systematic personnel-management anomalies and record gaps; an independent investigation is still required to establish full responsibility" },
+    { "fileNo": "AREA-372/FIN-██/A", "zh": "Incident record | Emergency strategic device procurement anomaly (substandard warhead)", "accent": "finale",
+      "summary": "The senior armory engineer noted that the replacement emergency strategic device had not passed the reliability acceptance required by this facility and could not be listed as a verified terminal contingency measure. The Site Director replied, \"The budget is decided by management. Your job is to complete the procurement process, not to question the decision.\"",
+      "bullets": [
+        "The approved procurement list and the final inbound list differ in ways not adequately explained;",
+        "The related acceptance documents lack the required independent review signature, yet the administrative system still records them as \"completed\";",
+        "The objection attachment from the engineer ███ is missing from the archived copy, and the personnel record was annotated \"reassigned for security reasons.\""
+      ],
+      "status": "Part of the record is missing; the project concerned has been referred to independent audit" },
+    { "fileNo": "AREA-372/HR-SUP/██-01", "zh": "Famine record | File 1: Class-D supply adjustment and the disappearance of the Nutrition Director", "accent": "warn",
+      "summary": "The Site Director ordered a further reduction of Class-D rations. The Nutrition and Supply Director, Dr.███, stated that \"the existing ration is no longer sufficient to support the prescribed daily work and medical observation, and further reduction will create health risks,\" and required that this risk opinion be attached to the record.",
+      "bullets": [
+        "Later the same day, Dr.███ was registered as \"absent without authorization\"; the following day the status was changed to \"suspected contact with the Chaos Insurgency, defected\";",
+        "No departure access-control record, formal investigation report, or property handover list matching this conclusion has been found in the available material."
+      ],
+      "status": "Requires review together with File 2, File 3, and the employee complaint material" }
+  ],
+
+  "principles": [
+    "Contradictory records are grounds for investigation, not automatic conviction; document labels, positional authority, anonymous allegations, and missing files cannot substitute for evidence.",
+    "All attachments should have their checksums, access records, and original versions registered by an external custodian.",
+    "No investigative subject may screen original records concerning itself, review its own electronic signature, approve the discipline of the employees concerned, or decide the closure of this case.",
+    "Counter-evidence submitted by persons under investigation must enter the same evidence index and must not be refused on grounds of their identity or position.",
+    "Modified files must not be retained only in their latest version; the original version, the version history, and the modifying accounts must all be preserved."
+  ],
+  "finalWord": "I have not written every unexplained loss down as embezzlement, nor have I written every employee allegation down as fact. The gravest risk is not merely that money was moved. It is that the site may be using false acceptance, obsolete equipment records, and distorted personnel files to manufacture the appearance of a facility that is reliable, adequately supplied, and finished with its investigations."
+}

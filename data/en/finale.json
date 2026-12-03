@@ -1,0 +1,213 @@
+{
+  "classification": "THREAT ASSESSMENT / CLASSIFIED DOSSIER",
+  "fileNo": "AREA-372/THREAT/PFD-01",
+  "headerNote": "This volume was compiled by the AREA-372 Containment Control Center. Most of the evidence below is graded either \"Foundation intelligence estimate\" or \"unverified hostile self-statement\", and none of it may be cited as confirmed fact.",
+  "warning": "Darl's Fourth Wall Hypothesis is his personal theory and belief, not a demonstrated objective fact. The current setting neither confirms that the theory is true nor confirms that releasing SCP-vein-572 would necessarily produce the outcome he expects.",
+
+  "sectionLevels": {
+    "identity": 5, "threat": 5, "founder": 5, "origin": 5, "emblem": 5,
+    "structure": 6, "research": 6, "logistics": 6, "relations": 6,
+    "foundationKnown": 6, "operation": 6, "continuity": 6
+  },
+
+  "o5Limitation": "This volume is divided into two parts, \"Origin\" and \"Internal\". Level 5 clearance opens the origin part only. This is not a question of permission settings — the Foundation still has no reliable intelligence on what actually happened inside this organization. We know how it began; we do not know what it is now.",
+
+  "identity": [
+    { "k": "Organization Name", "v": "Project Final Dawn (the emblem reads Finale Plan)" },
+    { "k": "Organization Type", "v": "Independent, clandestine, wholly hostile organization" },
+    { "k": "Founder and Supreme Authority", "v": "Dr. Darl" },
+    { "k": "Core Mission", "v": "Shut down the SCP-vein-572 suppression device and allow SCP-vein-572 to be fully released" },
+    { "k": "Ultimate Objective", "v": "Darl intends to end all life on Earth by this means, thereby breaking what he calls the Fourth Wall" },
+    { "k": "Current Operational Status", "v": "Preparation for a major operation against AREA-372 is essentially complete and awaiting final decision; launch has not been confirmed" },
+    { "k": "Organization Size", "v": "Unknown. The Foundation cannot estimate it accurately." },
+    { "k": "Internal Condition", "v": "Unknown. No reliable internal intelligence has reached the Foundation since 198█." }
+  ],
+
+  "threat": {
+    "level": "EXTREME",
+    "levelZh": "EXTREME",
+    "reasons": [
+      "Its core operational objective bears directly on the suppression system of SCP-vein-572, the sole object of this site's mission;",
+      "It maintains an independent research apparatus whose technical level in fields related to SCP-vein-572 far exceeds the Foundation's;",
+      "It fields a complete independent military force, drawn mainly from former Foundation military units that defected;",
+      "It adopts a wholly hostile posture toward every outside organization, government, military force and anomaly authority, and maintains no permanently neutral counterpart"
+    ]
+  },
+
+  "founder": {
+    "name": "Dr. Darl",
+    "sections": [
+      { "zh": "Foundation Period", "body": "Darl was a senior Foundation administrator who oversaw several Foundation sites and held extremely high clearance; under specific circumstances he could issue orders in place of O5. He personally took part in the early research on SCP-vein-572." },
+      { "zh": "The Fourth Wall Hypothesis", "body": "In the course of early research Darl found inconsistencies between researchers' memories, experimental records and actual experience that could not be reasonably explained. He came to believe that the Foundation and the world it occupies might not be a complete, independent reality, but data constructed, recorded or controlled by an outside observer or by some higher entity. Darl called this theory the \"Fourth Wall Hypothesis\" and called breaking that boundary \"breaking the Fourth Wall\". He holds that SCP-vein-572 is the only key to that objective. His evidence comes from several sources rather than a single document, and it is incomplete." },
+      { "zh": "Grounds for Defection", "body": "The Foundation halted the relevant research and sealed part of the records. Senior staff rejected or dismissed his theory and revoked part of his research authority. Darl suspected that the Foundation had already touched the truth and had chosen to conceal it, and he eventually used his own resources to assemble a private military force and defect from the Foundation. He treats the release of SCP-vein-572 as a necessary step toward the ultimate objective. He does not exclude his own life from the scope of sacrifice, nor does he treat the lives of AREA-372 personnel as a priority in operational decisions." }
+    ]
+  },
+
+  "origin": {
+    "zh": "Origin",
+    "en": "ORIGIN",
+    "note": "The five documents below constitute the whole of the Foundation's reliable intelligence on Project Final Dawn. All of them come from internal Foundation archives rather than from reconnaissance against the enemy. That fact is itself worth noting: we hold its birth certificate, but we do not know what it looks like now.",
+    "docs": [
+      {
+        "code": "ꙮ-372-1963-0217",
+        "kind": "Meeting minutes",
+        "date": "196█",
+        "title": "Voting Summary on the Establishment of a \"Deniable Research Unit\"",
+        "body": [
+          "At the time the Foundation faced a structural contradiction: to keep SCP-vein-572 stable over the long term, part of the research had to be conducted outside the prevailing ethical framework and public containment protocol; yet once such research was recorded, the containment system itself lost part of its credibility.",
+          "The solution proposed at the meeting was not to amend the protocol but to **establish a research unit that did not belong to the Foundation yet was used by the Foundation**. In every public document it would appear as a body of defectors — including in later internal Foundation documents.",
+          "Vote: passed. The name was entered by the proposer and the designation was fixed as \"TERMINUS\". The Chinese rendering was later standardized to the single term meaning \"final act\".",
+          "The minutes close with a line added by the clerk: \"The existence of this unit is valid only in respect of the participants of this meeting and the chair.\""
+        ],
+        "verdict": "The minutes are held in the O5 Archive, not in a copy at this site. This is the first appearance of Project Final Dawn in a Foundation context."
+      },
+      {
+        "code": "ꙮ-372-1963-0422",
+        "kind": "Department file",
+        "date": "196█",
+        "title": "TERMINUS Establishment Brief (External and Internal Versions)",
+        "body": [
+          "**External version**: an organization composed of personnel who seized anomalous containment items and split from the Foundation by defection. It publicly claims the objective of \"using anomalous technology to build a new world\". All intelligence concerning this organization is stated externally under that version, including to unauthorized Foundation personnel.",
+          "**Internal version**: a special research unit under direct O5 authority and outside Ethics Committee oversight. Its task is to handle matters the Foundation cannot conveniently carry out, and where necessary to use, develop or modify anomalous technology.",
+          "**Design intent (original text)**: \"The point of this unit is not that it can be activated, but that it can be declared out of control at any time.\"",
+          "**Applicable situation**: when a research effort that cannot be disclosed, a loss that cannot be acknowledged, or an inexplicable gap needs to be attributed, TERMINUS is the object of that attribution.",
+          "The brief carries a note handwritten by the proposer: \"Controlled loss of control is the cheapest kind of loss of control.\""
+        ],
+        "verdict": "The core of the origin structure: Project Final Dawn was designed as a \"controlled loss of control\" — a self-use unit that the Foundation could declare an enemy at any moment."
+      },
+      {
+        "code": "ꙮ-372-1963-0730",
+        "kind": "Personnel file",
+        "date": "196█",
+        "title": "Appointment of Project Lead · Darl",
+        "body": [
+          "Darl is appointed chief researcher and administrative lead of TERMINUS. Grounds: existing research experience with SCP-vein-572, a cross-site management record, and a history of judgment under extreme authority.",
+          "Authority: within TERMINUS affairs he may exercise part of the O5 command authority. The authorization carries no term limit, no limit on the number of instances, and leaves no execution record.",
+          "Note one: the only condition Darl raised at interview was that \"the research record must be preserved in full, including the unseemly parts\". The condition was accepted.",
+          "Note two (added later in another hand): \"He did not seem to be asking for authority. He seemed to be asking for evidence.\"",
+          "Note three (added, same hand as note two): \"Confirmed that he may access the parsed copy of Paradoxical Insurance clause 17. Approved.\""
+        ],
+        "verdict": "Along with his authority, Darl received permission to preserve the entire research record in full. That clause is the direct reason Project Final Dawn holds a complete technical archive."
+      },
+      {
+        "code": "A1-372-197█-06",
+        "kind": "Operations record",
+        "date": "197█",
+        "title": "First \"Deniability\" Exercise",
+        "body": [
+          "Purpose: to verify whether TERMINUS could be recognized externally as an independent hostile organization when required.",
+          "Content: TERMINUS carried out an armed takeover of an abandoned outer outpost, creating the physical and documentary traces of \"defectors seizing anomalous materiel\"; the Foundation then recovered the site in the name of suppressing the rebellion and issued a public notice.",
+          "Result: **partial success**. It was recognized externally as an independent organization, but the site search did not recover all of the trace material that had been planted.",
+          "Anomalous entry: on the post-operation count, TERMINUS reported the loss of 3 members, 1 transport vehicle and a batch of unregistered samples. In Foundation records that batch never left its original storage point.",
+          "Investigative conclusion (quoted from the duty assessment of the time): \"The count discrepancy is a recording error or a late report and does not constitute an anomaly.\"",
+          "**Later annotation (added 198█)**: \"That batch of samples has never appeared in any system. The count discrepancy was not an error. This was the first time the unit concealed anything from the Foundation.\""
+        ],
+        "verdict": "197█ is the first anomalous signal: TERMINUS began leaving the Foundation books it could not reconcile during exercises."
+      },
+      {
+        "code": "ꙮ-372-1981-1129",
+        "kind": "Sealed item",
+        "date": "198▐",
+        "title": "Prophetic Entry (Clause 18) and Archival Note",
+        "body": [
+          "This entry is clause 18 of the Paradoxical Insurance system. Parsed, its content is a single sentence:",
+          "\"The possibilities of human development will end here.\"",
+          "Unlike previous entries, this one carries no locatable transmission time, only a set of coordinates — the deep levels of the Takal mine, the location of the SCP-vein-572 suppression system.",
+          "The parsing group appended: \"The sender cannot be confirmed. Its encoding structure belongs to no current generation of Foundation cipher, but it is similar to the internal communications format of TERMINUS.\"",
+          "**Archival handling**: the entry was not admitted to the formal Paradoxical Insurance sequence and was instead sealed under the ꙮ mark. The reason entered in the sealing field was \"sender unconfirmed\", not \"content not credible\".",
+          "At the end of that year, Darl and his unit went out of contact. The Foundation announced his defection."
+        ],
+        "verdict": "This is the last reliable record of Project Final Dawn in the Foundation archives. It is a prophecy rather than a report — the Foundation remains uncertain whether the sentence is a warning, a threat, or a verdict."
+      }
+    ],
+    "conclusion": [
+      "To handle \"matters that could not be disclosed\", the Foundation established a research unit that could be declared an enemy at any time.",
+      "The head of that unit was authorized to preserve the entire research record in full, and seventeen years later he disappeared with those records.",
+      "The Foundation announced his defection — the announcement was true, and it was also the move it had designed from the outset. The two are not contradictory, and that is precisely the problem.",
+      "**The key point: the loss of control is real.** The Foundation designed a \"controlled loss of control\", but Darl genuinely became an independent enemy. He no longer performs a script written by anyone.",
+      "As to what happened to this organization over the following seventeen years, how many people it has now, where its bases are, how far its plan has advanced — the Foundation knows nothing. We have one prophecy, and a coordinate that is getting closer."
+    ]
+  },
+
+  "emblem": {
+    "body": "The organization uses a single emblem, applied to its members and to facilities of every kind. The mark is minimal and geometric, chiefly black and white; the figure consists of mirrored multi-layer chevrons and trapezoidal structures above and below, with a single thick black horizontal line through the centre.",
+    "meaning": "The thick black horizontal line at the centre stands for \"the final act\" and signifies the end of an era or of a world. The mirrored geometric structures form the body of the mark; the remaining elements have no confirmed independent symbolic meaning at present. The formal meaning of the central line is \"the final act\", not the Fourth Wall.",
+    "image": "assets/img/finale-icon.webp",
+    "brand": "assets/img/finale-brand.webp"
+  },
+
+  "history": [
+    { "zh": "Initial Defector Force", "body": "The first defector force of Project Final Dawn came from an intact Foundation military unit, roughly 100–300 personnel in size. The reasons for following Darl were not identical: many had already been disaffected with the Foundation, and defection gave them a way out of the Foundation system; not all founding members may be regarded as believers in the Fourth Wall Hypothesis." },
+    { "zh": "Current Strength", "body": "Total current personnel is unknown. The organization does not disclose its size and the Foundation cannot estimate it accurately. This file does not supply a figure of its own." },
+    { "zh": "Military System", "body": "The military force consists mainly of former Foundation military personnel who defected. The organization maintains no separate special-operations unit; military personnel are integrated into a single establishment under an independent senior military command." }
+  ],
+
+  "structure": [
+    { "zh": "Supreme Authority", "body": "Final decision-making authority rests with Darl alone. Department heads are subordinate to him, and there is no standing governing body above Darl." },
+    { "zh": "Internal Hierarchy", "body": "The organization is divided into only two broad tiers: management and ordinary members. No more detailed formal rank system has been confirmed at this stage." },
+    { "zh": "Management and Oversight", "body": "Each department handles its own routine affairs through its own management system. The organization has no independent internal oversight department. Darl personally manages all research affairs and retains final decision authority." },
+    { "zh": "Member Discipline", "body": "All members carry an identity number in a uniform format. Members cannot withdraw from the organization of their own accord and must remain loyal to it. No internal opposition faction exists in the current setting." },
+    { "zh": "Need-to-Know Scope", "body": "Ordinary members know only the layer of the objective concerning the shutdown of the suppression device, not the ultimate objective. Only a small number of senior members know the complete plan; the senior military command knows Darl's full ultimate objective." }
+  ],
+
+  "research": [
+    { "zh": "Research Capability", "body": "The organization maintains a complete and independent research system, able to conduct research and develop technology on its own. Its researchers include defectors from the Foundation and researchers the organization has trained itself." },
+    { "zh": "Research Focus", "body": "The core and sole research focus of the research department is SCP-vein-572. Other research work is not treated as a separate research direction; the organization maintains no routine archive system for other anomalous projects." },
+    { "zh": "Research Academy", "body": "The organization runs a secret research academy, outwardly disguised as an ordinary university or research institute that admits students openly. Students do not know during admission or study that the academy belongs to Project Final Dawn. After graduation they enter the organization's secret research department and learn the organization's true identity, but this does not automatically inform them of Darl's ultimate plan." },
+    { "zh": "Technical Level", "body": "In fields related to SCP-vein-572 the organization's technical level far exceeds the Foundation's; its overall technical level in other fields has not been established. The organization already understands most of the properties of SCP-vein-572, but it still cannot fully predict its changes." },
+    { "zh": "Archives and Facilities", "body": "Before defecting, Darl used his former senior clearance to preserve the complete research record. The organization maintains one centralized high-clearance core archive. Research facilities are dispersed, and no single fixed core research base has been confirmed." }
+  ],
+
+  "logistics": [
+    { "zh": "Economic Basis", "body": "Wholly unknown. Funding scale, specific sources, commercial networks and external funding channels are all undetermined." },
+    { "zh": "Logistical Supply", "body": "Materiel is managed through a combination of a central logistics department and independent logistics personnel at each base. Supplies come mainly from the organization's own production facilities." },
+    { "zh": "Medical System", "body": "Administered by the research department; no independent medical management department has been confirmed." },
+    { "zh": "Transport System", "body": "The organization has an independent transport department and transport facilities. Specific transport methods, facility names and distribution are not yet established." },
+    { "zh": "Bases", "body": "The organization holds a small number of large bases and otherwise auxiliary facilities. Bases carry specialized functions (research, military, production and so on). The specific locations and overall distribution of bases are unknown. Large bases are run by base directors; small bases are run by the heads of the relevant departments. Work areas and living facilities are kept entirely separate." }
+  ],
+
+  "relations": [
+    { "who": "Ashen Accord", "state": "The two are independent organizations; Project Final Dawn is not subordinate to the Ashen Accord. The specific relationship is undetermined.", "tone": "unknown" },
+    { "who": "Chaos Insurgency", "state": "The specific relationship is undetermined.", "tone": "unknown" },
+    { "who": "Global Occult Coalition GOC", "state": "The specific relationship is undetermined.", "tone": "unknown" },
+    { "who": "Anderson Robotics", "state": "The specific relationship is undetermined.", "tone": "unknown" },
+    { "who": "SCP Foundation", "state": "Hostile. The organization's core operational objective bears directly on the SCP-vein-572 suppression system administered by the Foundation.", "tone": "hostile" },
+    { "who": "Other governments, military forces and anomalous organizations", "state": "Wholly hostile posture, with no permanently neutral counterpart.", "tone": "hostile" }
+  ],
+
+  "foundationKnown": {
+    "known": [
+      "The Foundation knows that Darl was a senior administrator and the founder of Project Final Dawn;",
+      "The Foundation knows that Project Final Dawn fields an independent military force;",
+      "The Foundation knows that the organization seeks to release SCP-vein-572;",
+      "The Foundation holds most of the surface information on the organization but cannot estimate its total size accurately."
+    ],
+    "unknown": [
+      "The Foundation does not know of Darl's Fourth Wall Hypothesis;",
+      "The Foundation does not know that Darl believes the world may be data or may be controlled by an outside entity;",
+      "The Foundation does not know that Darl links the release of SCP-vein-572 to the end of all life and to breaking the Fourth Wall;",
+      "The Foundation regards Darl as a subject of outstanding capability who poses a strategic and administrative threat, not merely as an irrational defector."
+    ]
+  },
+
+  "operation": {
+    "area372": [
+      "Project Final Dawn is secretly preparing a major operation against AREA-372. The core objective is to shut down the SCP-vein-572 suppression device and drive the full release of SCP-vein-572.",
+      "Operational preparation is essentially complete and a final decision is awaited. At this stage the operation may not be described as formally launched.",
+      "Darl will go to AREA-372 in person and take part as supreme commander. Darl intends to declare his identity openly and announce his arrival.",
+      "Darl does not treat the safety of AREA-372 personnel as a primary consideration; his core concern is whether SCP-vein-572 can be released."
+    ],
+    "note": "This section records only the narrative-level intent and status of the organization; it does not supply specific attack routes, tactical steps or practically executable operational detail."
+  },
+
+  "continuity": [
+    "Project Final Dawn and the Ashen Accord are two independent organizations and must not be merged.",
+    "Do not write Darl's Fourth Wall Hypothesis as a proven truth about the world.",
+    "Do not write the operation against AREA-372 as already launched; at present preparation is essentially complete and a final decision is awaited.",
+    "Do not presume to fix the organization's total personnel, base locations, economic sources, names of technical achievements or formal department names.",
+    "SCP-vein-572 is the sole core research subject of Project Final Dawn; do not add other anomalous research projects.",
+    "Ordinary members do not know Darl's ultimate objective; not all members may be written as knowing the plan to end all life.",
+    "The formal meaning of the central line in the emblem is \"the final act\", not the Fourth Wall.",
+    "The origin volume confirms that the organization was established by the Foundation, but that does not support the claim that the organization remains under Foundation control — the loss of control is real."
+  ]
+}

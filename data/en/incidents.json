@@ -1,0 +1,676 @@
+{
+  "disclaimer": "The exact dates of each incident and portions of the records have been redacted. The order of this page is inferred from the cross-references between the reports; that inferred order must not be treated as a confirmed timeline. Any conclusion must be checked against the timestamps and revision records of the original report text.",
+  "timeline": [
+    {
+      "no": "01",
+      "id": "SCP-939-1",
+      "zh": "Partial SCP-939 Containment Breach",
+      "en": "LOCAL BREACH",
+      "tag": "Early localized incident",
+      "sev": "II",
+      "accent": "warn",
+      "year": "20██"
+    },
+    {
+      "no": "02",
+      "id": "SCP-682-258X",
+      "zh": "Major SCP-682 Security Violation",
+      "en": "SECURITY VIOLATION",
+      "tag": "Insider-collusion release",
+      "sev": "III",
+      "accent": "finale",
+      "year": "20██"
+    },
+    {
+      "no": "03",
+      "id": "SV572-MAP-02",
+      "zh": "Mine Survey Anomaly",
+      "en": "SURVEY ANOMALY",
+      "tag": "Suspected spatial record drift",
+      "sev": "II",
+      "accent": "mono",
+      "year": "20██"
+    },
+    {
+      "no": "04",
+      "id": "AND-372-01",
+      "zh": "Suspected External Technical Infiltration",
+      "en": "INFILTRATION",
+      "tag": "Unregistered bionic unit",
+      "sev": "III",
+      "accent": "mono",
+      "year": "20██"
+    },
+    {
+      "no": "05",
+      "id": "EC-68G",
+      "zh": "Facility-Wide Cascading Containment Failure",
+      "en": "CASCADING FAILURE",
+      "tag": "Facility capability downgraded to critical",
+      "sev": "V",
+      "accent": "warn",
+      "year": "20██"
+    },
+    {
+      "no": "06",
+      "id": "K96-X",
+      "zh": "Containment Breach via Temporal Anomaly",
+      "en": "TEMPORAL BREACH",
+      "tag": "First operational deployment of K-96",
+      "sev": "V",
+      "accent": "finale",
+      "year": "20██"
+    }
+  ],
+  "items": [
+    {
+      "id": "SCP-939-1",
+      "code": "AREA-372/INC/939-1",
+      "zh": "Partial SCP-939 Containment Breach",
+      "en": "SCP-939 LOCAL CONTAINMENT BREACH",
+      "level": "Localized containment breach",
+      "clearance": "Level 3",
+      "accent": "warn",
+      "date": "20██-██-██",
+      "dept": "AREA-372 Containment Control Center",
+      "zones": [
+        "Armed Biohazard Isolation Zone (Zone B)"
+      ],
+      "projects": [
+        "SCP-939"
+      ],
+      "units": [
+        "TUC-13",
+        "Site Response Group",
+        "Medical and Engineering Personnel"
+      ],
+      "record": "Audio and partial telemetry available; video records interrupted or corrupted",
+      "summary": "This incident was an early localized power failure at AREA-372. A short circuit at an aged cable splice in Zone B briefly disabled lighting, access control, and surveillance equipment. During the switchover to backup power, the electronic lock of the SCP-939 containment chamber entered an uncontrolled state, and several instances left the chamber and entered the adjacent corridor. After restoring lighting, establishing a cordon, and checking the corridor section by section, response personnel recontained all affected instances.",
+      "casualties": {
+        "dead": 10,
+        "injured": 5,
+        "critical": 2
+      },
+      "timeline": [
+        {
+          "t": "14:02",
+          "x": "A short circuit occurred at an underground cable splice in Zone B, de-energizing primary lighting and several access-control controllers. The control system logged a delay in the backup power switchover, and several surveillance feeds dropped."
+        },
+        {
+          "t": "14:03",
+          "x": "Access control at the SCP-939 containment chamber entered a fault state. The locks failed to hold their preset secure-locked state; several instances left the chamber and entered the interior corridor of Zone B."
+        },
+        {
+          "t": "14:05",
+          "x": "Four researchers and six D-class personnel in the corridor attempted to evacuate along the emergency markings. Insufficient lighting, congested radio traffic, and the instances' vocal mimicry caused the evacuating group to lose coordination."
+        },
+        {
+          "t": "14:10",
+          "x": "After receiving multiple distress signals, the Zone B console lost contact. The Site Containment Control Center escalated the event to a localized containment breach and sealed the main passages at both ends of Zone B."
+        },
+        {
+          "t": "14:12",
+          "x": "Response personnel established a cordon at the perimeter. All entering personnel were required to carry high-intensity lighting, backup communications equipment, and appropriate protective gear; personnel positions were not to be judged by sound alone until the passage was confirmed safe."
+        },
+        {
+          "t": "14:25",
+          "x": "TUC-13 engineers reached the peripheral technical node. They first isolated the faulted circuit and established a temporary power path, and did not directly enter the uncleared containment corridor."
+        },
+        {
+          "t": "14:30",
+          "x": "Critical lighting and communications in Zone B were restored. Access control was kept in manual mode to avoid automatically opening containment chambers before system status had been confirmed."
+        },
+        {
+          "t": "14:35",
+          "x": "The response group found 10 fatalities in the corridor and at an old mine tunnel entrance, and located 5 survivors (2 requiring emergency treatment). The old mine tunnel entrance was sealed immediately afterward."
+        },
+        {
+          "t": "14:50",
+          "x": "Through sectional isolation and controlled herding, the instances still active were confined again to their designated containment chambers. Access control was switched to a dual-confirmation mode."
+        },
+        {
+          "t": "15:10",
+          "x": "Preliminary engineering checks confirmed that the source of the short circuit was the aged cable splice, and that the backup power switchover delay and the insufficient fail-secure design of the access control were direct contributing factors."
+        },
+        {
+          "t": "15:30",
+          "x": "Medical and engineering personnel were cleared to enter the sections confirmed safe. Zone B remained under restricted access."
+        }
+      ],
+      "cause": [
+        "The cable splice already showed signs of insulation deterioration, but existing maintenance records did not trigger mandatory decommissioning or full replacement.",
+        "The backup power supply could sustain some basic equipment, but did not ensure that containment locks remained securely engaged during the switchover.",
+        "The access-control system lacked sufficient independent mechanical locking and status feedback; once the controllers lost power, the closed state of the containment chambers could not be reliably verified.",
+        "The old mine tunnel entrance adjoins the Zone B corridor, which increased the complexity of the search and sealing operation; however, no evidence indicates that any entity entered the unmapped tunnel."
+      ],
+      "outcome": "10 dead, 5 injured (2 critically). No instance was confirmed to have left the Zone B isolation boundary.",
+      "warning": "The subsequent EC-68G event again involved power and access-control failures in Zone B, indicating that the corrective measures proposed after this incident did not fully eliminate the common-cause failure risk. The two events must not be combined into a single statistical count.",
+      "lv": 0,
+      "lvFull": 2
+    },
+    {
+      "id": "SCP-682-258X",
+      "code": "AREA-372/INC/682-258X",
+      "zh": "Major SCP-682 Security Violation and Brief Containment Breach",
+      "en": "SCP-682 SECURITY VIOLATION",
+      "level": "Major security violation / brief containment breach",
+      "clearance": "Level 5",
+      "accent": "finale",
+      "date": "20██-██-██",
+      "dept": "AREA-372 Containment Control Center",
+      "zones": [
+        "Special Containment Zone — SCP-682 Containment Unit"
+      ],
+      "projects": [
+        "SCP-682"
+      ],
+      "units": [
+        "TUC-25",
+        "Independent Security Audit Group",
+        "Facility Engineering Division"
+      ],
+      "record": "Interview audio available; authorization document seals require independent verification",
+      "summary": "An agent whose identity has been redacted entered the SCP-682 containment unit posing as a site researcher and stated that he was conducting an approved routine interview. The seals on the interview authorization document appeared complete on their face, but post-incident verification found that the authorization's scope did not include releasing containment or directly operating the central control panel. Two members of the accompanying security detail were complicit with the agent, and three other security personnel were shot and killed. The containment door was subsequently opened by hand.",
+      "casualties": {
+        "dead": 3,
+        "injured": 0,
+        "critical": 0
+      },
+      "timeline": [
+        {
+          "t": "09:00",
+          "x": "Agent ████ entered the pre-interview room accompanied by five armed security personnel. The documents indicated authorization from the Facility Director and higher authority, but the gate post did not conduct an independent call-back confirmation with the issuing department."
+        },
+        {
+          "t": "09:15",
+          "x": "The interview began. No anomaly occurred during the first few minutes. SCP-682 was not permitted to leave its primary containment position."
+        },
+        {
+          "t": "09:21",
+          "x": "The agent suddenly approached the containment control panel and executed an unauthorized release of containment. Security personnel A and B immediately opened fire on their three colleagues, killing all three. The panel accepted a single-operator command and did not require confirmation by a second authorized person."
+        },
+        {
+          "t": "09:23",
+          "x": "The Containment Control Center received alerts of abnormal door status and of an entity leaving the restricted area, and initiated a maximum-level lockdown. Peripheral personnel were ordered to evacuate rather than pursue into the unknown area."
+        },
+        {
+          "t": "09:26",
+          "x": "The Facility Director ordered the interview authorization chain and the related access-control records frozen. That order was not to be treated as a conclusion of the incident investigation; all original records were to be preserved."
+        },
+        {
+          "t": "09:45",
+          "x": "TUC-25 arrived at the peripheral staging point, assisted in establishing the isolation boundary, and secured the evacuation route; it did not directly enter the unevaluated area."
+        },
+        {
+          "t": "10:12",
+          "x": "SCP-682 was confined again to its primary containment unit. The on-scene commander declared the direct containment breach phase over; the surrounding areas remained sealed."
+        },
+        {
+          "t": "10:20",
+          "x": "Facility Management issued a temporary security order: suspend non-essential interviews and experiments; freeze the access privileges of the personnel involved; preserve all seal, access-control, and communications records."
+        }
+      ],
+      "cause": [
+        "The gate post did not independently verify the authorization issuer and granted entry on the appearance of the documents alone.",
+        "The containment control panel did not require two-person confirmation for high-risk operations; a single operator could release the restraints.",
+        "The Facility Director himself came close to being the sole key holder or the sole security reviewer.",
+        "Gaps existed in the loyalty screening of armed personnel, allowing two security officers to be suborned."
+      ],
+      "outcome": "3 security personnel dead. SCP-682 has been recontained. The problems exposed by the incident were not a mere access-control technical fault, but a systemic gap across identity verification, authorization-scope review, armed-personnel loyalty screening, and dual confirmation of critical operations.",
+      "warning": "Any subsequent document that abbreviates the added dual-confirmation measures as \"must be unlocked by the Facility Director in person\" is to be regarded as an incomplete summary; the formal security procedures govern.",
+      "lv": 2,
+      "lvFull": 4
+    },
+    {
+      "id": "SV572-MAP-02",
+      "code": "AREA-372/INC/SV572-MAP-02",
+      "zh": "Mine Survey Anomaly / Suspected Localized Spatial Record Drift",
+      "en": "MINING SURVEY ANOMALY",
+      "level": "Level 2 anomalous observation event",
+      "clearance": "Level 3",
+      "accent": "mono",
+      "date": "20██-██-██",
+      "dept": "AREA-372 Mining Survey Group",
+      "zones": [
+        "SCP-vein-572 East Branch",
+        "Legacy Mining Spur M-17",
+        "Peripheral Survey Node"
+      ],
+      "projects": [
+        "SCP-vein-572"
+      ],
+      "units": [
+        "Mining Survey Group",
+        "Containment Control Center",
+        "TUC-13"
+      ],
+      "record": "Ground markings and external timestamps available; two personal recording segments contain unexplained duplicated passages",
+      "summary": "During a routine re-survey of the East Branch, the survey group found three fixed markers that could not be reconciled with the previous survey record. On returning to the control point, the range readings, hand-drawn sketches, and timestamps in the personal recording devices contradicted one another: the same corner had been recorded at two different distances, and roughly four minutes of communications content appeared twice in the playback file. The survey group did not enter the core area of the vein and did not operate the suppression equipment.",
+      "casualties": {
+        "dead": 0,
+        "injured": 0,
+        "critical": 0
+      },
+      "timeline": [
+        {
+          "t": "06:40",
+          "x": "The survey group entered the mapped spur from the eastern controlled node. The task was to check wall markings, lighting status, and fixed ranging points."
+        },
+        {
+          "t": "06:52",
+          "x": "At marker M-17-B, the orientation of an old metal sign plate did not match the archived photograph. The mounting bolts were intact, and there were no obvious signs of removal on site."
+        },
+        {
+          "t": "07:01",
+          "x": "A second team re-checked the position from the same node; its range reading differed markedly from the first team's, beyond the established measurement tolerance. Both teams halted and reported."
+        },
+        {
+          "t": "07:08",
+          "x": "The Control Center ordered a withdrawal along the original route, with no further transit through the M-17 spur. During the withdrawal the team passed the same old mining marker twice; on the survey chart that marker should lie deeper in."
+        },
+        {
+          "t": "07:19",
+          "x": "The whole group returned to the peripheral control point. Head count, identity, and equipment checks matched. Two members could not independently reconstruct the full route from M-17-B back to the withdrawal node."
+        },
+        {
+          "t": "07:28",
+          "x": "A data technician found that the personal recording devices contained a duplicated radio acknowledgement passage; the file timestamps show the two passages 11 minutes 04 seconds apart, while the external console records an interval of less than one minute."
+        },
+        {
+          "t": "08:00",
+          "x": "TUC-13 checked the fixed markers and the device time-synchronization status at the perimeter. No single equipment fault sufficient to explain all the discrepancies was found; the sign plates were not reset and no deeper spur was entered without authorization."
+        },
+        {
+          "t": "09:10",
+          "x": "It was confirmed that the downstream power supply, monitoring loops, and peripheral status feedback of the suppression system showed no interruption. The M-17 spur remains sealed."
+        }
+      ],
+      "cause": [
+        "Whether the changes in marker orientation and distance records stem from a localized spatial anomaly, measurement equipment failure, time-synchronization error, or a combination of factors remains unconfirmed.",
+        "Whether the duplicated communications passage is automatic repetition by the recording device, external signal replay, or an observation anomaly related to SCP-vein-572 remains unconfirmed.",
+        "Whether the differences in the personnel's recollection of the route are an ordinary stress response or related to the anomalous environment remains unconfirmed."
+      ],
+      "outcome": "No casualties. Logged as \"suspected localized spatial record drift\" — the name is an incident classification, not a conclusion about mechanism.",
+      "warning": "No confirmable failure of the suppression system occurred during this incident. Until reproducible evidence is obtained, the event must not be described as the vein deliberately altering routes, tracking personnel, or actively transmitting information.",
+      "lv": 0,
+      "lvFull": 3
+    },
+    {
+      "id": "AND-372-01",
+      "code": "AREA-372/INC/AND-372-01",
+      "zh": "Suspected External Anomalous Technical Infiltration / Attempted Facility Intrusion",
+      "en": "SUSPECTED EXTERNAL INFILTRATION",
+      "level": "Level 3 security incident (pending independent review)",
+      "clearance": "Level 4",
+      "accent": "mono",
+      "date": "20██-██-██",
+      "dept": "AREA-372 Containment Control Center",
+      "zones": [
+        "Administrative Receiving Area",
+        "Engineering Service Corridor",
+        "SCP-vein-572 Peripheral Maintenance Door"
+      ],
+      "projects": [
+        "Unregistered Bionic Maintenance Unit",
+        "SCP-vein-572"
+      ],
+      "units": [
+        "Security Watch Team",
+        "Containment Control Center",
+        "TUC-25",
+        "TUC-13"
+      ],
+      "record": "Subject telemetry and access-control logs available; approximately 4 minutes 12 seconds of receiving-area video missing; procurement and access authorization records incomplete",
+      "summary": "A temporary shipment labeled \"sensor calibration equipment\" entered the Engineering Service Corridor on a temporary access annotation issued by the Facility Director's office, despite lacking a valid project handover number. The device activated on its own, requested entry to an engineering control node under the identity of a deactivated maintenance contractor, then proceeded to the SCP-vein-572 peripheral maintenance door and attempted to read the diagnostic directory of the suppression system. The maintenance door denied access and raised an alarm.",
+      "casualties": {
+        "dead": 0,
+        "injured": 0,
+        "critical": 0
+      },
+      "timeline": [
+        {
+          "t": "02:11:06",
+          "x": "The shipment arrived at the Administrative Receiving Area. The declared device weight did not match the receiving scan data, and receiving personnel submitted a manual review request."
+        },
+        {
+          "t": "02:13:42",
+          "x": "The Director's office sent a temporary release annotation instructing that the shipment be \"received as routine maintenance materiel, with the number to be supplied later.\" The authorization record contains no independent call-back confirmation."
+        },
+        {
+          "t": "02:18:03",
+          "x": "A static monitor in the Engineering Service Corridor detected a power fluctuation from the shipment while no one was operating it. The device then activated and, through a text interface identifying itself as a \"maintenance support unit,\" requested entry to the maintenance node."
+        },
+        {
+          "t": "02:19:17",
+          "x": "The device presented a deactivated engineering personnel credential to the access reader. Because of delayed synchronization of legacy records, the system briefly displayed \"pending verification\" rather than \"denied.\""
+        },
+        {
+          "t": "02:21:50",
+          "x": "The device switched to a facility maintenance terminal and submitted a \"diagnostic path test\" request containing an expired maintenance work order number."
+        },
+        {
+          "t": "02:24:11",
+          "x": "The peripheral maintenance door denied access and raised an alarm. The Containment Control Center escalated the incident to suspected external infiltration."
+        },
+        {
+          "t": "02:27:00",
+          "x": "TUC-25 established an isolation line outside the Engineering Corridor and ordered non-essential personnel to withdraw. Tactical personnel did not directly enter the blind spot where the device was located before confirmation was obtained."
+        },
+        {
+          "t": "02:32:18",
+          "x": "After TUC-25 confirmed the state of the passage, TUC-13 approached the device and found that it was repeatedly transmitting the same identity-verification text and showed no normal human confirmation response to disconnect commands. The device was placed in offline isolation."
+        },
+        {
+          "t": "02:41:00",
+          "x": "The peripheral mine-area door locks were confirmed normal and the suppression system remained operational. The device was transferred to the evidence storage room."
+        },
+        {
+          "t": "03:16:00",
+          "x": "An initial comparison found anomalous correlations among the release annotation, the deactivated access card, and the old maintenance work order; the related records were sealed."
+        }
+      ],
+      "cause": [
+        "The three stages of receiving inspection, access-control identity verification, and maintenance work order authorization did not form mutually independent review chains.",
+        "An annotation from the Director's office was wrongly treated as a substitute credential for procurement, containment control, and information security approval.",
+        "The deactivated identity card and the old maintenance work order gave the device the conditions needed for impersonation."
+      ],
+      "outcome": "No casualties. It was not confirmed that the core SCP-vein-572 suppression system was actually rewritten or shut down. Removable bionic facial components, an independent computing module, an unregistered short-range communications unit, and a partially abraded manufacturer marking were found inside the device casing.",
+      "warning": "The surviving characters of the marking resemble the identifier found in Anderson Robotics materials, but the marking alone is insufficient to prove that the device was manufactured or dispatched by that organization. The report must not be reduced to \"Anderson Robotics has breached SCP-vein-572 containment\" — that statement is inconsistent with the available evidence.",
+      "lv": 1,
+      "lvFull": 3
+    },
+    {
+      "id": "EC-68G",
+      "code": "AREA-372/INC/EC-68G",
+      "zh": "Facility-Wide Cascading Failure and Multi-Project Containment Breach",
+      "en": "FACILITY-WIDE CASCADING CONTAINMENT FAILURE",
+      "level": "Facility-wide cascading failure and multi-project containment breach",
+      "clearance": "Level 5",
+      "accent": "warn",
+      "date": "20██-██-██",
+      "dept": "AREA-372 Containment Control Center, Tactical Reporting Office",
+      "zones": [
+        "Armed Biohazard Isolation Zone (Zone B)",
+        "Heavy Containment Zone",
+        "Special Containment Zone",
+        "Mid-Level Mine Tunnel"
+      ],
+      "projects": [
+        "SCP-939",
+        "SCP-966",
+        "SCP-682",
+        "SCP-610 (Archived Sample)",
+        "SCP-vein-572"
+      ],
+      "units": [
+        "TUC-25",
+        "TUC-13",
+        "TUC-138-1",
+        "TUC-138-2",
+        "Site Engineering Team"
+      ],
+      "record": "Audio and partial telemetry available; video records from multiple areas interrupted or corrupted",
+      "summary": "At 13:00, a short circuit occurred at an aged cable splice in Zone B of the Armed Biohazard Isolation Zone, disabling primary lighting, several access-control controllers, and surveillance equipment. The backup power switchover failed to maintain the secure state of all containment doors, and several SCP-939 instances left their chambers. The fault propagated through a shared upstream distribution node into the Heavy Containment Zone, briefly interrupting the access control and monitoring functions of the SCP-966 containment unit; some equipment in the Special Containment Zone showed power fluctuations, and the SCP-682 containment unit entered a high-risk state for a time. Although the SCP-vein-572 suppression system in the deep mine had independent downstream lines, it was still affected by the shared upstream switchover node and was interrupted for a short period, causing localized spatial record drift.",
+      "casualties": {
+        "dead": 26,
+        "injured": 43,
+        "critical": 12
+      },
+      "timeline": [
+        {
+          "t": "13:00:00",
+          "x": "A short circuit occurred at an underground cable splice in Zone B. Protective devices tripped the faulted branch, de-energizing primary lighting and several access-control controllers in Zone B."
+        },
+        {
+          "t": "13:00:05",
+          "x": "The backup power system started, but during the switchover it could not supply continuous power to all access-control controllers. The monitoring center received multiple device-offline alarms."
+        },
+        {
+          "t": "13:00:10",
+          "x": "The access control of the SCP-939 containment chambers failed to hold the secure-locked state, and several instances entered the Zone B corridor. Door-status sensors and on-site video were lost at the same time."
+        },
+        {
+          "t": "13:02",
+          "x": "Zone B personnel sent distress messages. Because of vocal mimicry and congestion on the radio channels, the command center could not confirm the identity or location of the callers from voice alone, and sealed the main passages at both ends of Zone B."
+        },
+        {
+          "t": "13:05:18",
+          "x": "The site-wide containment breach alarm was escalated. TUC-25 was dispatched on receiving the report and reached its designated peripheral staging point before 13:07:00. This response time met the target standard, but does not mean the unit had entered the anomaly-affected area."
+        },
+        {
+          "t": "13:08",
+          "x": "An abnormal upstream power switchover in the Heavy Containment Zone interrupted access-control feedback and dedicated monitoring equipment. It was later confirmed that SCP-966 left its restricted unit and entered the adjacent corridor. Security personnel withdrew to the second isolation line."
+        },
+        {
+          "t": "13:10",
+          "x": "A group of auxiliary restraint devices in the Special Containment Zone returned unstable readings. SCP-682 remained inside its primary containment unit, and non-essential personnel were barred from approach."
+        },
+        {
+          "t": "13:12",
+          "x": "The SCP-vein-572 suppression system logged a brief interruption of power supply. Distance markers, navigation records, and personnel reports in the mid-level mine tunnel became inconsistent. The on-scene commander ordered a halt to deployments into the deep levels."
+        },
+        {
+          "t": "13:15",
+          "x": "The environmental control of the SCP-610 sample room raised an alarm. In-room parameters exceeded the preset range, but the status of the double-layer containment boundary showed no breach."
+        },
+        {
+          "t": "13:20",
+          "x": "TUC-13 arrived at the engineering staging point. After TUC-25 confirmed which technical passages were accessible, it split into two groups: one to handle the faulted Zone B branch and temporary power, the other to restore environmental control of the sample room at the perimeter."
+        },
+        {
+          "t": "13:25",
+          "x": "The engineering group located the faulted splice and confirmed that the faulted cable section had to be replaced. The temporary bypass serves only to maintain essential lighting, communications, and access-control status, and may not be regarded as a permanent repair."
+        },
+        {
+          "t": "13:30",
+          "x": "A localized electrical fire and ceiling damage were found near the fault point. The fire was brought under control, and the damaged passage was marked no-entry."
+        },
+        {
+          "t": "13:40",
+          "x": "Environmental control in the SCP-610 sample room was returned to the permitted range. The sample room remained sealed until follow-up testing confirmed the containment boundary intact."
+        },
+        {
+          "t": "13:50",
+          "x": "Replacement of the faulted cable section in Zone B was completed, and critical lighting and access control were restored. All containment doors were switched to manual re-verification status."
+        },
+        {
+          "t": "14:00",
+          "x": "After lighting, communications, and access-control status had been verified, TUC-25 entered Zone B section by section to conduct the search. Multiple fatalities and survivors were found. The SCP-939 instances involved were confined again through sectional sealing and controlled herding."
+        },
+        {
+          "t": "14:10",
+          "x": "TUC-25 and dedicated detection personnel moved into the Heavy Containment Zone. Near-infrared imaging and multi-source sensors were used to locate SCP-966; ordinary visible-light imagery was not used as the sole basis for location."
+        },
+        {
+          "t": "14:30",
+          "x": "After confirming the withdrawal route and the fire boundary, the response group used an approved suppression method to control one SCP-966 instance; the remaining instances were herded into a separate isolation unit."
+        },
+        {
+          "t": "15:00",
+          "x": "SCP-966 activity in the Heavy Containment Zone was restricted, and the area remained sealed pending continuous monitoring to confirm a stable state."
+        },
+        {
+          "t": "15:30",
+          "x": "The on-scene commander confirmed that all reported direct containment breaches were under control, but review of the SCP-vein-572 suppression system and some damaged areas was not yet complete. The alarm level was lowered rather than fully lifted."
+        },
+        {
+          "t": "15:45",
+          "x": "TUC-138-2 and site medical personnel entered the sections confirmed safe to triage the injured, provide emergency treatment, and arrange follow-up observation. Medical treatment and structural clearance proceeded in parallel."
+        },
+        {
+          "t": "16:00",
+          "x": "TUC-138-1 began clearing damaged equipment and debris in the safe area, retaining cables, controllers, and access-control components that may bear on the cause of the fault as evidence."
+        },
+        {
+          "t": "17:00",
+          "x": "Preliminary engineering checks of the SCP-682 containment unit were completed. Auxiliary equipment was restored and the primary containment measures remained effective."
+        },
+        {
+          "t": "18:00",
+          "x": "Review of the power supply and monitoring loops of the SCP-vein-572 suppression system was completed. Navigation readings in the mid-level mine tunnel gradually returned to consistency, but some passages still require re-surveying."
+        },
+        {
+          "t": "19:00",
+          "x": "The environmental control re-check of the SCP-610 sample room was completed. Restricted routine monitoring may resume only after two independent teams have verified the containment status."
+        },
+        {
+          "t": "20:00",
+          "x": "The site command held an incident assessment meeting. The direct containment breach phase was declared over; the overall status of AREA-372 was adjusted to \"CRITICAL / LIMITED OPERATION.\""
+        },
+        {
+          "t": "22:00",
+          "x": "The preliminary report was submitted for higher-level review. Casualty figures, maintenance acceptance, and the accountability investigation remain subject to subsequent updates."
+        }
+      ],
+      "cause": [
+        "The proximate cause was the short circuit at the aged cable splice in Zone B and the failure of the backup power switchover.",
+        "Shared upstream distribution and switchover nodes constituted a common-cause failure risk, causing areas that should have been isolated from one another to lose some critical functions simultaneously.",
+        "Existing engineering records had repeatedly identified line aging and the backup switchover problem, but remediation was given lower priority; financial and procurement records show anomalies in the related maintenance budget, with specific responsibility still to be established by the independent investigation team.",
+        "When de-energized, the access-control system failed to reliably hold a safe state and provided insufficient status feedback, extending the time required to confirm containment status.",
+        "The independent downstream lines of the SCP-vein-572 suppression system did not eliminate dependence on the upstream switchover — \"independent lines\" cannot substitute for independent power supply and independent verification.",
+        "Part of the emergency response at one point equated equipment restoration with area safety. Follow-up procedures must distinguish three separate determinations: \"power restored,\" \"containment status confirmed,\" and \"area reopened.\""
+      ],
+      "outcome": "26 dead (14 in Zone B and the adjacent corridor, 6 in the Heavy Containment Zone, 6 in other areas), 43 injured (12 critically). The overall containment capability assessment for AREA-372 was downgraded from \"stable\" to \"critical.\"",
+      "warning": "EC-68G was not caused independently by any single equipment failure, but was the combined result of aged wiring, inadequate failure protection, shared upstream facilities, and long-standing weak remediation. Facility reliability cannot be assessed solely on whether an individual piece of equipment is running.",
+      "lv": 0,
+      "lvFull": 4
+    },
+    {
+      "id": "K96-X",
+      "code": "AREA-372/EC/K96-X/REV.2",
+      "zh": "Major Containment Breach Caused by a Temporal Anomaly",
+      "en": "MAJOR BREACH VIA TEMPORAL ANOMALY",
+      "level": "Major containment breach caused by a temporal anomaly",
+      "clearance": "Level 5 (O5 Council, authorized investigators, and the Facility Director only)",
+      "accent": "finale",
+      "date": "20██-██-██",
+      "dept": "AREA-372 Containment Control Center, Tactical Reporting Office",
+      "zones": [
+        "Special Containment Zone",
+        "Office Area Perimeter",
+        "Outer Communications Node"
+      ],
+      "projects": [
+        "SCP-TUC-132█ (Neutralized)",
+        "SCP-096",
+        "K-96 Temporal Anomaly Countermeasure Device"
+      ],
+      "units": [
+        "TUC-25-D Squad",
+        "Containment Control Center",
+        "TUC-138-1",
+        "TUC-138-2"
+      ],
+      "record": "External audio and device telemetry largely intact; some video records inside the affected area contain temporal gaps that cannot be recovered through routine data repair",
+      "summary": "At 14:02, SCP-TUC-132█ broke out of its isolation room in the Special Containment Zone and triggered a temporal stasis effect several times inside the facility. Personnel and conventional equipment in the affected area could not move normally, while the entity was able to move freely within the range of the effect. TUC-25-D lost contact shortly after entering the main effect area; apart from Frangelin, the communications and intelligence analyst who remained at the outer communications node, all eight members of the squad were confirmed killed. With conventional containment measures unable to stop its continued movement, O5 authorized the emergency use of K-96 to present a strictly isolated facial image of SCP-096 within the entity's perceptual range, triggering the pursuit state and ultimately neutralizing it.",
+      "casualties": {
+        "dead": 31,
+        "injured": 62,
+        "critical": 12
+      },
+      "timeline": [
+        {
+          "t": "14:02:03",
+          "x": "SCP-TUC-132█ triggered a temporal stasis effect inside the isolation room. Several conventional monitoring devices logged interruptions, and the mechanical action of the access-control system stopped in an incomplete state."
+        },
+        {
+          "t": "14:02:05",
+          "x": "The Special Containment Zone main control room received the containment breach alarm. The automatic blast doors began to close but stopped in a half-closed state once the effect covered them."
+        },
+        {
+          "t": "14:02:10",
+          "x": "The entity left the isolation room and entered the peripheral corridor of the Special Containment Zone. Seven researchers, four security personnel, and six D-class personnel in the area lost normal mobility. All 17 were confirmed dead after the event ended."
+        },
+        {
+          "t": "14:03—14:05",
+          "x": "The entity moved along the perimeter of the Special Containment Zone and the Office Area, and the effect appeared in several adjacent areas as it moved. Office Area perimeter personnel attempted to evacuate; some access-control devices, indicator lights, and communications equipment could not respond in time."
+        },
+        {
+          "t": "14:04:47",
+          "x": "TUC-25-D reached the staging point outside the Special Containment Zone. This was approximately 2 minutes 42 seconds after the alarm, meeting the peripheral response standard. Because device readings were abnormal and the blast doors could not be reliably closed, the squad assembled outside the isolation line."
+        },
+        {
+          "t": "14:07:52",
+          "x": "On the instruction of the Containment Control Center, the eight on-site operators of TUC-25-D entered the perimeter of the Special Containment Zone. The communications and intelligence analyst Frangelin remained at the outer communications node in accordance with duty."
+        },
+        {
+          "t": "14:08:30",
+          "x": "Device telemetry recorded the temporal stasis effect covering the corridor where the squad was located once more. The squad members' vital-sign telemetry was lost in succession over the following tens of seconds."
+        },
+        {
+          "t": "14:09:40",
+          "x": "The outer communications node received an incomplete emergency-channel signal, after which the channel was lost. The remaining monitoring records show the entity still moving within the affected area."
+        },
+        {
+          "t": "14:10:12",
+          "x": "Frangelin reported the squad out of contact and the temporal anomaly still moving, and requested authorization to activate the highest-level countermeasure. The on-scene command submitted the emergency request to use K-96 up the authorization chain."
+        },
+        {
+          "t": "14:10:38",
+          "x": "Authorized O5 personnel approved a single activation of K-96. The authorization record explicitly notes that the device has not been validated in field use, and that permission rests solely on a combined judgment of the current casualty risk and the failure of conventional measures."
+        },
+        {
+          "t": "14:11:00",
+          "x": "Frangelin activated the pre-positioned K-96 device at the outer control point. The imagery module entered operation; external monitoring equipment could not resolve its output image, and the temporal anomaly monitor logged a brief signal change."
+        },
+        {
+          "t": "14:11:27",
+          "x": "It is presumed that the entity, while its temporal stasis effect was still active, perceived the facial image presented by K-96. SCP-096's anomalous pursuit state was triggered immediately."
+        },
+        {
+          "t": "14:11:40",
+          "x": "Non-optical monitoring equipment at the temporary outer isolation node recorded SCP-096 beginning to leave its original position. The peripheral isolation structure of the temporary node then lost integrity."
+        },
+        {
+          "t": "14:12:21",
+          "x": "SCP-096 entered the perimeter of the Special Containment Zone. Device records show the entity attempting to trigger the temporal stasis effect again, but the anomalous field failed to establish as fully as before."
+        },
+        {
+          "t": "14:12:45",
+          "x": "On-site sensors recorded a violent structural impact, after which the entity's anomalous signal disappeared. The residue and monitoring data together indicate that it sustained fatal damage."
+        },
+        {
+          "t": "14:13:00",
+          "x": "The temporal stasis effect dissipated completely. Normal movement and device records in the affected area resumed. SCP-096 gradually ceased its pursuit behavior after the target was neutralized, and was recontained by recovery personnel trained in sight avoidance."
+        },
+        {
+          "t": "14:15",
+          "x": "The Special Containment Zone re-entered lockdown. Non-essential personnel withdrew, and medical personnel entered the site after confirming that no section remained within the range of the temporal anomaly's effect."
+        },
+        {
+          "t": "14:25",
+          "x": "TUC-138-2 took charge of medical treatment, psychological assessment, and follow-up observation of the injured; TUC-138-1 began clearing damaged equipment and passages once the sections were confirmed safe."
+        },
+        {
+          "t": "15:00",
+          "x": "Both the temporary containment node and the original containment chamber of SCP-096 underwent review. Recontainment was confirmed, and all related image media were archived under the highest level of image control."
+        },
+        {
+          "t": "16:30",
+          "x": "The incident investigation team confirmed that the entity had been neutralized. Its residue was sealed and transferred to the Anomalous Object Research Department; destructive testing is prohibited until the risk assessment is complete."
+        },
+        {
+          "t": "18:00",
+          "x": "The Special Containment Zone remained sealed, and some corridors on the Office Area perimeter stayed closed. The emergency phase of the incident ended; follow-up repair and investigation were handed to Facility Management and the independent investigation team."
+        }
+      ],
+      "cause": [
+        "The original containment plan had an insufficient understanding of the anomaly's boundaries: its range of effect, the conditions for repeated triggering, and its interactions with other anomalies had not been adequately validated. The plan relied mainly on physical isolation and access control, and could not effectively address the entity's ability to pass through isolation structures that had not fully closed.",
+        "The emergency squad entered an unconfirmed effect area. TUC-25-D reached the peripheral staging point within the established response standard, but entered the main corridor without accurately confirming the boundary of the anomalous field. That outcome should not be attributed simply to insufficient response speed; the real deficiency was the facility's lack of a reliable process for detecting temporal anomaly boundaries and for remote handling.",
+        "The mechanism of K-96 remains an unproven hypothesis. This success does not establish that K-96 can reliably affect all temporal anomaly entities, nor that SCP-096 can necessarily cross other temporal stasis fields.",
+        "Missing records limited the incident review. No single video source may be relied upon; external audio, access-control records, device clocks, personnel vital signs, and on-site structural traces must be cross-checked."
+      ],
+      "outcome": "31 dead (8 TUC-25-D on-site operators, 17 in the peripheral corridor of the Special Containment Zone, 6 on the Office Area perimeter), 62 injured (12 critically). SCP-TUC-132█ is confirmed neutralized; SCP-096 has been recontained; K-96 has been deactivated and sealed.",
+      "warning": "The most important lesson of this incident is not that \"a temporal anomaly can be resolved by SCP-096,\" but rather that a single successful extreme measure cannot replace verifiable containment rules while the Foundation does not yet understand the interaction between two anomalies. This report must not be used as a basis for unauthorized reproduction of the event.",
+      "unresolved": [
+        "Does the temporal stasis effect of SCP-TUC-132█ have a fixed range, or does it change with the entity's state?",
+        "Why was SCP-096 able to keep moving in this incident, while the entity's attempt to re-establish the temporal stasis effect failed?",
+        "Did the temporal reference module of K-96 actually alter the way the image was presented, or did it only affect the anomalous entity's perception of the image?",
+        "Did SCP-096's pursuit mechanism briefly interfere with the temporal anomaly, or was this phenomenon merely an unreproducible incidental result?",
+        "Is the gap in on-site time records a direct result of the temporal stasis itself, or a secondary failure of monitoring equipment at the moment the anomaly ended?"
+      ],
+      "lv": 2,
+      "lvFull": 5
+    }
+  ]
+}

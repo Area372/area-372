@@ -1,0 +1,322 @@
+{
+  "note": "This table supports facility function planning and does not replace the formal containment files of each SCP item. Where the original setting and the AREA-372 specific measures differ, the difference must be marked explicitly in the item's own procedures. All zones are named by function, not in alphabetical order; the personnel living area is not an anomalous containment zone.",
+  "groups": [
+    {
+      "id": "adm",
+      "zh": "Administrative and Personnel Services",
+      "en": "ADMIN & PERSONNEL",
+      "accent": "adm",
+      "items": [
+        {
+          "id": "SCP-294",
+          "zh": "The Coffee Machine",
+          "en": "The Coffee Machine",
+          "cls": "Safe",
+          "measure": "Housed in a rest area under access control. Use requests, output contents and the identity of the user must all be logged; it is not to be treated as an unrestricted ordinary beverage dispenser.",
+          "risk": "Output contents are managed as samples. Request numbers and cup labels must be verified by two authorized personnel.",
+          "note": "An approved utilitarian anomalous facility. Its presence does not mean other anomalies may enter the personnel living area.",
+          "logs": [
+            "DLY-001"
+          ],
+          "lv": 0
+        }
+      ]
+    },
+    {
+      "id": "hcz",
+      "zh": "Heavy Containment",
+      "en": "HEAVY CONTAINMENT",
+      "accent": "mono",
+      "items": [
+        {
+          "id": "SCP-002",
+          "zh": "The \"Living\" Room",
+          "en": "The \"Living\" Room",
+          "cls": "Euclid",
+          "measure": "Separate containment chamber; maintain the power supply, negative pressure and other control conditions the item requires, with power-cutoff isolation and recovery procedures prepared.",
+          "risk": "Power loss and negative-pressure failure must be included in the common-cause failure assessment.",
+          "note": "",
+          "logs": [],
+          "lv": 2
+        },
+        {
+          "id": "SCP-966",
+          "zh": "Sleep Killers",
+          "en": "Sleep Killers",
+          "cls": "Euclid",
+          "measure": "Separate sealed containment chamber, using monitoring equipment suited to its visible-spectrum characteristics and periodic condition checks.",
+          "risk": "Ordinary visible-light imagery cannot reliably locate it. A single sensor output must not be used as the basis for a position determination.",
+          "note": "Near-infrared imaging and multi-source sensor records are the prescribed methods.",
+          "logs": [
+            "DLY-004",
+            "EC-68G"
+          ],
+          "lv": 3
+        },
+        {
+          "id": "SCP-096",
+          "zh": "The \"Shy Guy\"",
+          "en": "The \"Shy Guy\"",
+          "cls": "Euclid",
+          "measure": "Separate isolation chamber; routine optical surveillance and unauthorized copying, display or transmission of imagery are prohibited.",
+          "risk": "Facial imagery can trigger a pursuit state. All imagery carriers are sealed under the highest level of image control.",
+          "note": "The K-96 installation used its imagery carrier once; see K96-X.",
+          "logs": [
+            "DLY-002",
+            "K96-X"
+          ],
+          "lv": 3
+        },
+        {
+          "id": "SCP-895",
+          "zh": "Camera Disruption",
+          "en": "Camera Disruption",
+          "cls": "Euclid",
+          "measure": "Separate imagery-hazard control zone; its output must not be connected to the ordinary surveillance network without approval.",
+          "risk": "The restricted buffer must remain physically and logically isolated from the ordinary network.",
+          "note": "",
+          "logs": [
+            "DLY-003"
+          ],
+          "lv": 3
+        },
+        {
+          "id": "SCP-060",
+          "zh": "Infernal Occult Skeleton",
+          "en": "Infernal Occult Skeleton",
+          "cls": "Euclid",
+          "measure": "Dedicated plant quarantine and ignition-source management for the plant samples and related areas; isolation and fire emergency procedures are activated when the anomalous entity appears.",
+          "risk": "Sample imagery and sealed reference numbers must be checked one by one; automated sort output must not replace a physical count.",
+          "note": "",
+          "logs": [
+            "DLY-007"
+          ],
+          "lv": 2
+        },
+        {
+          "id": "SCP-019",
+          "zh": "The Monster Pot",
+          "en": "The Monster Pot",
+          "cls": "Euclid",
+          "measure": "The container is fixed and monitored individually, with periodic checks of container integrity and of the records of anomalous output.",
+          "risk": "Reproducing the sound by opening or striking the container is prohibited.",
+          "note": "",
+          "logs": [
+            "DLY-006"
+          ],
+          "lv": 2
+        },
+        {
+          "id": "SCP-029",
+          "zh": "Daughter of Shadows",
+          "en": "Daughter of Shadows",
+          "cls": "Euclid",
+          "measure": "Separate humanoid-anomaly containment chamber, with contact, observation and personnel entry restricted under the item's dedicated procedures.",
+          "risk": "Contact and observation require authorization each time and must not be folded into the general humanoid-anomaly workflow.",
+          "note": "",
+          "logs": [],
+          "lv": 2
+        }
+      ]
+    },
+    {
+      "id": "scz",
+      "zh": "Special Containment",
+      "en": "SPECIAL CONTAINMENT",
+      "accent": "mono",
+      "items": [
+        {
+          "id": "SCP-3199",
+          "zh": "Humans, Refuted",
+          "en": "Humans, Refuted",
+          "cls": "Keter",
+          "measure": "Double-layer isolation and secondary restriction measures suited to the item; reproduction, sample handling and experimental activity require specific authorization.",
+          "risk": "Reproductive activity requires specific authorization, and samples must not be transferred between zones.",
+          "note": "",
+          "logs": [],
+          "lv": 4
+        },
+        {
+          "id": "SCP-682",
+          "zh": "Hard-to-Destroy Reptile",
+          "en": "Hard-to-Destroy Reptile",
+          "cls": "Keter",
+          "measure": "Maintain the approved primary containment measures and prepare an independent emergency response; any conversation, contact or testing by personnel must satisfy the item's authorization requirements.",
+          "risk": "Critical operations require independent authorization by two people; the Facility Director must not hold sole control of keys or of review authority.",
+          "note": "Independent physical keys and a dual-confirmation system have been installed; key management is split among several people.",
+          "logs": [
+            "SCP-682-258X",
+            "DLY-009",
+            "EC-68G"
+          ],
+          "lv": 4
+        },
+        {
+          "id": "SCP-106",
+          "zh": "The Old Man",
+          "en": "The Old Man",
+          "cls": "Keter",
+          "measure": "Multi-layer isolation, standoff monitoring and clearing of the surrounding space; physical contact without approval is prohibited.",
+          "risk": "No supplies or passages that it could exploit may be left in the surrounding space.",
+          "note": "",
+          "logs": [],
+          "lv": 4
+        },
+        {
+          "id": "SCP-058",
+          "zh": "Heart of Darkness",
+          "en": "Heart of Darkness",
+          "cls": "Keter",
+          "measure": "Use the high-strength isolation and remote monitoring determined by the item risk assessment; restrict the movement paths and facility weak points it could exploit.",
+          "risk": "Movement paths must be restricted and facility weak points sealed.",
+          "note": "",
+          "logs": [],
+          "lv": 4
+        },
+        {
+          "id": "SCP-017",
+          "zh": "Shadow Person",
+          "en": "Shadow Person",
+          "cls": "Keter",
+          "measure": "Strictly control lighting, shadow projection and personnel entry routes; all testing requires separate approval.",
+          "risk": "Lighting and shadow projection are direct risk variables.",
+          "note": "",
+          "logs": [],
+          "lv": 4
+        }
+      ]
+    },
+    {
+      "id": "abca",
+      "zh": "Armed Bio-Containment-372",
+      "en": "ARMED BIO-CONTAINMENT",
+      "accent": "warn",
+      "items": [
+        {
+          "id": "SCP-939",
+          "zh": "With Many Voices",
+          "en": "With Many Voices",
+          "cls": "Keter",
+          "measure": "Group isolation and voice-risk procedures; segmented access control, emergency lighting, backup power and controlled ventilation.",
+          "risk": "Radio voice must not be used to confirm identity or position. Containment doors must fail safe to a locked state on power loss.",
+          "note": "Zone B power and access control are the site's highest-level common-cause failure risk.",
+          "logs": [
+            "SCP-939-1",
+            "DLY-008",
+            "EC-68G"
+          ],
+          "lv": 3
+        },
+        {
+          "id": "SCP-610",
+          "zh": "The Flesh That Hates (Sample)",
+          "en": "The Flesh That Hates",
+          "cls": "Keter",
+          "measure": "Sealed in a dedicated sample room, with dual personnel admission and dedicated contamination control; the isolation contingency is executed immediately on a temperature-control fault.",
+          "risk": "Temperature-control anomalies and breaches of the seal boundary must be two independent alarms and must not substitute for each other.",
+          "note": "The site holds only samples and has not received the primary instance.",
+          "logs": [
+            "EC-68G"
+          ],
+          "lv": 3
+        },
+        {
+          "id": "SCP-016",
+          "zh": "Infectious",
+          "en": "Infectious",
+          "cls": "Euclid",
+          "measure": "Samples, personnel protection and waste are managed to bloodborne biohazard standards.",
+          "risk": "Waste handling and personnel protection must not be folded into the general biocontainment workflow.",
+          "note": "",
+          "logs": [],
+          "lv": 3
+        },
+        {
+          "id": "SCP-047",
+          "zh": "Microbial Mutagen",
+          "en": "Microbial Mutagen",
+          "cls": "Keter",
+          "measure": "Sample handling and gas dispersal are restricted; all research is conducted inside approved isolation equipment.",
+          "risk": "Gas dispersal is the primary loss-of-control pathway.",
+          "note": "",
+          "logs": [],
+          "lv": 3
+        },
+        {
+          "id": "SCP-059",
+          "zh": "Radioactive Mineral",
+          "en": "Radioactive Mineral",
+          "cls": "Keter",
+          "measure": "Dedicated shielding, distance control and continuous monitoring; personnel exposure assessment is completed jointly by the project lead and the medical department.",
+          "risk": "Exposure assessment requires joint sign-off by the project and the medical department.",
+          "note": "",
+          "logs": [],
+          "lv": 3
+        }
+      ]
+    },
+    {
+      "id": "fire",
+      "zh": "SCP-457 Fire Zone",
+      "en": "FIRE ZONE",
+      "accent": "eng",
+      "items": [
+        {
+          "id": "SCP-457",
+          "zh": "Burning Man",
+          "en": "Burning Man",
+          "cls": "Euclid",
+          "measure": "Separate heat-resistant isolation, fire monitoring and dedicated suppression measures; maintain adequate fire separation from the other containment zones.",
+          "risk": "Test signals and genuine fires must be listed separately on the alarm interface and must not share a single display queue.",
+          "note": "",
+          "logs": [
+            "DLY-005"
+          ],
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "and",
+      "zh": "Anderson Robotics Anomaly Zone",
+      "en": "ANDERSON ROBOTICS",
+      "accent": "mono",
+      "items": [
+        {
+          "id": "AND-372",
+          "zh": "Pending Designation",
+          "en": "PENDING DESIGNATION",
+          "cls": "未评级",
+          "measure": "This zone is currently a reserved plan; it must not receive anomalous entities or artifacts while a project risk assessment, containment measures and authorization documents are missing.",
+          "risk": "Not activated. Any statement that something has been \"received\" conflicts with the available evidence.",
+          "note": "The unregistered bionic unit from the AND-372-01 incident is managed solely as investigative evidence and does not constitute acceptance of the zone.",
+          "logs": [
+            "AND-372-01"
+          ],
+          "lv": 1
+        }
+      ]
+    },
+    {
+      "id": "void",
+      "zh": "Invalidated Items",
+      "en": "INVALIDATED",
+      "accent": "finale",
+      "items": [
+        {
+          "id": "SCP-TUC-132█",
+          "zh": "Temporal Entity",
+          "en": "Temporal Entity",
+          "cls": "已无效化",
+          "measure": "Formerly contained in a separate isolation chamber in the special containment zone, with a double-layer reinforced alloy isolation structure, independent monitoring systems, remote access control and multiple emergency isolations.",
+          "risk": "Destructive testing is prohibited until the residue is sealed and examined. It must not continue to be listed as a live contained entity.",
+          "note": "Confirmed invalidated during incident K96-X. Historical record; not counted in the current containment inventory.",
+          "logs": [
+            "K96-X"
+          ],
+          "lv": 5
+        }
+      ]
+    }
+  ]
+}

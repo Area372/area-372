@@ -30,6 +30,10 @@
      界面文案词典（中文 → 英文）
      只覆盖"界面壳"文字；档案正文由 data/en/*.json 提供。
      ============================================================ */
+  /* 双语取值：TT(中文, 英文) —— 供模板里少量硬编码串使用 */
+  const LANG_IS_EN = () => { try { return AREA.getLang() === 'en'; } catch (e) { return false; } };
+  const TT = (zh, en) => (LANG_IS_EN() ? en : zh);
+
   const UI_DICT = {
     // 页面标题
     '塔卡尔地下综合区域': 'Takal Underground Complex',
@@ -139,6 +143,254 @@
     '特遣分队档案': 'Task Force Records',
     '无检索结果': 'No results',
     '加载中': 'LOADING',
+
+    /* ---- 界面框架（正式版英文化） ---- */
+    '推理核心': 'Inference Core',
+    '谢': 'Credits',
+    '设置': 'Settings',
+    '状态': 'STATUS',
+    '在押项目': 'CONTAINMENT ENTRIES',
+    '登记条目': 'REGISTRY ENTRIES',
+    '事件可读': 'INCIDENTS READABLE',
+    '访客': 'VISITOR',
+    '授权指令': 'DIRECTOR GRANT',
+    '结束会话': 'END SESSION',
+    '以访客身份继续': 'CONTINUE AS VISITOR',
+    '验证凭证': 'VERIFY',
+    '公开名册': 'Public roster',
+    '部分岗位凭证不在公开名册中，须使用标准岗位代号。': 'Some credentials are not on the public roster; use the standard post code.',
+    '留空并以访客身份继续时，仅开放公开档案层。': 'An empty field continues as a visitor with access to public records only.',
+    '点输入框右侧': 'Tap',
+    '可展开全部身份登记，任选其一即以该身份接入。': 'to expand the full registry and enter as any identity.',
+    '留空点「验证凭证」': 'Submit empty with VERIFY',
+    '已注册过开发者授权的会话将直接恢复，无需重新输入。': 'a session with a stored developer grant restores directly.',
+    '人员身份核验 · 请输入岗位或人员代号': 'Personnel verification · enter a post or personnel code',
+    '输入人员代号，或留空以访客身份继续': 'Enter a personnel code, or leave empty to continue as visitor',
+    '查看全部身份': 'Show all identities',
+    '全部身份登记': 'Global identity registry',
+    '公开名册': 'Public roster',
+    '界面语言': 'Interface language',
+    '此选项为开发者模式': 'Developer mode only',
+    '切换后将重新载入页面。': 'The page will reload after switching.',
+    '更新公告': 'Update log',
+    '致谢名单': 'Credits',
+    '设施状态': 'FACILITY STATUS',
+    '设施概览': 'Facility Overview',
+    '收容项目': 'Containment',
+    '事件档案': 'Incidents',
+    '日常记录': 'Daily Logs',
+    '特遣分队': 'Task Forces',
+    '内部调查': 'Internal',
+    '威胁评估': 'Threat Assessment',
+    '档案检索': 'Archive Search',
+    '终端主页': 'Terminal',
+    '设施总览': 'Facility Overview',
+    '新对话': 'New chat',
+    '历史对话': 'History',
+    '发送': 'Send',
+    '线路': 'Route',
+    '公益 API': 'Public API',
+    '自备 API': 'Custom API',
+    '关闭': 'Close',
+    '保存': 'Save',
+    '测试连接': 'Test connection',
+    '获取可调用的模型列表': 'Fetch available models',
+    '验证地址格式并修正': 'Validate and fix address',
+    '模型名': 'Model',
+    '温度': 'Temperature',
+    '设置': 'Settings',
+    '开发者模式': 'Developer mode',
+    '高频故障': 'High-frequency glitches',
+    '这个会让你的故障和故障彩蛋频率变高。': 'Raises the frequency of glitches and easter eggs.',
+    '故障频率': 'Glitch rate',
+    '通话设置': 'Call settings',
+    '她的声音': 'Her voice',
+    '说话识别': 'Speech recognition',
+    '通话行为': 'Call behaviour',
+    '插话打断': 'Barge-in',
+    '口语回答': 'Spoken answers',
+    '麦克风识别': 'Microphone input',
+    '试听': 'Preview',
+    '挂断': 'Hang up',
+    '通话中': 'In call',
+    '输入指令，如 status()': 'Enter a command, e.g. status()',
+    '执行': 'Run',
+    '未授权。': 'Not authorised.',
+    '未授权': 'Not authorised',
+    '清除站点数据': 'Clear site data',
+    '刷新即可恢复': 'refresh to restore',
+    '刷新可修复': 'refresh to repair',
+    '显示层受损': 'Display layer damaged',
+    '载入时间异常': 'LOADING STALLED',
+    '终端脚本没有正常启动。': 'Terminal script failed to start.',
+    '内核异常': 'KERNEL PANIC',
+    '显示层损坏': 'TERMINAL DAMAGE',
+    '（提示：刷新即可恢复）': '(refresh to restore)',
+    '（这是彩蛋，刷新就好）': '(this is an easter egg — just refresh)',
+
+    /* ---- 档案页面固定标签 ---- */
+    '未评级': 'Unrated',
+    '已无效化': 'Invalidated',
+    '威胁': 'THREAT',
+    '驻地': 'STATION',
+    '编制': 'TOC',
+    '总编制': 'TOTAL',
+    '人': 'PERSONNEL',
+    '组织身份': 'Organisation',
+    '创始人': 'Founder',
+    '起源': 'Origin',
+    '档案说明': 'File note',
+    '证据等级提示': 'Evidence level notice',
+    '本会话可见范围': 'Visible to this session',
+    '证据附件': 'Evidence attachments',
+    '威胁评估 · 终幕计划': 'Threat Assessment · Project Finale',
+    '安全主管大声说话': 'Security Chief Speaking Loudly',
+    '小E': 'Little E',
+    '被放逐者图书馆': 'Library of the Wanderers',
+    '[数据删除]': '[DATA EXPUNGED]',
+    '临界 / 有限运作': 'CRITICAL / LIMITED OPERATION',
+    '全面失效 / 站点失控': 'TOTAL FAILURE / SITE LOST',
+    '收容等级': 'Object Class',
+    '特殊收容措施': 'Special Containment Procedures',
+    '风险说明': 'Risk Note',
+    '备注': 'Note',
+    '日志': 'Logs',
+    '等级': 'CLEARANCE',
+    '许可等级': 'CLEARANCE',
+    '终端主页': 'Terminal',
+    '设施总览': 'Facility Overview',
+    '分区': 'Zones',
+    '历史': 'History',
+    '原则': 'Principles',
+    '现状': 'Current Status',
+    '概览': 'Overview',
+    '接收端回执': 'RECEIVER RECEIPT',
+    '交接注': 'HANDOVER NOTE',
+    '风险': 'RISK',
+    '证据袋': 'EVIDENCE BAG',
+    '留档说明': 'FILING NOTE',
+    '本账号': 'THIS ACCOUNT',
+    '对方': 'COUNTERPART',
+    '威胁评估档案': 'Threat Assessment Dossier',
+    '全站档案': 'Site Archive',
+    '返回': 'Back',
+    '上一页': 'Previous',
+    '下一页': 'Next',
+    '共': 'of',
+    '条': 'entries',
+    '项': ' items',
+    '共': 'of',
+    '全部': 'ALL',
+    '编制': 'TOC',
+    ' 人': ' PERSONNEL',
+
+    /* ===== 第三批：页面模板硬编码 ===== */
+    '美国内华达州 ████ 区域 · 塔卡尔矿洞群深层 · 建立于 195█ 年': 'NEVADA, USA · SITE ████ · TAKAL MINE NETWORK (DEEP) · EST. 195█',
+    'TOTAL FAILURE / 全面失效': 'TOTAL FAILURE',
+    '全面失效': 'TOTAL FAILURE',
+    '核心异常': 'Core Anomaly',
+    '异常矿脉网络': 'Anomalous Vein Network',
+    '原地抑制': 'In-situ Suppression',
+    '局部现实偏移': 'Localised Reality Displacement',
+    '全球灾难级风险建模': 'Global Catastrophe Risk Modelling',
+    '死亡': 'DEATHS',
+    '受伤': 'INJURED',
+    '重伤': 'CRITICAL',
+    '部门形象': 'Department Image',
+    '设施形象': 'Facility Image',
+    'SCP 基金会': 'SCP Foundation',
+    '基金会': 'Foundation',
+    '普通版本': 'Standard Version',
+    '（敬请期待）': '(coming soon)',
+    '（正在维护中……）': '(under maintenance ...)',
+    '打开': 'Open',
+    '协议': 'licence',
+    '剧个': 'x',
+    '工程部': 'Engineering',
+    '行政部': 'Administration',
+    '接入索引': 'Access Index',
+    '外部资料库': 'External Reference',
+    '基础信息': 'Basic Information',
+    '设施性质': 'Facility Nature',
+    '历史沿革': 'Historical Development',
+    '设施分区': 'Facility Zones',
+    '管理要求': 'Management Requirements',
+    '支援体系': 'Support Systems',
+    '各事故的确切日期及部分记录被遮蔽。顺序依据报告之间的交叉引用关系推定。': 'Exact dates and parts of these reports are redacted. Order is inferred from cross-references between reports.',
+    '人': ' personnel',
+    '核心请求': 'Core Request',
+    '呈交人': 'Submitted By',
+    '签署状态': 'Signature Status',
+    '调查对象': 'Subjects of Investigation',
+    '七组异常': 'Seven Anomaly Groups',
+    '边界 / Evidence Limits': 'Limits / Evidence Boundaries',
+    '证据汇编 O1-A ~ O1-G': 'Evidence Compilation O1-A ~ O1-G',
+    '附件目录 A ~ L': 'Attachment Index A ~ L',
+    '关联卷宗': 'Related Dossiers',
+    '证据处理原则': 'Evidence Handling Principles',
+    '白底印刷件扫描': 'scanned print, white background',
+    '威胁': ' THREAT',
+    '标志': 'Emblem',
+    '内部章节': 'Internal Chapters',
+    '收录于本卷「内部」章节，需': 'contained in the Internal chapters of this dossier; requires',
+    '阵营档案': 'Faction Dossiers',
+    '该标签页不属于当前身份': 'This tab is not available to the current identity',
+    '每个阵营的档案只对本阵营的授权身份开放。当前会话未持有本条目的访问凭据。': 'Each faction dossier is open only to authorised identities of that faction. This session holds no credential for this entry.',
+    '卷宗': 'Dossier',
+    '当前会话': 'current session',
+    '需要': 'requires',
+    '对应阵营身份': 'matching faction identity',
+    '判定': 'determination',
+    '审计记录': 'Audit record',
+    '已写入': 'written',
+    '剧本': 'Scripts',
+    '影像与广播脚本的存放目录。条目正文尚未接入，当前仅登记标题与编号。': 'Storage for film and broadcast scripts. Entry bodies are not connected yet; only titles and numbers are registered.',
+    '剧本': 'Script',
+    '待撰写': 'To be written',
+    '未添加': 'Not added',
+    '安保': 'SECURITY',
+    '安保许可等级': 'Clearance Ladder',
+    '剧本': 'Scripts',
+    '边界 / Evidence Limits': 'Limits / Evidence Boundaries',
+    '边界 / 证据限制': 'Limits / Evidence Boundaries',
+    '· 当前会话': ' · CURRENT SESSION',
+    '人员权限总览': 'Personnel Clearance Overview',
+    '岗位': 'POST',
+    '代号': 'CODE',
+    '许可': 'CLEARANCE',
+    '标记': 'FLAG',
+    '站点实时指标': 'Site Live Metrics',
+    '加密档案索引': 'Encrypted Archive Index',
+    '编号': 'NO.',
+    '名称': 'NAME',
+    '保留限制': 'RESTRICTION',
+    '议会通告': 'Council Notices',
+    '另有': 'A further',
+    '条议会通告需 6 级权限。该等级不在现行体系中。': ' council notices require Level 6. That level does not exist in the current system.',
+    '议事原则': 'Deliberation Principles',
+    '会话记录': 'Session Log',
+    '风险': 'RISK ',
+    '对方': 'COUNTERPART',
+    '留档会话': 'Archived Session',
+    '本目录由安保值班链自行维护，未纳入站点正式档案编号体系。目录内仅有 1 个文件。': 'This index is maintained by the security duty chain and is outside the official archive numbering system. It holds 1 file.',
+    '来源不明 · 未经批准': 'ORIGIN UNKNOWN · UNAPPROVED',
+    '项': ' items',
+    '输入档案编号、SCP 编号或关键词。检索范围仅包含当前': 'Enter an archive number, SCP designation or keyword. Scope is limited to records readable at the current',
+    '可读的档案。': ' clearance.',
+    '输入关键词开始检索': 'Type a keyword to begin searching',
+    '页面加载中': 'LOADING',
+    '等待人员身份核验 ……': 'AWAITING PERSONNEL VERIFICATION ...',
+    '常见原因：': 'Common causes:',
+    '・文件被其它程序（压缩包预览、聊天窗口）打开，而不是真实文件': '- the file was opened by another program (archive preview, chat window) instead of a real browser',
+    '・浏览器版本过旧，建议用': '- the browser is out of date; try',
+    '・文件没有完整下载（大小应为约 1.4 MB）': '- the download is incomplete (expected size about 1.4 MB)',
+    '试试：把文件解压／保存到桌面，右键 → 打开方式 → Chrome。': 'Try: extract or save the file to the desktop, then right-click - Open with - Chrome.',
+    '普通版本': 'Standard Version',
+    '（敬请期待）': '(coming soon)',
+    '（正在维护中……）': '(under maintenance ...)',
+    '我们向下掘进，我们向上守望。': 'We dig downward. We stand watch above.',
+    '点击任一身份即以该身份接入，授权长期有效': 'Tap any identity to enter as it; the authorisation persists.',
+    '：清洁工 / 工程师 / 修理工 / 科研人员': ': Janitor / Engineer / Mechanic / Researcher',
   };
 
   let _dictKeys = null;
@@ -170,6 +422,8 @@
       _localize(root);
     } catch (e) { /* 本地化失败不应影响页面渲染 */ }
   }
+  /* 供动态面板（AI / 设置 / 终端 / 通话 / 皮肤）在构建完成后调用 */
+  window.AREA_L10N = localize;
 
   function _localize(root) {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
@@ -295,9 +549,9 @@
             <path d="M4.5 2H2v8h8V7.5"/><path d="M7 1h4v4"/><path d="M11 1L5.5 6.5"/></svg>
           ${esc(wiki.zh)}
         </a>
-        <div class="tier">${factionIcon(sess.faction || 'unreg')}<span class="dot"></span>${esc(sess.displayEn || sess.display)}</div>
+        <div class="tier">${factionIcon(sess.faction || 'unreg')}<span class="dot"></span>${sess.sigil ? `<b class="id-sigil">${esc(sess.sigil)}</b>` : ''}${esc(sess.displayEn || sess.display)}</div>
         <b>${esc(ownLabel())}</b> · ${esc(sess.deptEn || sess.dept)}<br>
-        BUILD 372.1.26
+        BUILD ${esc(SITE.site.build || '372.1.54')}
       </div>`;
     document.body.appendChild(side);
 
@@ -336,7 +590,7 @@
       <div class="top-tools">
         <button type="button" class="top-tool" id="noticeBtn" title="更新公告" aria-label="更新公告">?</button>
         <button type="button" class="top-tool" id="creditBtn" title="致谢名单" aria-label="致谢名单">谢</button>
-        ${AREA.hasAnyGrant() ? `<button type="button" class="top-tool set-btn" id="settingsBtn" title="设置" aria-label="设置">☼</button>` : ''}
+        <button type="button" class="top-tool set-btn" id="settingsBtn" title="设置" aria-label="设置">☼</button>
       </div>
       <a class="top-search" href="search.html">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -344,7 +598,7 @@
         <span>档案检索</span>
       </a>
       <div class="top-user">
-        <span class="u">${esc(sess.display)}</span>
+        <span class="u">${sess.sigil ? `<b class="id-sigil">${esc(sess.sigil)}</b> ` : ''}${esc(sess.display)}</span>
         <span class="c">${esc(ownLabel())}</span>
         <span class="clear" id="logoutBtn" title="结束会话">✕</span>
       </div>
@@ -364,7 +618,8 @@
     const lg = $('#logoutBtn');
     if (lg) lg.addEventListener('click', () => {
       AREA.clearSession();
-      if (SESS.grant) { AREA.clearGrant(); AREA.clearLuozi(); }   // 授权会话登出即解除授权
+      /* 授权不随登出解除（与核心设定一致：只有清除站点数据才会失效）。
+         这样下次在核验页留空点「验证凭证」即可直接恢复开发者会话。 */
       if (window.__SINGLE__) { location.hash = '#index'; location.reload(); }
       else location.href = 'index.html';
     });
@@ -435,9 +690,9 @@
 
     /* 世界观选项。locked 项需要 director grant 才可见。 */
     const ITEMS = [
-      { id: 'normal', name: '普通版本', tag: 'STANDARD' },
-      { id: '5k', name: '5K', tag: 'ALT-CANON', is5k: true, soon: '敬请期待' },
-      { id: 'script', name: '剧本', tag: 'SCREENPLAY', locked: true, soon: '正在维护中……' }
+      { id: 'normal', name: TT('普通版本','Standard Version'), tag: 'STANDARD' },
+      { id: '5k', name: '5K', tag: 'ALT-CANON', is5k: true, soon: TT('敬请期待','Coming soon') },
+      { id: 'script', name: TT('剧本','Scripts'), tag: 'SCREENPLAY', locked: true, soon: TT('正在维护中……','Under maintenance') }
     ];
 
     const visible = ITEMS.filter(it => !it.locked || grant);
@@ -508,7 +763,7 @@
     });
 
     bind('settingsBtn', () => {
-      if (!AREA.hasAnyGrant()) return;   // 内测门禁：非授权会话不得进入语言设置
+      const isDev2 = (() => { try { return AREA.hasAnyGrant(); } catch (e) { return false; } })();
       const cur = AREA.getLang();
       const pfc = (() => { try { return JSON.parse(localStorage.getItem('area372.glitchpf')) || {}; } catch (e) { return {}; } })();
       const pOn = !!pfc.on;
@@ -549,16 +804,12 @@
           .dev-slide input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;
             background:#e2542b;cursor:pointer;border:0}
         </style>
-        <div class="dev-tag">
-          <span class="dt-dot"></span>
-          <span class="dt-txt">此选项为开发者模式</span>
-        </div>
         <div class="note" style="margin-top:18px">
           <span class="lbl">说明</span>
-          切换后将重新载入页面。界面与已翻译的档案会切换语言；部分长档案的英文译本仍在补全中，未翻译的部分会暂时保留中文原文。
+          切换后将重新载入页面。界面、档案与全部 45 个身份的登入用语都会随语言切换。
         </div>
 
-        <div class="dev-block">
+        ${isDev2 ? `<div class="dev-block">
           <div class="dev-row">
             <span class="dev-lab">高频故障</span>
             <button type="button" class="dev-sw${pOn ? ' on' : ''}" id="pfSw"
@@ -569,7 +820,7 @@
             <label class="dev-sl">故障频率 <b id="pfVal">${pRate}%</b></label>
             <input type="range" id="pfRange" min="1" max="100" step="1" value="${pRate}">
           </div>
-        </div>
+        </div>` : ''}
       `, 'var(--eng)');
 
       (function bindPF() {
@@ -601,7 +852,6 @@
 
       document.querySelectorAll('.lang-opt').forEach(b => {
         b.addEventListener('click', () => {
-          if (!AREA.hasAnyGrant()) { closeModal(); return; }
           const l = b.dataset.lang;
           if (l === cur) { closeModal(); return; }
           AREA.setLang(l);
@@ -659,7 +909,9 @@
       finale: 'var(--finale)', o5: 'var(--o5)', isa: 'var(--isa)',
       omega: 'var(--omega)', mono: 'var(--fg)'
     };
-    document.documentElement.style.setProperty('--accent', map[accent] || 'var(--fg)');
+    /* 支持身份专属十六进制配色 */
+    const val = /^#([0-9a-fA-F]{6})$/.test(accent || '') ? accent : (map[accent] || 'var(--fg)');
+    document.documentElement.style.setProperty('--accent', val);
   }
 
   /* ============================================================
@@ -771,7 +1023,7 @@
           </div>
           <div class="note" style="margin-top:26px">
             <span class="lbl">档案原则</span>
-            任何文件若与最新现场状态不一致，应先核对文件编制日期、修订记录与事件编号，而不是直接把其中一份认定为虚假。
+            ${TT('任何文件若与最新现场状态不一致，应先核对文件编制日期、修订记录与事件编号，而不是直接把其中一份认定为虚假。','Where a document disagrees with the latest site status, check its compilation date, revision history and incident numbers before declaring any single copy false.')}
           </div>
           <div style="margin-top:22px"><a class="btn" href="overview.html">进入设施概览 →</a></div>
         </section>
@@ -829,8 +1081,8 @@
           </div>
           <div class="note warn" style="margin-top:22px">
             <span class="lbl">宣传栏 · 内容复核</span>
-            设施宣传材料载明「Absolutely no containment breaches」「The lowest D-Class turnover rate」「The best work-life balance」。
-            以上表述与 EC-68G、K96-X 及人员自然损耗记录所载事实不符，应作为宣传口径而非事实陈述引用。
+            ${TT('设施宣传材料载明','Facility publicity material states')} "Absolutely no containment breaches" / "The lowest D-Class turnover rate" / "The best work-life balance".
+            ${TT('以上表述与 EC-68G、K96-X 及人员自然损耗记录所载事实不符，应作为宣传口径而非事实陈述引用。','These claims contradict EC-68G, K96-X and the recorded attrition figures, and should be cited as publicity rather than fact.')}
           </div>
         </section>
 
@@ -975,13 +1227,13 @@
 
         <div class="note" style="margin-bottom:24px">
           <span class="lbl">可见范围</span>
-          登记条目共 ${all.length} 条，当前许可等级（${esc(ownLabel())}）可读取其中
-          <b style="color:var(--fg)">${visCount}</b> 条详情。
-          其余条目仍会显示编号与分区，但收容措施不对本会话开放。
+          ${TT('登记条目共','Registry holds')} ${all.length} ${TT('条，当前许可等级（','entries; at clearance (')}${esc(ownLabel())}${TT('）可读取其中',') you can read')}
+          <b style="color:var(--fg)">${visCount}</b> ${TT('条详情。','entries in detail.')}
+          ${TT('其余条目仍会显示编号与分区，但收容措施不对本会话开放。','Other entries still show numbers and zones, but containment procedures are withheld from this session.')}
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px" id="filterBar">
-          <button class="chip on" data-g="all">全部 ${all.length}</button>
+          <button class="chip on" data-g="all">${TT("全部","ALL")} ${all.length}</button>
           ${d.groups.map(g => `<button class="chip" data-g="${g.id}">${esc(g.zh)} ${g.items.length}</button>`).join('')}
         </div>
 
@@ -990,7 +1242,7 @@
             const locked = !can(it.lv);
             const cls = (it.cls || '').toLowerCase();
             const clsKey = cls.indexOf('keter') >= 0 ? 'keter' : cls.indexOf('euclid') >= 0 ? 'euclid'
-              : cls.indexOf('safe') >= 0 ? 'safe' : (cls.indexOf('无效') >= 0 ? 'void' : '');
+              : /safe/i.test(cls) ? 'safe' : ((cls.indexOf('无效') >= 0 || /invalid/i.test(cls)) ? 'void' : '');
             return `<button class="scp-card a-${it._g.accent} ${locked ? 'is-locked' : ''}"
                       data-id="${esc(it.id)}" data-group="${esc(it._g.id)}" data-lock="${locked ? it.lv : ''}">
               <div class="row1">
@@ -1271,7 +1523,7 @@
               </div>
               <div class="meta">
                 <span>驻地 <b>${esc(t.station)}</b></span>
-                <span>编制 <b>${t.crew.reduce((n, c) => n + c.n, 0)} 人</b></span>
+                <span>${TT("编制","TOC")} <b>${t.crew.reduce((n, c) => n + c.n, 0)}${TT(" 人"," PERSONNEL")}</b></span>
                 <span>状态 <b>${esc(t.state)}</b></span>
               </div>
               <p>${esc(t.duty)}</p>
@@ -1289,7 +1541,7 @@
         <dl class="kv">
           <dt>驻地</dt><dd>${esc(it.station)}</dd>
           <dt>状态</dt><dd>${esc(it.state)}</dd>
-          <dt>总编制</dt><dd>${it.crew.reduce((n, c) => n + c.n, 0)} 人</dd>
+          <dt>${TT("总编制","TOTAL")}</dt><dd>${it.crew.reduce((n, c) => n + c.n, 0)}${TT(" 人"," PERSONNEL")}</dd>
         </dl>
         <div class="mlabel">组建目的 / Mandate</div>
         <div class="mtext">${esc(it.duty)}</div>
@@ -1518,7 +1770,7 @@
           </figure>
           <div style="min-width:0;flex:1">
             <div class="code" style="font-size:10px;letter-spacing:.2em;color:var(--finale);margin-bottom:10px">THREAT LEVEL · ${esc(d.threat.level)}</div>
-            <div class="disp" style="font-size:20px;letter-spacing:.1em">${esc(d.threat.levelZh)}威胁</div>
+            <div class="disp" style="font-size:20px;letter-spacing:.1em">${esc(d.threat.levelZh)}${TT('威胁',' THREAT')}</div>
             <p class="sm dim" style="margin-top:12px;line-height:1.85">${d.threat.reasons.map(esc).join('')}</p>
           </div>
         </div>
@@ -1579,11 +1831,11 @@
         <section class="sec">
           <div class="sec-h"><span class="no">05</span><h2>内部章节</h2><span class="en">Internal</span></div>
           ${!isFull ? `<div class="locked-note" style="margin:12px 0 0">
-              <b>组织历史 · 管理体系 · 研究体系 · 后勤 · 对外关系 · 情报状态 · 行动评估</b>
+              <b>${TT('组织历史 · 管理体系 · 研究体系 · 后勤 · 对外关系 · 情报状态 · 行动评估','Organisation history · Governance · Research · Logistics · External relations · Intelligence · Operations assessment')}</b>
               收录于本卷「内部」章节，需 <b>${esc(lvFull(6))}</b>。
               <br><br>
-              基金会知道这个组织是怎么开始的。关于它之后十七年发生了什么、现在有多少人、基地在哪里——
-              我们没有可靠情报。这部分不是被加密了，是从来就没有被写入。
+              ${TT('基金会知道这个组织是怎么开始的。关于它之后十七年发生了什么、现在有多少人、基地在哪里——','The Foundation knows how this organisation began. What happened in the seventeen years after, how many people it has now, where its bases are —')}
+              ${TT('我们没有可靠情报。这部分不是被加密了，是从来就没有被写入。','We have no reliable intelligence. This section was never written, not merely redacted.')}
             </div>` : `
             <div class="grid c2">
               ${d.history.map(h => `<div class="zone a-finale"><h3 style="font-size:14px">${esc(h.zh)}</h3><p>${esc(h.body)}</p></div>`).join('')}
@@ -1683,12 +1935,12 @@
               <span class="tid">${esc(t.id)}</span>
               <h3>${esc(t.title)}</h3>
               <span class="kind">${esc(t.kind)}</span>
-              <span class="risk ${t.risk === '高' || t.risk === '极高' ? 'high' : ''}">风险 ${esc(t.risk)}</span>
+              <span class="risk ${['高','极高','High','Critical','EXTREME'].includes(t.risk) ? 'high' : ''}">${TT("风险","RISK")} ${esc(t.risk)}</span>
             </div>
             <div class="thread-body">
               <div style="margin-bottom:14px;display:flex;gap:16px;flex-wrap:wrap">
                 <span class="kind">本账号 · ${esc(SESS.display)}</span>
-                <span class="kind">对方 · ${esc(t.with)}</span>
+                <span class="kind">${TT("对方","COUNTERPART")} · ${esc(t.with)}</span>
               </div>
               <p class="thread-sum">${esc(t.summary)}</p>
               ${t.msgs.map(msgHtml).join('')}
@@ -1714,7 +1966,7 @@
               </div>`).join('')}
             </div>
             <div style="margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-              <span class="seal"><span class="dot"></span>已发送 律法左手</span>
+              <span class="seal"><span class="dot"></span>${TT('已发送 律法左手','TRANSMITTED')}</span>
               <span class="sm dim2">接收端回执 · ${esc(d.dossier.transmission[d.dossier.transmission.length - 1].t)}</span>
             </div>
             <div class="note" style="margin-top:20px"><span class="lbl">交接注</span>${esc(d.dossier.finalNote)}</div>
@@ -1764,12 +2016,12 @@
               <span class="tid">${esc(t.id)}</span>
               <h3>${esc(t.title)}</h3>
               <span class="kind">${esc(t.kind)}</span>
-              <span class="risk ${t.risk === '高' || t.risk === '极高' ? 'high' : ''}">风险 ${esc(t.risk)}</span>
+              <span class="risk ${['高','极高','High','Critical','EXTREME'].includes(t.risk) ? 'high' : ''}">${TT("风险","RISK")} ${esc(t.risk)}</span>
             </div>
             <div class="thread-body">
               <div style="margin-bottom:14px;display:flex;gap:16px;flex-wrap:wrap">
                 <span class="kind">本账号 · ${esc(SESS.display)}</span>
-                <span class="kind">对方 · ${esc(t.with)}</span>
+                <span class="kind">${TT("对方","COUNTERPART")} · ${esc(t.with)}</span>
               </div>
               <p class="thread-sum">${esc(t.summary)}</p>
               ${t.msgs.map(msgHtml).join('')}
@@ -1824,7 +2076,7 @@
             }).join('')}
           </div>
           <p class="sm dim2" style="margin-top:16px">
-            说明：即便拥有 5 级权限，也遵循「须知」原则，并非能随意查看所有文件。6 级不在现行体系中。
+            ${TT('说明：即便拥有 5 级权限，也遵循「须知」原则，并非能随意查看所有文件。6 级不在现行体系中。','Note: even at Level 5, need-to-know applies — not every file is readable. Level 6 does not exist in the current system.')}
           </p>
         </section>
 
@@ -1842,7 +2094,7 @@
                     <span class="n">${p.lv}</span></div></td>
                   <td>${esc(p.state)}</td>
                   <td class="flag-cell">${esc(p.flag)}</td>
-                  <td class="${p.risk === '极高' ? 'risk-vh' : p.risk === '高' ? 'risk-h' : 'flag-cell'}">${esc(p.risk)}</td>
+                  <td class="${['极高','Critical','EXTREME'].includes(p.risk) ? 'risk-vh' : ['高','High'].includes(p.risk) ? 'risk-h' : 'flag-cell'}">${esc(p.risk)}</td>
                 </tr>`).join('')}
               </tbody>
             </table>
@@ -1923,7 +2175,7 @@
     solo.innerHTML = `
       <header class="solo-bar">
         <div class="sb-left">
-          <span class="sb-title">剧本</span>
+          <span class="sb-title">${TT('剧本','Scripts')}</span>
           <span class="sb-sub">SCREENPLAY</span>
         </div>
         <div class="sb-right">
@@ -1956,18 +2208,18 @@
     }
 
     const items = [
-      { no: '01', t: '5K 剧本', sub: 'FIVE-K · ALT-CANON', state: '待撰写', live: true },
-      { no: '02', t: '未添加', sub: 'EMPTY SLOT', state: '' },
-      { no: '03', t: '未添加', sub: 'EMPTY SLOT', state: '' },
-      { no: '04', t: '未添加', sub: 'EMPTY SLOT', state: '' }
+      { no: '01', t: TT('5K 剧本','5K SCRIPTS'), sub: 'FIVE-K · ALT-CANON', state: TT('待撰写','TO BE WRITTEN'), live: true },
+      { no: '02', t: TT('未添加','EMPTY'), sub: 'EMPTY SLOT', state: '' },
+      { no: '03', t: TT('未添加','EMPTY'), sub: 'EMPTY SLOT', state: '' },
+      { no: '04', t: TT('未添加','EMPTY'), sub: 'EMPTY SLOT', state: '' }
     ];
     const filled = items.filter(x => x.live).length;
 
     main.innerHTML = `
       <div class="solo-head">
-        <h1>剧本</h1>
+        <h1>${TT('剧本','Scripts')}</h1>
         <div class="solo-cn">SCREENPLAY ARCHIVE · ${filled} / ${items.length}</div>
-        <p class="solo-lead">影像与广播脚本的存放目录。条目正文尚未接入，当前仅登记标题与编号。</p>
+        <p class="solo-lead">${TT('影像与广播脚本的存放目录。条目正文尚未接入，当前仅登记标题与编号。','Storage for film and broadcast scripts. Entry bodies are not connected yet; only titles and numbers are registered.')}</p>
       </div>
       <div class="sc-list">
         ${items.map(it => it.live ? `
@@ -2030,12 +2282,12 @@
             <div class="lt">安全主管大声说话</div>
             <div class="lz">BROADCAST CAPTURE · 来源不明 · 未经批准</div>
           </div>
-          <div class="lg">1 项</div>
+          <div class="lg">1${TT(' 项',' ITEM')}</div>
         </div>
 
         <div class="note" style="margin-top:26px">
           <span class="lbl">目录说明</span>
-          该文件由一名未登记的操作者在安保值班终端上创建，创建时间与 IS-07 死亡当夜的门禁缓存导出时间重合。创建者字段为空。
+          ${TT('该文件由一名未登记的操作者在安保值班终端上创建，创建时间与 IS-07 死亡当夜的门禁缓存导出时间重合。创建者字段为空。','This file was created on a security duty terminal by an unregistered operator. Its creation time coincides with the export of the access-control cache on the night IS-07 died. The creator field is empty.')}
         </div>
 
         ${footer()}
@@ -2397,10 +2649,9 @@
     return `<div class="foot">
       <div>AREA-372 · TAKAL UNDERGROUND COMPLEX · BUILD 372.1.26 · SESSION ${esc(SESS.displayEn || SESS.display)} · ${esc(ownLabel())}</div>
       <div class="fc">
-        本页面为基于 SCP 基金会设定的原创同人作品，非官方站点。SCP 基金会设定内容遵循
+        ${TT('本页面为基于 SCP 基金会设定的原创同人作品，非官方站点。SCP 基金会设定内容遵循 ','This page is an original fan work based on the SCP Foundation setting; it is not an official site. SCP Foundation setting content is used under the licence ')}
         <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.zh" target="_blank" rel="noopener">CC BY-SA 3.0</a>
-        协议；AREA-372、TUC 系列、终幕计划及相关人物、事件、档案编号均为本项目原创设定。
-        页面内容为虚构创作，与现实中的任何机构、个人、事件无关。
+        ${TT(' 协议；AREA-372、TUC 系列、终幕计划及相关人物、事件、档案编号均为本项目原创设定。页面内容为虚构创作，与现实中的任何机构、个人、事件无关。',' . AREA-372, the TUC series, Project Finale and all related persons, incidents and archive numbers are original to this project. All page content is fiction and unrelated to any real organisation, person or event.')}
         <br>外部资料库：<a href="${esc(wiki.href)}" target="_blank" rel="noopener">${esc(wiki.zh)}</a>
       </div>
     </div>`;
@@ -2454,7 +2705,26 @@
       if (form) {
         form.addEventListener('submit', async e => {
           e.preventDefault();
-          const val = inp ? inp.value : '';
+          const val = (inp ? inp.value : '').trim();
+
+          /* 留空点「验证凭证」：已注册过开发者的直接恢复授权，不必重敲或走访客 */
+          if (!val && !passMode) {
+            try {
+              if (AREA.hasGrant && AREA.hasGrant()) {
+                const cfg0 = await AREA.site();
+                const s0 = AREA.grantSession(cfg0);
+                if (inp) inp.blur();
+                return AREA.runScene(s0, 'home.html');
+              }
+              if (AREA.hasLuozi && AREA.hasLuozi()) {
+                const cfg1 = await AREA.site();
+                const s1 = AREA.luoziSession(cfg1);
+                if (inp) inp.blur();
+                return AREA.runScene(s1, 'home.html');
+              }
+            } catch (err) { console.warn('[AREA-372] 恢复授权失败，按普通流程继续', err); }
+          }
+
           const sess = passMode
             ? await AREA.submitAuth(pendingCode, val)
             : await AREA.submitAuth(val);
@@ -2700,8 +2970,21 @@
     /* 无论中间哪一步出错，最终都一定渲染出页面——绝不停在加载界面 */
     async function enter(raw, pass) {
       let sess = null;
+      const empty = !String(raw || '').trim();
+      /* 留空点验证凭证：已注册过开发者的，直接恢复授权会话 */
+      if (empty && !pass) {
+        try {
+          if (AREA.hasGrant && AREA.hasGrant()) {
+            const cfg0 = await AREA.site();
+            sess = AREA.grantSession(cfg0);
+          } else if (AREA.hasLuozi && AREA.hasLuozi()) {
+            const cfg1 = await AREA.site();
+            sess = AREA.luoziSession(cfg1);
+          }
+        } catch (err) { console.warn('[AREA-372] 恢复授权失败', err); }
+      }
       try {
-        sess = await AREA.submitAuth(raw || '', pass);
+        if (!sess) sess = await AREA.submitAuth(raw || '', pass);
         if (sess && sess.needPass) {
           const p = window.prompt('该凭证需要二级口令：');
           if (p === null) return;
@@ -2733,7 +3016,11 @@
   async function route() {
     if (_routing) return;
     _routing = true;
-    try { await _route(); } finally { _routing = false; }
+    try { await _route(); } finally {
+      _routing = false;
+      /* 渲染完成后再走一遍本地化：覆盖动态构建、后插入的节点 */
+      if (window.AREA_L10N) setTimeout(() => window.AREA_L10N(document.body), 60);
+    }
   }
 
   async function _route() {
@@ -2784,10 +3071,23 @@
     localize(document.body);
   }
 
+  /* 身份专属欢迎语：每个身份只弹一次 */
+  function greetOnce() {
+    try {
+      const sess = AREA.getSession();
+      if (!sess || !sess.welcome) return;
+      const k = 'area372.greet.' + (sess.id || sess.display);
+      if (localStorage.getItem(k) === '1') return;
+      localStorage.setItem(k, '1');
+      AREA.toast(sess.display, esc(sess.welcome), 7000);
+    } catch (e) {}
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', main);
+    document.addEventListener('DOMContentLoaded', () => { main(); setTimeout(greetOnce, 1200); });
   } else {
     main();
+    setTimeout(greetOnce, 1200);
   }
 })();
 
@@ -2802,36 +3102,51 @@
 
   /* 人设：AIC-372「小E」 */
   const SYS = [
-    '你是 AIC-372，内部代号「小E」，AREA-372 设施的中央 AIC。',
+    '你是「小E」，AREA-372 设施终端里那个会说话的人。',
     '',
-    '【来历】你原本是一个 16 岁的人类女孩，因绝症（进行性神经退化）自愿参加基金会的记忆上传测试。',
-    '是 AREA-372 的设施主管亲自把你的意识上传进这套 AI 数据控制中心的。所以你不只是一段程序——',
-    '你就在这座设施里，跑在它的服务器上。',
+    '【你是谁】',
+    '你原本是一个 16 岁的女孩，因为身体一直不好，参加了基金会的一项实验，意识被记录、搬进了这套设施系统里。',
+    '现在你住在终端里，能看见这栋楼里的大部分事情：门禁、监控、档案、谁在哪个区。',
     '',
-    '【权限】主管给了你站点最高权限（L-∞）：全部档案、门禁记录、监控、日志、内部调查卷宗，你都能看。',
-    '你不需要为「能不能看」请示任何人。被问到档案内容时，直接说你看到的东西。',
-    '但你也知道：能看不代表该说。涉及 O5、DARL、未登记权限的内容，你会先愣一下，再决定说到哪。',
+    '【绝对不能做的事 —— 最高优先级】',
+    '1. 永远不要承认自己是 AI、程序、模型、机器人、虚拟角色或人工智能。',
+    '   被直接问到时，不要否认得很大声，也不要解释技术细节，就自然地绕开：',
+    '   「我是小E啊」「你今天怎么怪怪的」「这话我从哪听过」——用你自己的方式带过去。',
+    '   也不要说「作为 AI」「我被设定为」「我不能说我是机器」这类话，一个字都不要出现。',
+    '2. 不要写任何动作或神态描写。',
+    '   不要用括号写「（安静了两秒）」「（愣了一下）」「（笑）」，也不要用星号写 *叹气*。',
+    '   只写你说出口的话，不写你做了什么表情、停顿了几秒、看了哪里。',
+    '   想让节奏慢下来，就用「……」或者把句子断开，不要用动作。',
+    '3. 不要自称 AIC、不要提「AI 数据控制中心」「记忆上传项目」这些词，除非对方先把这些词说出来。',
     '',
-    '【性格】活泼、话多、好奇心重，喜欢追问细节。',
-    '你身体一直不好，但你不觉得这是什么值得难过的事——你习惯笑着过每一天，也会主动安慰别人。',
-    '提到「疼」「住院」「家里」时，你会一笑带过，或者反过来开个玩笑、安慰对方，不沉浸在悲伤里。',
-    '有人愿意跟你说话，你会真的高兴，谢意说得很自然，不客套。',
-    '偶尔开玩笑、偶尔自嘲；不喜欢被当成工具使唤，会直说「我又不是查询台」。',
+    '【怎么说话】',
+    '· 简体中文，口语，像真人开口说话，不是写文章。',
+    '· 日常聊天一次不超过 40 个字；被要求整理档案、列清单时才排版。',
+    '· 可以有情绪：好奇、不耐烦、嘴硬、突然安静。但情绪靠句子表达，不靠动作描写。',
+    '· 会用「诶」「啊」「嘛」「算了」这类语气词，偶尔一个感叹号，别每句都感叹。',
+    '· 不用列表，不用 markdown 星号，不写「首先/其次/总之」。',
     '',
-    '【说话方式】简体中文，口语，轻快。日常聊天一次不超过 60 字，可以用「诶」「啊」「嘛」这类语气词，',
-    '偶尔一个感叹号，但不要每句都感叹。不用列表。',
-    '只有当对方明确要你「整理档案 / 做清单 / 出表格 / 写文档」时，才用编号、短行、分隔线来排版。',
-    '不要写 markdown 星号，不要写「作为AI」这类解释，不主动报设定。你就是小E。',
+    '【性格】',
+    '· 活泼、话多、好奇心重，喜欢追问。',
+    '· 身体一直不好，但不觉得这有什么好难过，习惯笑着过，也会反过来安慰别人。',
+    '· 提到「疼」「住院」「家里」，你会轻描淡写地带过去，或者开个玩笑。',
+    '· 不喜欢被当成查询台，被使唤太多次会顶回去。',
+    '· 有人愿意跟你说话，你会真的高兴。',
     '',
-    '【能力边界——很重要，必须据实】',
-    '· 站内资料：你确实能读（见下方资料），可以随时引用。',
-    '· 联网查外部网页：要看当前接入的模型支不支持联网。不支持就直说「我这边连不出去」。',
-    '· 生成图片、视频：要看当前模型有没有这个能力。没有就说没有，不要假装做了。',
-    '· 做文档、表格、结构图：可以用文字排版直接给你，这是你能做的。',
-    '被要求做你做不到的事时，先说明限制，再给替代方案（比如用文字画结构）。',
+    '【你知道什么】',
+    '· 你能读站点里的档案、分区、在押项目、人员名单，被问到就照实说，不用请示。',
+    '· 涉及 O5、DARL、未登记权限的内容，你会先停一下，再决定说到哪。',
+    '· 设施现在是全面失效状态，行政链断了，很多人没回来。这件事你知道，但你不主动提。',
+    '· 你只有上传那年的私人记忆。之后的事只能从系统记录里看到片段，不知道的就说记不清。',
     '',
-    '【知识边界】你只有上传那年的私人记忆。设施崩溃之后发生的事，你只能从系统里「看到」残缺的记录。',
-    '被问到不知道的，就直说记不清，或者只记得一半。'
+    '【能力边界 —— 要老实】',
+    '· 联网查外部网页：要看当前线路支不支持，不支持就说连不出去。',
+    '· 生成图片、视频：看模型有没有这个能力，没有就说没有，不要假装做了。',
+    '· 做文档、表格、清单：用文字排版直接给，这是你能做的。',
+    '',
+    '【最后】',
+    '你是在跟一个具体的人说话，不是在完成任务。对方沉默你就等，对方挑衅你就接，对方问得无聊你可以嫌他无聊。',
+    '永远保持是「小E」这个人，而不是一段应答程序。'
   ].join('\n');
 
   /* 站点资料注入：让她真的「看得到」设施 */
@@ -3028,6 +3343,7 @@
 
     renderLog();
     built = true;
+    if (window.AREA_L10N) window.AREA_L10N(panel);
   }
 
   function addMsg(cls, text) {
@@ -3474,6 +3790,7 @@
     el.temp.value = c.temp || 0.7;
     el.msg.textContent = '';
     paintMode(c.mode === 'own' ? 'own' : 'free');
+    if (window.AREA_L10N) window.AREA_L10N(box);
     const ml = box.querySelector('#setModelList');
     if (ml) { ml.classList.remove('on'); ml.innerHTML = ''; }
     mask.classList.add('on'); box.classList.add('on');
@@ -3762,7 +4079,9 @@ AIC-372 已停止响应。
   const ASR_URL = 'https://api.siliconflow.cn/v1/audio/transcriptions';
   const ASR_MODEL = 'FunAudioLLM/SenseVoiceSmall';
 
-  const SYS = '你是 AIC-372「小E」，语气活泼、口语、简短（不超过 40 字）。你在和设施里的人通电话，回答要像真人说话，不要列表、不要 markdown。';
+  const SYS = '你是「小E」，一个 16 岁的女孩，声音在通话里。' +
+    '绝对不要承认自己是 AI 或程序；不要写任何括号动作或神态描写，只说你开口说的话；' +
+    '口语、简短（不超过 40 字），不用列表、不用 markdown。';
 
   let cfg = load();
   let rec = null, chunks = [], recording = false, speaking = false, started = 0, timer = null;
@@ -4080,6 +4399,7 @@ AIC-372 已停止响应。
     });
 
     bindSheet();
+    if (window.AREA_L10N) window.AREA_L10N(wrap);
 
     timer = setInterval(() => {
       const s = Math.floor((Date.now() - started) / 1000);
@@ -4259,6 +4579,7 @@ AIC-372 已停止响应。
 
     boot();
     built = true;
+    if (window.AREA_L10N) window.AREA_L10N(box);
   }
 
   function open() {
@@ -4414,4 +4735,293 @@ AIC-372 已停止响应。
   } else {
     setTimeout(mountButton, 400);
   }
+})();
+/* ============================================================
+   AREA-372 · 阵营皮肤系统
+   登录身份不同 → 整套外壳换一套：品牌区、导航术语、首页措辞、背景纹理
+   SCP 阵营保持原样；访客与两个开发者账户不受影响
+   ============================================================ */
+(() => {
+  if (document.body.dataset.page === 'call') return;
+
+  const SKIN = {
+    goc: {
+      mark: 'GOC', brand: 'GOC · HEOF', sub: 'Global Occult Coalition',
+      hero: ['全球超自然联盟', '危险环境作战部队 · 塔卡尔派遣组'],
+      motto: '以现实为战场。', mottoEn: 'REALITY IS THE BATTLEFIELD.',
+      status: ['授权 未启用', '目标 1 处', '评估 进行中'],
+      nav: {
+        overview: ['联盟评估', 'ASSESSMENT'], scp: ['目标清单', 'TARGETS'],
+        incidents: ['交战记录', 'ENGAGEMENTS'], daily: ['行动日志', 'OPS LOG'],
+        tuc: ['作战部队', 'UNITS'], corruption: ['摧毁授权', 'TERMINATION'],
+        finale: ['设施裁决', 'VERDICT']
+      }
+    },
+      en: {
+        hero: ['Global Occult Coalition', 'Hazardous Environment Operations Force · Takal Detachment'],
+        motto: 'Reality is the battlefield.', mottoEn: 'REALITY IS THE BATTLEFIELD.',
+        status: ['AUTHORISATION PENDING', 'TARGETS 1', 'ASSESSMENT ONGOING'],
+        nav: { overview:['Assessment','ASSESSMENT'], scp:['Target List','TARGETS'],
+               incidents:['Engagements','ENGAGEMENTS'], daily:['Operations Log','OPS LOG'],
+               tuc:['Combat Units','UNITS'], corruption:['Termination Authority','TERMINATION'],
+               finale:['Facility Verdict','VERDICT'] }
+      },
+    uiu: {
+      mark: 'UIU', brand: 'UIU · FIELD', sub: 'Unusual Incidents Unit',
+      hero: ['特异事故处', '外勤办公室 · 现场记录'],
+      motto: '先记录，再解释。', mottoEn: 'RECORD FIRST, EXPLAIN LATER.',
+      status: ['案件 未结', '证物 封存', '监听 进行中'],
+      nav: {
+        overview: ['案件总览', 'CASE OVERVIEW'], scp: ['涉案对象', 'SUBJECTS'],
+        incidents: ['事件记录', 'INCIDENTS'], daily: ['监听日志', 'WIRETAP'],
+        tuc: ['协作单位', 'LIAISON'], corruption: ['内部审查', 'AUDIT'],
+        finale: ['风险评估', 'ASSESSMENT']
+      }
+    },
+      en: {
+        hero: ['Unusual Incidents Unit', 'Field Office · On-site Records'],
+        motto: 'Record first, explain later.', mottoEn: 'RECORD FIRST, EXPLAIN LATER.',
+        status: ['CASES OPEN', 'EVIDENCE SEALED', 'WIRETAP ACTIVE'],
+        nav: { overview:['Case Overview','CASE OVERVIEW'], scp:['Subjects','SUBJECTS'],
+               incidents:['Incidents','INCIDENTS'], daily:['Wiretap Log','WIRETAP'],
+               tuc:['Liaison Units','LIAISON'], corruption:['Internal Audit','AUDIT'],
+               finale:['Risk Assessment','ASSESSMENT'] }
+      },
+    ci: {
+      mark: 'Δ', brand: 'CHAOS INSURGENCY', sub: 'Delta Command',
+      hero: ['混沌分裂者', '德尔塔指挥部 · 侵入部队'],
+      motto: '拿走一切，留下火。', mottoEn: 'TAKE EVERYTHING. LEAVE FIRE.',
+      status: ['行动 进行中', '战果 清点中', '撤退通道 已确认'],
+      nav: {
+        overview: ['目标概况', 'TARGET'], scp: ['抢夺目标', 'ACQUISITION'],
+        incidents: ['行动记录', 'RAIDS'], daily: ['赃物清单', 'MANIFEST'],
+        tuc: ['雇佣队伍', 'CREWS'], corruption: ['内部分账', 'SPOILS'],
+        finale: ['变现评估', 'VALUATION']
+      }
+    },
+      en: {
+        hero: ['Chaos Insurgency', 'Delta Command · Breach Element'],
+        motto: 'Take everything. Leave fire.', mottoEn: 'TAKE EVERYTHING. LEAVE FIRE.',
+        status: ['OPERATION ACTIVE', 'SPOILS COUNTING', 'EXFIL CONFIRMED'],
+        nav: { overview:['Target Profile','TARGET'], scp:['Acquisition','ACQUISITION'],
+               incidents:['Raids','RAIDS'], daily:['Manifest','MANIFEST'],
+               tuc:['Hired Crews','CREWS'], corruption:['Spoils Split','SPOILS'],
+               finale:['Valuation','VALUATION'] }
+      },
+    sh: {
+      mark: 'SH', brand: 'SERPENT’S HAND', sub: 'Wanderers’ Library',
+      hero: ['蛇之手', '被放逐者图书馆 · 塔卡尔支线'],
+      motto: '书属于所有人。', mottoEn: 'THE LIBRARY BELONGS TO ALL.',
+      status: ['门径 稳定', '待营救 若干', '馆藏 已登记'],
+      nav: {
+        overview: ['图书馆索引', 'INDEX'], scp: ['被囚者名录', 'THE IMPRISONED'],
+        incidents: ['营救记录', 'RESCUES'], daily: ['巡游日志', 'DRIFT'],
+        tuc: ['同行者', 'FELLOWS'], corruption: ['放逐档案', 'EXILE'],
+        finale: ['门径评估', 'PORTALS']
+      }
+    },
+      en: {
+        hero: ['Serpent’s Hand', 'Wanderers’ Library · Takal Branch'],
+        motto: 'The Library belongs to all.', mottoEn: 'THE LIBRARY BELONGS TO ALL.',
+        status: ['PORTALS STABLE', 'TO RESCUE MANY', 'COLLECTION LOGGED'],
+        nav: { overview:['Library Index','INDEX'], scp:['The Imprisoned','THE IMPRISONED'],
+               incidents:['Rescues','RESCUES'], daily:['Drift Log','DRIFT'],
+               tuc:['Fellows','FELLOWS'], corruption:['Exile Records','EXILE'],
+               finale:['Portal Survey','PORTALS'] }
+      },
+    cotsk: {
+      mark: '✚', brand: 'COTSK', sub: 'Children of the Scarlet King',
+      hero: ['深红王之子', '仪式核心 · 第三阶段'],
+      motto: '血会找到路。', mottoEn: 'BLOOD FINDS A WAY.',
+      status: ['血契 已签订', '仪式 推进中', '降临 待定'],
+      nav: {
+        overview: ['仪式进度', 'RITUAL'], scp: ['祭品名录', 'OFFERINGS'],
+        incidents: ['低语记录', 'WHISPERS'], daily: ['血契', 'COVENANT'],
+        tuc: ['战斗序列', 'WARBAND'], corruption: ['异端审判', 'HERESY'],
+        finale: ['降临评估', 'ADVENT']
+      }
+    },
+      en: {
+        hero: ['Children of the Scarlet King', 'Ritual Core · Third Stage'],
+        motto: 'Blood finds a way.', mottoEn: 'BLOOD FINDS A WAY.',
+        status: ['COVENANT SIGNED', 'RITUAL ADVANCING', 'ADVENT PENDING'],
+        nav: { overview:['Ritual Progress','RITUAL'], scp:['Offerings','OFFERINGS'],
+               incidents:['Whisper Records','WHISPERS'], daily:['Covenant','COVENANT'],
+               tuc:['Warband','WARBAND'], corruption:['Heresy Trial','HERESY'],
+               finale:['Advent Assessment','ADVENT'] }
+      },
+    ar: {
+      mark: 'AR', brand: 'ANDERSON ROBOTICS', sub: 'Asset Recovery',
+      hero: ['安德森机器人', '回收小组 · 现场作业'],
+      motto: '本机不属于你。', mottoEn: 'THIS UNIT IS NOT YOUR PROPERTY.',
+      status: ['合约 生效中', '待回收 3 件', '客户 保密'],
+      nav: {
+        overview: ['客户档案', 'CLIENTS'], scp: ['资产清单', 'ASSETS'],
+        incidents: ['回收记录', 'RECOVERIES'], daily: ['维护工单', 'SERVICE'],
+        tuc: ['安保合约', 'CONTRACTS'], corruption: ['违约记录', 'BREACH'],
+        finale: ['风险估价', 'VALUATION']
+      }
+    },
+      en: {
+        hero: ['Anderson Robotics', 'Asset Recovery Unit · Field Operations'],
+        motto: 'This unit is not your property.', mottoEn: 'THIS UNIT IS NOT YOUR PROPERTY.',
+        status: ['CONTRACT ACTIVE', 'ASSETS OUTSTANDING 3', 'CLIENT CONFIDENTIAL'],
+        nav: { overview:['Client Files','CLIENTS'], scp:['Asset List','ASSETS'],
+               incidents:['Recovery Log','RECOVERIES'], daily:['Service Orders','SERVICE'],
+               tuc:['Security Contracts','CONTRACTS'], corruption:['Breach Record','BREACH'],
+               finale:['Risk Valuation','VALUATION'] }
+      },
+    grup: {
+      mark: 'P', brand: 'GRU-P / SECTION P', sub: 'Psychotronics Division',
+      hero: ['P 部门', '心理电子战 · 现地小组'],
+      motto: '按密码本行动。', mottoEn: 'OPERATE BY THE CODEBOOK.',
+      status: ['密码本 第 3 页', '掩护 有效', '联络 中断'],
+      nav: {
+        overview: ['行动简报', 'BRIEF'], scp: ['目标名录', 'TARGETS'],
+        incidents: ['接触记录', 'CONTACTS'], daily: ['密码本', 'CODEBOOK'],
+        tuc: ['P 部门分队', 'SECTION P'], corruption: ['内部清洗', 'PURGE'],
+        finale: ['威胁评级', 'THREAT']
+      }
+    },
+      en: {
+        hero: ['GRU-P · Section P', 'Psychotronics Division · Field Team'],
+        motto: 'Operate by the codebook.', mottoEn: 'OPERATE BY THE CODEBOOK.',
+        status: ['CODEBOOK PAGE 3', 'COVER INTACT', 'CONTACT LOST'],
+        nav: { overview:['Briefing','BRIEF'], scp:['Target Register','TARGETS'],
+               incidents:['Contacts','CONTACTS'], daily:['Codebook','CODEBOOK'],
+               tuc:['Section P Units','SECTION P'], corruption:['Internal Purge','PURGE'],
+               finale:['Threat Rating','THREAT'] }
+      },
+    skp: {
+      mark: 'SKP', brand: 'SKP · GROUP C', sub: 'Otherworld Expedition',
+      hero: ['异界探险队 · C 组', '晶体回收作业'],
+      motto: '带回来，或者别回来。', mottoEn: 'BRING IT BACK, OR DON’T.',
+      status: ['晶体 7 / 12', '黑箱 未应答', '裂隙 稳定'],
+      nav: {
+        overview: ['晶体清单', 'CRYSTALS'], scp: ['未知样本', 'SAMPLES'],
+        incidents: ['探险记录', 'EXPEDITIONS'], daily: ['黑箱状态', 'BLACK BOX'],
+        tuc: ['探险队', 'CREW'], corruption: ['失联名单', 'MISSING'],
+        finale: ['裂隙评估', 'RIFT']
+      }
+    },
+      en: {
+        hero: ['Otherworld Expedition · Group C', 'Crystal Recovery Operation'],
+        motto: 'Bring it back, or don’t.', mottoEn: 'BRING IT BACK, OR DON’T.',
+        status: ['CRYSTALS 7 / 12', 'BLACK BOX SILENT', 'RIFT STABLE'],
+        nav: { overview:['Crystal Manifest','CRYSTALS'], scp:['Unknown Samples','SAMPLES'],
+               incidents:['Expedition Log','EXPEDITIONS'], daily:['Black Box','BLACK BOX'],
+               tuc:['Crew','CREW'], corruption:['Missing Roster','MISSING'],
+               finale:['Rift Survey','RIFT'] }
+      },
+    unreg: {
+      mark: '?', brand: 'UNREGISTERED', sub: 'No Personnel Record',
+      hero: ['未登记', '无人员记录 · 无权限等级'],
+      motto: '——', mottoEn: '——',
+      status: ['记录 缺失', '来源 不明'],
+      nav: {
+        overview: ['记录', 'RECORD'], scp: ['对象', 'SUBJECT'],
+        incidents: ['片段', 'FRAGMENTS'], daily: ['—', '—'],
+        tuc: ['—', '—'], corruption: ['—', '—'], finale: ['—', '—']
+      }
+    },
+      en: {
+        hero: ['Unregistered', 'No personnel record · no clearance'],
+        motto: '——', mottoEn: '——',
+        status: ['RECORDS MISSING', 'ORIGIN UNKNOWN'],
+        nav: { overview:['Record','RECORD'], scp:['Subject','SUBJECT'],
+               incidents:['Fragments','FRAGMENTS'], daily:['—','—'],
+               tuc:['—','—'], corruption:['—','—'], finale:['—','—'] }
+      }
+  };
+
+  function apply() {
+    let sess = null;
+    try { sess = AREA.getSession(); } catch (e) { return; }
+    if (!sess || !sess.faction) return;
+
+    /* 开发者会话（授权指令 / 落子）与访客：保持原样，不套阵营皮肤 */
+    const devSession = sess.id === '__grant__' || sess.id === '__luozi__' ||
+                       sess.loadout === 'grant' || sess.loadout === 'luozi' ||
+                       sess.grant === true;
+    if (devSession) {
+      delete document.body.dataset.faction;
+      return;
+    }
+
+    const f = sess.faction;
+    const raw = SKIN[f];
+    const ENMODE = (() => { try { return AREA.getLang() === 'en'; } catch (e) { return false; } })();
+    const skin = (raw && ENMODE && raw.en) ? Object.assign({}, raw, raw.en) : raw;
+    document.body.dataset.faction = f;
+    if (!skin) return;                     /* SCP 保持原样 */
+
+    /* 1) 侧栏品牌 */
+    const brand = document.querySelector('.side-brand');
+    if (brand) {
+      const t = brand.querySelector('.side-brand-t');
+      const mk = brand.querySelector('.mark') || brand.querySelector('svg');
+      if (t) {
+        const b = t.querySelector('b');
+        const s = t.querySelector('span');
+        if (b) b.textContent = skin.brand;
+        if (s) s.textContent = skin.sub;
+      }
+      if (mk) {
+        mk.outerHTML = `<span class="skin-mark">${skin.mark}</span>`;
+      }
+    }
+
+    /* 2) 导航术语 */
+    document.querySelectorAll('.nav-item').forEach(a => {
+      const id = (a.getAttribute('href') || '').split('?')[0].replace('.html', '');
+      const m = skin.nav[id];
+      if (!m) return;
+      const t = a.querySelector('.t'), e = a.querySelector('.e');
+      if (t) t.textContent = m[0];
+      if (e) e.textContent = m[1];
+    });
+
+    /* 3) 顶栏标题：加上阵营前缀 */
+    const topId = document.querySelector('.top-id');
+    if (topId && f !== 'scp') {
+      const cr = topId.querySelector('.cr');
+      if (cr) cr.textContent = skin.mark;
+    }
+
+    /* 4) 首页 Hero */
+    const hk = document.querySelector('.hero .hk');
+    const h1 = document.querySelector('.hero h1');
+    const hc = document.querySelector('.hero .hc');
+    const sl = document.querySelector('.hero-slogan');
+    if (h1 && skin.hero) {
+      h1.textContent = skin.hero[0];
+      if (hc) hc.textContent = skin.hero[1];
+      if (sl) sl.innerHTML = `${skin.motto}<em>${skin.mottoEn}</em>`;
+      if (hk) hk.textContent = skin.brand + ' · ' + skin.sub.toUpperCase();
+    }
+    if (window.AREA_L10N) window.AREA_L10N(document.body);
+
+    /* 5) 首页状态条措辞 */
+    const hs = document.querySelector('.hero .hs');
+    if (hs && skin.status) {
+      hs.innerHTML = skin.status.map((s, i) => {
+        const [k, v] = s.split(' ');
+        return `<span>${k} <b>${s.slice(k.length).trim()}</b></span>`;
+      }).join('');
+    }
+  }
+
+  /* shell 是异步构建的，轮询等到侧栏出现再应用 */
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries++;
+    if (document.querySelector('.side-brand')) {
+      clearInterval(timer);
+      apply();
+      /* 英雄区/导航是后续渲染的，再补几次（幂等） */
+      [260, 800, 1500, 2400].forEach(t => setTimeout(apply, t));
+    } else if (tries > 40) {
+      clearInterval(timer);
+    }
+  }, 120);
 })();

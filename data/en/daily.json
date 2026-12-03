@@ -1,0 +1,315 @@
+{
+  "note": "Daily events are D-class records. They exist to preserve raw observations of equipment variance, record-integrity problems and procedural confusion. This series does not constitute a containment breach report; any conclusion bearing on containment status must be filed under a separate incident number.",
+  "items": [
+    {
+      "id": "DLY-001",
+      "zh": "SCP-294 output review record",
+      "en": "SCP-294 OUTPUT REVIEW",
+      "grade": "D-1",
+      "accent": "adm",
+      "zone": "Administration & personnel services — controlled break room",
+      "project": "SCP-294",
+      "dept": "Personnel services duty group",
+      "summary": "On-duty staff submitted an approved beverage request through the standard procedure. The unit reported the request as completed, but the request number on the cup label differed from the console record by one character. The duty officer did not drink the output; he placed the cup on the designated sample tray and notified the project supervisor. No damage to the housing, the power supply or the control interface was found during the review.",
+      "confirmed": [
+        "The label number did not match the console record.",
+        "The output was not consumed before the review was completed.",
+        "No confirmed record of personnel exposure or of a project breach."
+      ],
+      "unknown": [
+        "Whether the discrepancy occurred only in the labelling step, or involved a brief misalignment of the request queue.",
+        "Whether the output matched the original request exactly."
+      ],
+      "action": "The unit was returned to supervised operation on a temporary basis. Two authorised staff verify the request number and the sample ID for every output; the print buffer is kept as original media and must not be overwritten.",
+      "verdict": "Classified as a routine operational discrepancy; not a containment failure.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-002",
+      "zh": "SCP-096 restricted image print queue intercept",
+      "en": "SCP-096 PRINT QUEUE INTERCEPT",
+      "grade": "D-2",
+      "accent": "warn",
+      "zone": "Administration document processing room and restricted records server",
+      "project": "SCP-096",
+      "dept": "Information security duty group",
+      "summary": "A shared printer in the administration document processing room received a print job that the system had flagged as ordinary training material. Automated content review found that the file fingerprint matched an entry in the restricted imagery library, and the print queue was isolated immediately. Review records show the job was terminated before any paper was output.",
+      "confirmed": [
+        "A restricted file fingerprint appeared inside an ordinary print request.",
+        "The automatic intercept took place before any print output.",
+        "No confirmable physical page was found, and no authorisation log shows the file was successfully displayed on an ordinary screen."
+      ],
+      "unknown": [
+        "Whether any person deliberately attempted to bypass permissions."
+      ],
+      "action": "Seal the printer queue, buffers and related version records read-only; revoke shared-print permission for the terminal involved. Check whether other training templates carry the same broken reference. Uninvolved personnel must not try to open the file to verify its contents.",
+      "verdict": "Logged as an information-security near miss, not a SCP-096 containment breach report.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-003",
+      "zh": "SCP-895 image cache index discrepancy",
+      "en": "SCP-895 CACHE INDEX DISCREPANCY",
+      "grade": "D-1",
+      "accent": "mono",
+      "zone": "Heavy containment zone imagery control node",
+      "project": "SCP-895",
+      "dept": "Imagery hazard control group",
+      "summary": "During routine maintenance the duty system showed that one index number in the restricted cache directory did not match the number cited on the maintenance work order. Isolation rules ran normally and the affected imagery was not forwarded to the ordinary surveillance network.",
+      "confirmed": [
+        "An index field differs.",
+        "The isolated-output rule triggered.",
+        "No corresponding registered output appears on the ordinary network."
+      ],
+      "unknown": [
+        "Whether the discrepancy affects identification of the object.",
+        "Whether there is log clock drift or inconsistency between maintenance tool versions."
+      ],
+      "action": "The affected cache stays isolated; stop automatic overwrite-style index updates; subsequent checks are carried out separately by two cleared staff, and no imagery is copied into the reports.",
+      "verdict": "No evidence supports a conclusion of \"project breach\" or \"staff already exposed\". The absence of a record is not proof that every possible access path did not exist.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-004",
+      "zh": "SCP-966 near-infrared monitoring calibration drift",
+      "en": "SCP-966 NIR CALIBRATION DRIFT",
+      "grade": "D-1",
+      "accent": "mono",
+      "zone": "Heavy containment zone — SCP-966 monitoring node",
+      "project": "SCP-966",
+      "dept": "Heavy containment duty group",
+      "summary": "During a routine equipment self-test, one near-infrared monitoring unit produced two short target alerts with no corresponding read-back from a second sensor. The alerts were not used to confirm entity position and did not trigger any containment door action.",
+      "confirmed": [
+        "A single unit produced short alerts not confirmed by a second node.",
+        "No anomalous access-control switching was recorded.",
+        "SCP-966 was not confirmed to have left the restricted cell."
+      ],
+      "unknown": [
+        "Whether a loose mount can account for all of the alerts.",
+        "Whether the original alerts contained real but brief target information."
+      ],
+      "action": "Replace the mount and perform an independent calibration; until the unit passes retest, its output is not used as a basis for positioning. Every anomalous alert must retain its original timestamp and be cross-checked against the second sensor and the door state.",
+      "verdict": "Monitoring reliability degraded; no confirmed change in containment status.",
+      "lv": 1
+    },
+    {
+      "id": "DLY-005",
+      "zh": "SCP-457 fire zone alarm cross-trigger review",
+      "en": "SCP-457 ALARM CROSS-TRIGGER",
+      "grade": "D-1",
+      "accent": "eng",
+      "zone": "SCP-457 dedicated fire zone, peripheral equipment room",
+      "project": "SCP-457",
+      "dept": "Fire protection systems duty group",
+      "summary": "A scheduled fire-system test and an anomalous alert from a peripheral temperature monitoring loop appeared at nearly the same time, and the console displayed both in adjacent alarm rows. The duty officer did not reset directly; following procedure, the test signal and the live monitoring input were verified separately.",
+      "confirmed": [
+        "The test loop ran as scheduled.",
+        "Peripheral temperature did not reach the threshold for a genuine fire.",
+        "The interface labels were too similar, creating a risk of misreading."
+      ],
+      "unknown": [
+        "Whether other test channels carry the same kind of label-collision mapping."
+      ],
+      "action": "The test programme is suspended until the interface labels have been revised; genuine fire, test signals and sensor faults get different visual identifiers and different confirmation flows.",
+      "verdict": "No genuine fire or containment failure confirmed. The main issue is human-machine interface design and unclear alarm classification.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-006",
+      "zh": "SCP-019 container resonance inspection record",
+      "en": "SCP-019 CONTAINER RESONANCE",
+      "grade": "D-1",
+      "accent": "mono",
+      "zone": "Heavy containment zone — SCP-019 isolated cell",
+      "project": "SCP-019",
+      "dept": "Project duty officer",
+      "summary": "A night inspection recorded intermittent low-frequency resonance from the container's mounting frame. Remote status readings showed no displacement of the container and no change in its sealed state. Staff did not approach the container to touch or tap it.",
+      "confirmed": [
+        "A low-frequency acoustic record exists.",
+        "No confirmable change occurred in the container's securing state.",
+        "No breach of the containment boundary was found."
+      ],
+      "unknown": [
+        "Whether vibration from adjacent ventilation equipment accounts for all of the record."
+      ],
+      "action": "Repair the ventilation branch mounting without touching the project container, and continue monitoring for one full operating cycle. The project team must not \"reproduce\" the sound by briefly opening the lid or tapping the container.",
+      "verdict": "No evidence of damage to container integrity.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-007",
+      "zh": "SCP-060 plant sample image order discrepancy",
+      "en": "SCP-060 IMAGE ORDER DISCREPANCY",
+      "grade": "D-1",
+      "accent": "mono",
+      "zone": "Heavy containment zone plant sample quarantine room",
+      "project": "SCP-060",
+      "dept": "Sample management group",
+      "summary": "While comparing plant sample imagery against sealed reference numbers as part of routine work, staff found that two photographs were recorded in an order that did not match the work log. The sample itself remained inside its controlled container, the seal label was intact, and environmental monitoring reported no boundary damage.",
+      "confirmed": [
+        "The image order does not match the work log.",
+        "The sample label and the container's current location can be verified."
+      ],
+      "unknown": [
+        "Whether every difference originates from a backup migration.",
+        "Whether the shooting order of the photographs can still be fully reconstructed."
+      ],
+      "action": "The sample stays sealed under the existing quarantine procedure. Restoring the image order must not modify the original files; build a separate corrected copy with an explanatory note instead.",
+      "verdict": "Handled first as a record-integrity problem; no conclusion was drawn from it that the plant sample showed abnormal growth.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-008",
+      "zh": "SCP-939 training audio misrouting",
+      "en": "SCP-939 AUDIO MISROUTING",
+      "grade": "D-2",
+      "accent": "warn",
+      "zone": "Armed bio-containment zone, peripheral cleaning service corridor",
+      "project": "SCP-939 (archived training audio only)",
+      "dept": "Communications duty group",
+      "summary": "During a routine communications line test, a SCP-939 voice simulation clip from the historical drill library was misrouted to the internal broadcast group serving the cleaning service corridor. After the audio played, staff on site stopped responding in line with the anti-misdirection rules and reported to the control centre.",
+      "confirmed": [
+        "Archived audio entered the wrong channel.",
+        "Staff on site reported it as required.",
+        "Project containment status monitoring showed no corresponding change."
+      ],
+      "unknown": [
+        "Whether the routing error came only from a single configuration migration.",
+        "Whether other test channels carry the same kind of mapping."
+      ],
+      "action": "Remove automatic routing rights from all drill audio; simulated material may only be connected to a live broadcast test after two-person approval. All B-zone duty staff take a short refresher on recognising misleading audio.",
+      "verdict": "A communications configuration error and an audio-handling near miss; not evidence of a SCP-939 entity breach.",
+      "lv": 1
+    },
+    {
+      "id": "DLY-009",
+      "zh": "SCP-682 auxiliary telemetry brief drift",
+      "en": "SCP-682 TELEMETRY DRIFT",
+      "grade": "D-2",
+      "accent": "finale",
+      "zone": "Special containment zone — SCP-682 peripheral monitoring node",
+      "project": "SCP-682",
+      "dept": "Special containment duty group",
+      "summary": "Over a short window the peripheral auxiliary monitoring system reported a pressure trend that did not agree with readings from an adjacent telemetry channel. Following the high-risk equipment fault procedure, duty staff held the area restriction and sent no unnecessary commands into the containment cell.",
+      "confirmed": [
+        "Auxiliary telemetry indicated a pressure change outside the normal fluctuation band.",
+        "The second sensor did not return a change in the same direction.",
+        "Access control and structural status show no matching anomaly record."
+      ],
+      "unknown": [
+        "Whether electromagnetic interference or sensor zero-point drift accounts for all of the readings."
+      ],
+      "action": "Replace the sensor module under inspection and retain the old part; restore normal alarm thresholds only after one full monitoring cycle. Acceptance of the technical fix is signed off by personnel who were not involved in the repair.",
+      "verdict": "No evidence that SCP-682 left its primary containment cell or breached the containment boundary. The report must not use absolute wording such as \"all risk has been excluded\".",
+      "lv": 1
+    },
+    {
+      "id": "DLY-010",
+      "zh": "SCP-vein-572 peripheral clock drift",
+      "en": "SCP-vein-572 CLOCK DRIFT",
+      "grade": "D-1",
+      "accent": "warn",
+      "zone": "SCP-vein-572 peripheral control node and administration records server",
+      "project": "SCP-vein-572",
+      "dept": "Mine control group",
+      "summary": "A routine time-sync check on the daily logs found a timestamp difference of roughly tens of seconds between the peripheral console and the administration records server. The suppression system's own downstream status log showed no corresponding interruption, and fixed survey points on site reported no change in distance.",
+      "confirmed": [
+        "A cross-system timestamp difference exists.",
+        "The original records have been retained.",
+        "No confirmed suppression interruption and no change in spatial measurements."
+      ],
+      "unknown": [
+        "Whether the server time service accounts for the whole deviation.",
+        "Whether there are other effects that the current measurement regime does not capture."
+      ],
+      "action": "Do not automatically overwrite one system's timestamps with another's. Later incident reviews must cite both the original time and the corrected time, and state the basis for the correction.",
+      "verdict": "Logged conservatively, without presuming a link to the vein anomaly. This event must not be merged directly into SV572-MAP-02.",
+      "lv": 1
+    },
+    {
+      "id": "DLY-011",
+      "zh": "C-12 credential and access log conflict",
+      "en": "C-12 CREDENTIAL / LOG CONFLICT",
+      "grade": "D-1",
+      "accent": "mono",
+      "zone": "Administration service corridor C-12 and engineering maintenance entrance",
+      "project": "—",
+      "dept": "Site security duty office",
+      "summary": "A routine access-control spot check found that a maintenance credential already registered as deactivated showed one \"access granted\" entry in the central log summary view. The door's local event buffer, however, showed no unlock signal for that request, and the passage sensor had no entry recorded at the matching time.",
+      "confirmed": [
+        "The central summary view shows one access-granted field.",
+        "The door's local log records no unlock execution signal.",
+        "The passage occupancy sensor and the perimeter patrol show no corresponding entry by any person."
+      ],
+      "unknown": [
+        "Whether stale cache fields retained by the central aggregation service account for the whole field conflict."
+      ],
+      "action": "The credential stays deactivated; the central access-control aggregation service stops automatic overwrite-style synchronisation until time-sync and buffer verification are complete. Checksums are computed over the original logs and countersigned separately by security and IT staff.",
+      "verdict": "No actual unauthorised entry confirmed. A field in the central view alone cannot prove the door was opened.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-012",
+      "zh": "TUC-7 routine filter handover quantity discrepancy",
+      "en": "TUC-7 FILTER HANDOVER DISCREPANCY",
+      "grade": "D-1",
+      "accent": "eng",
+      "zone": "Logistics receiving platform, engineering storage area",
+      "project": "—",
+      "dept": "Logistics transport dispatch centre",
+      "summary": "After TUC-7 completed an internal handover of a batch of ordinary protective filters, the receiving list and the warehouse system differed by one crate. The shipment contained no registered anomalous samples or project-specific components, but under procedure intake was still paused until the discrepancy was resolved.",
+      "confirmed": [
+        "One outer crate was separately flagged as damaged packaging awaiting inspection.",
+        "The warehouse total did not reflect that status in time.",
+        "A two-person recount of the actual filter quantity matched."
+      ],
+      "unknown": [],
+      "action": "The warehouse system should list \"in storage\", \"awaiting inspection\" and \"returned\" as separate states; receiving staff must count every state separately at sign-off. The initial discrepancy record must not be deleted just because the final count matched.",
+      "verdict": "The discrepancy came from a mismatch between state classification and inventory counting rules. No anomalous item was found missing and no evidence supports an unauthorised transfer of material.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-013",
+      "zh": "Staff canteen ration count and card record deviation",
+      "en": "CANTEEN RATION COUNT DISCREPANCY",
+      "grade": "D-1",
+      "accent": "adm",
+      "zone": "General staff canteen and administration service terminals",
+      "project": "—",
+      "dept": "Logistics supply duty officer",
+      "summary": "The day's canteen ration total came out several servings higher than the card-swipe system count. The physical count, the remaining meal boxes and the shift signature sheet did not agree, but no record shows an unauthorised person entering the food preparation area.",
+      "confirmed": [
+        "The automatic report does not match the hand-signed distribution sheet.",
+        "A terminal that lost its network link briefly re-uploaded some cached records after reconnecting.",
+        "The physical quantity of food roughly matches the paper handover."
+      ],
+      "unknown": [
+        "A few missing signatures still need to be checked with the staff on that shift."
+      ],
+      "action": "Automatic card-swipe data must not be used to deduct individual pay or meal eligibility. After a terminal reconnects, run a duplicate-record check before generating the summary. The discrepancy is reviewed by staff who were not on that shift.",
+      "verdict": "No supply shortfall or staff misconduct confirmed. If an actual supply shortfall is found later, a separate supply incident should be opened.",
+      "lv": 0
+    },
+    {
+      "id": "DLY-014",
+      "zh": "Night shift lift stop and route safety review",
+      "en": "NIGHT LIFT STOP / ROUTE REVIEW",
+      "grade": "D-1",
+      "accent": "eng",
+      "zone": "Administration services area to engineering mid-level service lift",
+      "project": "—",
+      "dept": "Facilities maintenance office",
+      "summary": "The night-shift service lift stopped between two established floors with two logistics staff inside. The intercom line worked; the occupants stayed in the car as instructed and completed their report. After the engineering team confirmed the surrounding area could be approached safely, the occupants were moved to the nearest approved landing under the equipment procedure.",
+      "confirmed": [
+        "The floor-position sensor gave unstable status feedback.",
+        "No change in the gallery space and no other anomalous indication was found."
+      ],
+      "unknown": [
+        "Whether dust build-up and contact condition at the sensor interface fully account for the fault."
+      ],
+      "action": "Returning the lift to service requires a replacement floor-position sensor, no-load and loaded tests, and sign-off by personnel who did not take part in the repair. Emergency routes recorded during the incident must not become routine alternatives to passing through access control.",
+      "verdict": "No casualties, and no evidence of a spatial anomaly or a containment problem.",
+      "lv": 0
+    }
+  ]
+}

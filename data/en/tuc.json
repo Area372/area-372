@@ -1,0 +1,324 @@
+{
+  "note": "The TUC series designates professional task-force numbers registered, coordinated or dispatched by the Takal Underground Complex; it does not constitute an independent organization empowered to command all sites without authorization. When a cross-site task force deploys, on-scene command authority is determined by the task order, the protocols of the site concerned and the authorization for that particular operation.",
+  "items": [
+    {
+      "id": "TUC-25",
+      "zh": "Vanguard Shield",
+      "en": "VANGUARD SHIELD",
+      "accent": "warn",
+      "station": "AREA-372",
+      "post": "Tactical response, AREA-372 exclusive",
+      "state": "High alert / standing by",
+      "duty": "On-scene confirmation after a containment breach alarm, personnel evacuation, perimeter lockdown, isolation of risk areas, and the establishment of safe working conditions for containment specialists and engineering teams.",
+      "limit": "Not a universal response procedure for every anomaly; specific actions must follow the containment protocol of the item involved and the on-scene command authorization.",
+      "metric": "From the core billet, with alarm links nominal and passages clear, the objective is to reach the designated outer assembly point roughly 2–3 minutes after a containment breach alarm. The figure does not guarantee that team members can enter the anomaly's area of effect within the same time, nor does it mean the same response speed is achievable through every underground branch passage.",
+      "crew": [
+        {
+          "role": "Team commander",
+          "n": 1
+        },
+        {
+          "role": "Tactical deputy commander",
+          "n": 1
+        },
+        {
+          "role": "On-scene operator",
+          "n": 3
+        },
+        {
+          "role": "Observer and remote support",
+          "n": 1
+        },
+        {
+          "role": "Breaching and structural emergency specialist",
+          "n": 1
+        },
+        {
+          "role": "Combat medic",
+          "n": 1
+        },
+        {
+          "role": "Communications and intelligence analyst",
+          "n": 1
+        }
+      ],
+      "principles": [
+        "Where the extent of an anomaly's effect cannot be confirmed, establish an isolation line, evacuate non-essential personnel and obtain remote data first.",
+        "An anomaly may not be judged gone on sight or by a single sensor; re-entry requires confirmation by containment control and the relevant specialists.",
+        "If the target exceeds the team's capability, maintain personnel protection and isolation duties, report and request reinforcement, rather than widening the task scope on its own authority.",
+        "Any team member going out of contact, any inexplicable gap in data, or any change in on-scene rules must be logged at once as an independent anomaly indicator."
+      ],
+      "motto": "While the shield holds, the vanguard holds.",
+      "mottoNote": "The slogan expresses the principle of protection and support; it is not an order requiring members to sacrifice themselves unconditionally where no viable withdrawal exists.",
+      "logs": [
+        "EC-68G",
+        "K96-X",
+        "SCP-682-258X",
+        "AND-372-01"
+      ],
+      "lv": 0,
+      "lvFull": 2
+    },
+    {
+      "id": "TUC-13",
+      "zh": "Vanguard Fixers",
+      "en": "VANGUARD FIXERS",
+      "accent": "eng",
+      "station": "Rapid Response Dispatch Center, mobile deployment",
+      "post": "Facility engineering and systems repair",
+      "state": "Standing by",
+      "duty": "Emergency technical support after containment incidents, structural damage or failure of critical equipment. The scope covers power, access control, ventilation, machinery, monitoring equipment and local structural inspection.",
+      "limit": "The task objective is to restore the necessary safety functions and control secondary risk; before engineering assessment, a temporarily restored state may not be certified as a completed permanent repair.",
+      "metric": "In one large-scale power failure the unit restored temporary operation of the core power system in under 40 minutes and established a temporary power path sufficient for the emergency lockdown requirement. The record refers to the restoration of critical functions; it does not mean all lines were permanently replaced, nor that other containment zones were safe.",
+      "crew": [
+        {
+          "role": "Team commander",
+          "n": 1
+        },
+        {
+          "role": "Structural maintenance engineer",
+          "n": 1
+        },
+        {
+          "role": "Power systems specialist",
+          "n": 1
+        },
+        {
+          "role": "Mechanical systems technician",
+          "n": 1
+        },
+        {
+          "role": "Electronics and access control specialist",
+          "n": 1
+        },
+        {
+          "role": "General engineering support",
+          "n": 1
+        }
+      ],
+      "principles": [
+        "Engineering repair must rest on on-scene safety confirmation.",
+        "Once temporary lines, bypasses or substitute systems are activated, their period of validity, applicable area and residual risk must be marked.",
+        "Any failure of a system shared across zones must be escalated as a facility-level risk event and reported to the Containment Control Center.",
+        "The repair team may not bypass item-specific safety protocols for the sake of speed; where safety cannot be ensured, withdraw first and submit an on-scene status report."
+      ],
+      "motto": "",
+      "mottoNote": "Performance is assessed on the quality of critical-function restoration, the rate of secondary incidents and the completeness of records, not on the shortest elapsed time alone.",
+      "logs": [
+        "EC-68G",
+        "SCP-939-1",
+        "AND-372-01",
+        "SV572-MAP-02"
+      ],
+      "lv": 0,
+      "lvFull": 2
+    },
+    {
+      "id": "TUC-138-1",
+      "zh": "Rubble Wranglers",
+      "en": "RUBBLE WRANGLERS",
+      "accent": "eng",
+      "station": "AREA-372 logistics dispatch area",
+      "post": "Construction, debris clearance and structural recovery",
+      "state": "Standing by",
+      "duty": "Once on-scene command has confirmed that no uncontrolled direct anomalous threat remains in the target area, carry out damage assessment of structures, marking of hazardous debris, restoration of passages, repair of isolation doors and preparation for engineering reconstruction.",
+      "limit": "Not responsible for declaring an anomaly's containment restored, nor permitted to treat \"clearance complete\" as meaning the whole area may reopen. Containment status is confirmed by the containment control department, engineering safety is signed off by a qualified engineering lead, and final reopening must be authorized by on-scene command.",
+      "metric": "",
+      "crew": [
+        {
+          "role": "Construction commander",
+          "n": 1
+        },
+        {
+          "role": "Structural engineer",
+          "n": 2
+        },
+        {
+          "role": "Heavy machinery operator",
+          "n": 2
+        },
+        {
+          "role": "Breaching and structural handling specialist",
+          "n": 1
+        },
+        {
+          "role": "On-scene safety officer",
+          "n": 1
+        },
+        {
+          "role": "Logistics coordinator",
+          "n": 1
+        }
+      ],
+      "principles": [
+        "Inspect damaged walls, floors, load-bearing members and mine tunnel supports, and establish risk markings.",
+        "Clear debris within approved safe areas, preserving equipment fragments and site evidence that may relate to the cause of the incident.",
+        "Assist the engineering department in repairing passages, isolation doors and infrastructure.",
+        "Record the difference between temporary repair and permanent repair, and report structural risks that remain unresolved."
+      ],
+      "motto": "",
+      "mottoNote": "If infection risk, temporal anomaly, reality drift, an unconfirmed anomalous entity or continuing structural change remains present on site, suspend routine construction, set isolation markings and request assessment by the appropriate specialist unit. Do not remove item samples, anomalous residue or objects of possible evidentiary value on your own authority.",
+      "logs": [
+        "EC-68G",
+        "K96-X"
+      ],
+      "lv": 0,
+      "lvFull": 2
+    },
+    {
+      "id": "TUC-138-2",
+      "zh": "Trauma Wranglers",
+      "en": "TRAUMA WRANGLERS",
+      "accent": "adm",
+      "station": "AREA-372 logistics dispatch area",
+      "post": "Medical care, psychological support and information security handling",
+      "state": "Standing by",
+      "duty": "Medical triage, trauma assessment, psychological intervention and continued observation of survivors and operational personnel, together with the administration of memory treatment procedures where genuinely necessary and authorized.",
+      "limit": "Treatment may begin once the site has been preliminarily classified as an accessible safe area; it need not wait for the whole area to be cleared of debris. Where unconfirmed anomalous effects persist on site, the medical team must agree a safe route with on-scene command.",
+      "metric": "",
+      "crew": [
+        {
+          "role": "Medical commander",
+          "n": 1
+        },
+        {
+          "role": "Trauma medical personnel",
+          "n": 2
+        },
+        {
+          "role": "Psychological health specialist",
+          "n": 1
+        },
+        {
+          "role": "Memory treatment specialist",
+          "n": 2
+        },
+        {
+          "role": "Emergency care personnel",
+          "n": 2
+        }
+      ],
+      "principles": [
+        "Treat life-threatening injuries first, and record anomaly-related symptoms and exposure history.",
+        "Carry out psychological and neurological assessment of personnel involved in the incident, and arrange continued observation where necessary.",
+        "Memory treatment requires a clear item basis, an information security rationale and authorization at the corresponding level, and must leave a record open to independent review.",
+        "For personnel at immediate risk of disclosure, temporary isolation and a freeze of access rights may be applied first; medical care or independent investigation may not be skipped on grounds of confidentiality."
+      ],
+      "motto": "Treat first, assess second, process last.",
+      "mottoNote": "Memory erasure is not a routine punitive measure and cannot replace incident investigation, the attribution of responsibility or formal records concerning those affected. Any compulsory memory treatment must record the approving authority, the scope of application, the review period and the subsequent care arrangements.",
+      "logs": [
+        "EC-68G",
+        "K96-X"
+      ],
+      "lv": 0,
+      "lvFull": 2
+    },
+    {
+      "id": "TUC-7",
+      "zh": "Cargo Cult",
+      "en": "CARGO CULT",
+      "accent": "mono",
+      "station": "Dispatched by the Transport Dispatch Center; no fixed posting",
+      "post": "Transport and handover of high-risk items",
+      "state": "Standing by",
+      "duty": "Transport, handover and in-transit status assurance for high-risk anomalous items and associated equipment. The task scope may include transferring an item from a temporary holding point or another facility to an approved containment location.",
+      "limit": "Every transport task must first complete the item risk assessment, route approval, handover manifest and receiver confirmation; the final containment location of a transported item may not be decided unilaterally.",
+      "metric": "",
+      "crew": [
+        {
+          "role": "Transport task commander",
+          "n": 1
+        },
+        {
+          "role": "Item handover specialist",
+          "n": 1
+        },
+        {
+          "role": "Heavy transport driver",
+          "n": 2
+        },
+        {
+          "role": "Transport security personnel",
+          "n": 2
+        },
+        {
+          "role": "Emergency technician",
+          "n": 1
+        }
+      ],
+      "principles": [
+        "Before departure, confirm that the transport container, the vehicle and the receiving facility all meet the task requirements.",
+        "If a seal anomaly, a break in communications or an external environment that no longer meets task conditions is detected en route, the team leader must halt routine transport and execute the approved isolation, reporting and withdrawal procedures.",
+        "Any irreversible handling measure requires specific authorization and may not be decided by a single team member.",
+        "Transport route, time window, item identity and receiver information are managed according to task risk grading."
+      ],
+      "motto": "",
+      "mottoNote": "The duty is to ensure that the item moves safely within the established handover chain; it does not cover on-site research, item neutralization or independent review of the receiving site. A record of successful high-risk transport must be confirmed jointly by the task report, the handover certificate and post-hoc verification.",
+      "logs": [
+        "DLY-012"
+      ],
+      "lv": 0,
+      "lvFull": 2
+    },
+    {
+      "id": "TUC-5",
+      "zh": "Breach Busters",
+      "en": "BREACH BUSTERS",
+      "accent": "mono",
+      "station": "Site-75 (cross-site support)",
+      "post": "Internal site security support and initial emergency response",
+      "state": "Standing by; cross-site support requires authorization",
+      "duty": "Assist on-scene command in establishing a safe perimeter, support personnel evacuation, maintain order in critical passages, and — where the corresponding authorization and item protocol exist — assist the containment team in on-scene handling.",
+      "limit": "Does not replace the standing security department of the site concerned, nor decide the containment policy for high-risk items independently. De facto command authority is not acquired merely by being listed on the TUC coordination roster; when the task ends, command authority terminates with the authorization document and may not be presumed to continue.",
+      "metric": "",
+      "crew": [
+        {
+          "role": "Team commander",
+          "n": 1
+        },
+        {
+          "role": "Containment procedures specialist",
+          "n": 1
+        },
+        {
+          "role": "Tactical operator",
+          "n": 1
+        },
+        {
+          "role": "Observer and remote support",
+          "n": 1
+        },
+        {
+          "role": "Protective element",
+          "n": 2
+        },
+        {
+          "role": "General support",
+          "n": 1
+        },
+        {
+          "role": "Medic",
+          "n": 1
+        },
+        {
+          "role": "Emergency maintenance personnel",
+          "n": 2
+        },
+        {
+          "role": "Support element",
+          "n": 2
+        }
+      ],
+      "principles": [
+        "The priority is to protect personnel, stabilize the scene and buy the professional containment team time to handle the incident.",
+        "Faced with an anomaly beyond the approved task scope, report, seal off and withdraw first; do not alter an item's containment measures without authorization.",
+        "Cross-site tasks require the task boundary to be confirmed jointly by the requesting party, the TUC coordination chain and the site concerned."
+      ],
+      "motto": "",
+      "mottoNote": "The unit's establishment and equipment list are internal material; the specific configuration follows the task approval document.",
+      "logs": [],
+      "lv": 0,
+      "lvFull": 2
+    }
+  ]
+}

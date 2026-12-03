@@ -10,7 +10,7 @@
     "statusZh": "全面失效 / 站点失控",
     "statusEn": "TOTAL FAILURE / SITE LOST",
     "version": "REV. 20██-██",
-    "build": "372.1.45",
+    "build": "372.1.55",
     "wiki": {
       "href": "https://scp-wiki-cn.wikidot.com/",
       "zh": "SCP 总站点资料库",
@@ -161,9 +161,23 @@
       "clearance": 0,
       "clearanceLabel": null,
       "loadout": "standard",
-      "accent": "mono",
+      "accent": "#8b98a6",
       "tabs": [],
-      "note": "科研部门编内的清洁岗。未取得门禁卡，仅能进入最基础的非异常区域。"
+      "note": "科研部门编内的清洁岗。未取得门禁卡，仅能进入最基础的非异常区域。",
+      "sigil": "⌬",
+      "scene": {
+        "title": "JANITORIAL ACCESS",
+        "sub": "LEVEL ZERO CLEARANCE",
+        "log": [
+          "> 核发后勤通道临时卡 …… <b>已发放</b>",
+          "> 调取本月清扫工单 …… <b>7 项未结</b>",
+          "> 查询门禁等级 …… <b>L-0 / 非异常区</b>",
+          "> 收容区通行申请 …… <b>已驳回</b>",
+          "> 请求升降梯调度 …… <b>无响应</b>",
+          "> 会话已建立 …… <b>终端挂载</b>"
+        ]
+      },
+      "welcome": "清扫路线已改道，勿进入未编号矿道。闻到甜味请立刻上报，不要靠近。"
     },
     {
       "faction": "scp",
@@ -181,9 +195,23 @@
       "clearance": 1,
       "clearanceLabel": null,
       "loadout": "standard",
-      "accent": "eng",
+      "accent": "#8ea6bd",
       "tabs": [],
-      "note": "工程部常规人员。可持门禁卡进入技术通道，但不得接触异常核心档案。"
+      "note": "工程部常规人员。可持门禁卡进入技术通道，但不得接触异常核心档案。",
+      "sigil": "⚙",
+      "scene": {
+        "title": "ENGINEERING CHANNEL",
+        "sub": "TECHNICAL ACCESS",
+        "log": [
+          "> 校验工程部证件 …… <b>通过</b>",
+          "> 读取配电拓扑图 …… <b>B 区离线</b>",
+          "> 查询主备切换记录 …… <b>延迟 41 秒</b>",
+          "> 提交临时供电申请 …… <b>待人工签核</b>",
+          "> 访问收容核心档案 …… <b>越权，已拒绝</b>",
+          "> 技术通道已挂载 …… <b>只读</b>"
+        ]
+      },
+      "welcome": "图纸上的线路已不全都带电。切断前必须两人复核，单人不许合闸。"
     },
     {
       "faction": "scp",
@@ -202,9 +230,23 @@
       "clearance": 1,
       "clearanceLabel": null,
       "loadout": "standard",
-      "accent": "eng",
+      "accent": "#7f8b96",
       "tabs": [],
-      "note": "工程部现场维修人员。权限限于工单与设备记录。"
+      "note": "工程部现场维修人员。权限限于工单与设备记录。",
+      "sigil": "⚒",
+      "scene": {
+        "title": "FIELD MAINTENANCE",
+        "sub": "WORK ORDER ONLY",
+        "log": [
+          "> 领取现场维修工单 …… <b>14 张待派</b>",
+          "> 查询备件库存 …… <b>阀门组件告急</b>",
+          "> 定位故障电缆段 …… <b>B-07 接头</b>",
+          "> 申请进入收容走廊 …… <b>需武装护送</b>",
+          "> 调阅设备档案 …… <b>仅限工单范围</b>",
+          "> 现场终端已配对 …… <b>离线可用</b>"
+        ]
+      },
+      "welcome": "工单外的门别撬。电梯停在负四层就别按，里面可能有人按着。"
     },
     {
       "faction": "scp",
@@ -223,9 +265,23 @@
       "clearance": 2,
       "clearanceLabel": null,
       "loadout": "standard",
-      "accent": "mono",
+      "accent": "#9aa3ab",
       "tabs": [],
-      "note": "科研部人员。可接触项目基本信息；影像类项目仍受单独限制。"
+      "note": "科研部人员。可接触项目基本信息；影像类项目仍受单独限制。",
+      "sigil": "⚗",
+      "scene": {
+        "title": "RESEARCH TERMINAL",
+        "sub": "PROJECT FILES",
+        "log": [
+          "> 校验研究序列号 …… <b>L-2 有效</b>",
+          "> 载入项目摘要 …… <b>11 项可读</b>",
+          "> 请求影像记录 …… <b>已限制</b>",
+          "> 核对实验日志时间戳 …… <b>存在跳变</b>",
+          "> 提交复现申请 …… <b>需 L-3 背书</b>",
+          "> 科研终端已挂载 …… <b>降级模式</b>"
+        ]
+      },
+      "welcome": "影像类档案仍需单独授权。实验中断就写中断，别把推测记成数据。"
     },
     {
       "faction": "scp",
@@ -242,9 +298,23 @@
       "clearance": 3,
       "clearanceLabel": null,
       "loadout": "standard",
-      "accent": "mono",
+      "accent": "#93a7b8",
       "tabs": [],
-      "note": "科研部资深研究员。可深度了解异常来源与收容措施的设计依据。"
+      "note": "科研部资深研究员。可深度了解异常来源与收容措施的设计依据。",
+      "sigil": "✷",
+      "scene": {
+        "title": "SENIOR RESEARCH",
+        "sub": "FULL PROJECT DEPTH",
+        "log": [
+          "> 校验资深研究权限 …… <b>L-3 通过</b>",
+          "> 展开收容设计依据 …… <b>已解密</b>",
+          "> 调阅 vein-572 抑制曲线 …… <b>数据中断</b>",
+          "> 访问 D 级配给名单 …… <b>只读</b>",
+          "> 提案改级申请 …… <b>伦理复核中</b>",
+          "> 研究档案库已挂载 …… <b>只读快照</b>"
+        ]
+      },
+      "welcome": "你现在能读到当初为什么这样收容。别把它当成可以重来的许可。"
     },
     {
       "faction": "scp",
@@ -261,9 +331,23 @@
       "clearance": 3,
       "clearanceLabel": null,
       "loadout": "restricted",
-      "accent": "omega",
+      "accent": "#a0a8b0",
       "tabs": [],
-      "note": "伦理委员会派驻本站点的检察官。有权调动 D 级人员、传唤任何层级人员。"
+      "note": "伦理委员会派驻本站点的检察官。有权调动 D 级人员、传唤任何层级人员。",
+      "sigil": "⚖",
+      "scene": {
+        "title": "ETHICS INSPECTION",
+        "sub": "MANDATE ACTIVE",
+        "log": [
+          "> 校验检察官委任状 …… <b>有效</b>",
+          "> 调取 D 级调动记录 …… <b>3 处缺失</b>",
+          "> 载入传唤权限清单 …… <b>全层级可用</b>",
+          "> 查阅事故伤亡核定 …… <b>已解锁</b>",
+          "> 申请中止在役实验 …… <b>需双签</b>",
+          "> 审查终端已挂载 …… <b>全程留痕</b>"
+        ]
+      },
+      "welcome": "传唤权在这种状态下仍然成立。写进记录的每一句都要能被追溯。"
     },
     {
       "faction": "scp",
@@ -279,9 +363,23 @@
       "clearance": 3,
       "clearanceLabel": null,
       "loadout": "restricted",
-      "accent": "adm",
+      "accent": "#868f9a",
       "tabs": [],
-      "note": "负责人事登记、等级变更与处分记录。ENG-02 的降级记录由本部门系统生成。"
+      "note": "负责人事登记、等级变更与处分记录。ENG-02 的降级记录由本部门系统生成。",
+      "sigil": "▤",
+      "scene": {
+        "title": "PERSONNEL REGISTRY",
+        "sub": "ROSTER INTEGRITY",
+        "log": [
+          "> 校验人事部凭证 …… <b>通过</b>",
+          "> 比对在册人数 …… <b>缺 6 人</b>",
+          "> 读取 ENG-02 降级记录 …… <b>签名存疑</b>",
+          "> 签发临时授权 …… <b>已冻结</b>",
+          "> 访问处分档案 …… <b>只读</b>",
+          "> 名册终端已挂载 …… <b>离线副本</b>"
+        ]
+      },
+      "welcome": "名册已经不准了，先别改。谁在册、谁失踪，交给调查员去核。"
     },
     {
       "faction": "scp",
@@ -298,9 +396,23 @@
       "clearance": 3,
       "clearanceLabel": null,
       "loadout": "standard",
-      "accent": "isa",
+      "accent": "#9bb0c4",
       "tabs": [],
-      "note": "特殊科研序列。全站仅八人，代号固定、姓氏随机，无法被伪装替代。"
+      "note": "特殊科研序列。全站仅八人，代号固定、姓氏随机，无法被伪装替代。",
+      "sigil": "☤",
+      "scene": {
+        "title": "SPECIAL SCIENCE",
+        "sub": "MEDICAL DIVISION",
+        "log": [
+          "> 校验特科代号 …… <b>八人序列匹配</b>",
+          "> 调取伤情分诊表 …… <b>23 例待判</b>",
+          "> 查阅医疗特科方案 …… <b>已解锁</b>",
+          "> 申请异常样本使用权 …… <b>需议会批</b>",
+          "> 核对姓氏随机槽位 …… <b>一致</b>",
+          "> 特科终端已挂载 …… <b>加密通道</b>"
+        ]
+      },
+      "welcome": "代号不变、姓氏随机，别用名字认人。分诊先救还救得回来的。"
     },
     {
       "faction": "scp",
@@ -316,9 +428,23 @@
       "clearance": 3,
       "clearanceLabel": null,
       "loadout": "restricted",
-      "accent": "warn",
+      "accent": "#b98f66",
       "tabs": [],
-      "note": "安保部门指挥层。可持更高等级装备，进入军械库后并入 MTF 指挥体系。"
+      "note": "安保部门指挥层。可持更高等级装备，进入军械库后并入 MTF 指挥体系。",
+      "sigil": "‡",
+      "scene": {
+        "title": "SECURITY COMMAND",
+        "sub": "ARMORY PROTOCOL",
+        "log": [
+          "> 校验安保指挥权限 …… <b>通过</b>",
+          "> 读取军械库状态 …… <b>外闸封锁</b>",
+          "> 拉取岗哨存续名单 …… <b>7 岗无回执</b>",
+          "> 申请并入 MTF 指挥体系 …… <b>待接入</b>",
+          "> 调阅 SEC-02 凭证记录 …… <b>已停用</b>",
+          "> 战术终端已挂载 …… <b>半双工</b>"
+        ]
+      },
+      "welcome": "军械库开了就归你调，也归你担。别再按旧口令派人下深层。"
     },
     {
       "faction": "scp",
@@ -336,7 +462,7 @@
       "clearance": 4,
       "clearanceLabel": null,
       "loadout": "restricted",
-      "accent": "warn",
+      "accent": "#f0a500",
       "tabs": [
         {
           "id": "chat-director",
@@ -346,7 +472,20 @@
           "href": "chat-director.html"
         }
       ],
-      "note": "站点指挥级授权。注意：本账号与部分未结调查卷宗存在关联，查阅范围已被系统标记。"
+      "note": "站点指挥级授权。注意：本账号与部分未结调查卷宗存在关联，查阅范围已被系统标记。",
+      "sigil": "❖",
+      "scene": {
+        "title": "SITE DIRECTOR OVERRIDE",
+        "sub": "PENDING INVESTIGATION",
+        "log": [
+          "> 校验指挥级凭证 …… <b>通过，附调查标记</b>",
+          "> 调阅 IS-O1 独立卷宗 …… <b>请求被拒</b>",
+          "> 汇总 W-17 与军械库差异工单 …… <b>11 项待签</b>",
+          "> 申请红色代码出动权限 …… <b>回执未到</b>",
+          "> 挂载站点指挥终端 …… <b>已建立</b>"
+        ]
+      },
+      "welcome": "你的查阅范围已被标记。管理链不得自行结案；每一份批示都会进入独立副本。"
     },
     {
       "faction": "scp",
@@ -365,7 +504,7 @@
       "clearance": 4,
       "clearanceLabel": null,
       "loadout": "restricted",
-      "accent": "warn",
+      "accent": "#e08b2c",
       "tabs": [
         {
           "id": "chief-egg",
@@ -375,7 +514,20 @@
           "href": "chief-egg.html"
         }
       ],
-      "note": "安保值班链负责人。部分门禁与巡查记录因调查需要已被冻结。"
+      "note": "安保值班链负责人。部分门禁与巡查记录因调查需要已被冻结。",
+      "sigil": "⊘",
+      "scene": {
+        "title": "REVOKED CREDENTIAL TRACE",
+        "sub": "ACCOUNT SUSPENDED",
+        "log": [
+          "> 校验 SEC-02 值班凭证 …… <b>已停用</b>",
+          "> 回溯最后一次门禁刷卡 …… <b>记录缺失</b>",
+          "> 比对巡查签核与监控时戳 …… <b>不符</b>",
+          "> 检索离站登记与人事回执 …… <b>无记录</b>",
+          "> 挂载值班终端（受限视图）…… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "凭证已停用，你仍处于未经授权离岗状态。巡查队不要再调动。"
     },
     {
       "faction": "scp",
@@ -392,9 +544,22 @@
       "clearance": 4,
       "clearanceLabel": null,
       "loadout": "restricted",
-      "accent": "warn",
+      "accent": "#d9a13a",
       "tabs": [],
-      "note": "Epsilon-11「九尾狐」指挥官。仅听命于本队指挥链，不受设施指挥单位调动。"
+      "note": "Epsilon-11「九尾狐」指挥官。仅听命于本队指挥链，不受设施指挥单位调动。",
+      "sigil": "✶",
+      "scene": {
+        "title": "EPSILON-11 COMMAND",
+        "sub": "OWN CHAIN ONLY",
+        "log": [
+          "> 接受 MTF 指挥链握手 …… <b>仅限本队</b>",
+          "> 检索失电收容单元 …… <b>19 / 21 在押</b>",
+          "> 分派走廊封锁与重收容组 …… <b>4 组出动</b>",
+          "> 驳回设施指挥单位调度 …… <b>已驳回</b>",
+          "> 战术终端接入 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "重收容顺序由你决定。设施指挥单位的调度请求不必回应。"
     },
     {
       "faction": "scp",
@@ -411,9 +576,22 @@
       "clearance": 4,
       "clearanceLabel": null,
       "loadout": "restricted",
-      "accent": "warn",
+      "accent": "#c8811f",
       "tabs": [],
-      "note": "Nu-7「落锤」A 连指挥官。营级规模特遣队，负责设施级武力增援。"
+      "note": "Nu-7「落锤」A 连指挥官。营级规模特遣队，负责设施级武力增援。",
+      "sigil": "⬢",
+      "scene": {
+        "title": "NU-7 HAMMER DOWN",
+        "sub": "BATTALION SURGE",
+        "log": [
+          "> 清点 A 连在位兵员 …… <b>缺编 31</b>",
+          "> 申请重武器出库 …… <b>军械差异未结</b>",
+          "> 标定 B 门增援投送窗口 …… <b>已标定</b>",
+          "> 与快反交接封锁线 …… <b>交接完成</b>",
+          "> 营级指挥终端上线 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "重武器出库卡在军械差异上。先按现有装备排布封锁线。"
     },
     {
       "faction": "scp",
@@ -429,9 +607,22 @@
       "clearance": 4,
       "clearanceLabel": null,
       "loadout": "restricted",
-      "accent": "warn",
+      "accent": "#f2b735",
       "tabs": [],
-      "note": "QRT 指挥官。出动需设施主管授权，或执行红色代码。"
+      "note": "QRT 指挥官。出动需设施主管授权，或执行红色代码。",
+      "sigil": "✧",
+      "scene": {
+        "title": "QUICK REACTION TEAM",
+        "sub": "AUTH PENDING",
+        "log": [
+          "> 待命小组读秒 …… <b>02:40</b>",
+          "> 校验出动授权 …… <b>主管签批缺失</b>",
+          "> 检索红色代码广播 …… <b>未触发</b>",
+          "> 预置收容区突入路线 …… <b>已预置</b>",
+          "> 快反调度终端接入 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "签批没到之前，二梯队原地待命；突入路线已经替你预置好了。"
     },
     {
       "faction": "scp",
@@ -450,7 +641,7 @@
       "clearance": 5,
       "clearanceLabel": "L-█",
       "loadout": "isa",
-      "accent": "isa",
+      "accent": "#57cfc0",
       "tabs": [
         {
           "id": "chat-isa",
@@ -460,7 +651,21 @@
           "href": "chat-isa.html"
         }
       ],
-      "note": "IS-12。由 O5 直接指派的秘密调查员，持有不在公开许可阶梯上的特殊权限；负责独立证据保管链。"
+      "note": "IS-12。由 O5 直接指派的秘密调查员，持有不在公开许可阶梯上的特殊权限；负责独立证据保管链。",
+      "sigil": "◫",
+      "scene": {
+        "title": "INTERNAL SECURITY",
+        "sub": "EVIDENCE CHAIN",
+        "log": [
+          "> 校验 IS-12 独立授权 …… <b>O5 直派</b>",
+          "> 续封证据袋 IS12-SEAL-04 …… <b>未开封</b>",
+          "> 交叉校验 K-07 与 A-03 陈述 …… <b>2 处吻合</b>",
+          "> 核对 W-17 领料单与门禁时戳 …… <b>不符</b>",
+          "> 向 Omega-1 追加材料 …… <b>已投递</b>",
+          "> 挂载离线证据终端 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "本终端不上报行政服务器。新证据先封袋，再抄送 Omega-1。"
     },
     {
       "faction": "scp",
@@ -477,7 +682,7 @@
       "clearance": 5,
       "clearanceLabel": null,
       "loadout": "o5",
-      "accent": "o5",
+      "accent": "#c9a227",
       "tabs": [
         {
           "id": "o5-panel",
@@ -494,7 +699,20 @@
           "href": "tab.html?id=roster"
         }
       ],
-      "note": "最高授权层级。本会话不计入站点管理链审计。可调阅全部阵营的身份登记。"
+      "note": "最高授权层级。本会话不计入站点管理链审计。可调阅全部阵营的身份登记。",
+      "sigil": "✪",
+      "scene": {
+        "title": "O5 COUNCIL CHANNEL",
+        "sub": "STRATEGIC ONLY",
+        "log": [
+          "> 核验议会席位与双向语音 …… <b>通过</b>",
+          "> 下发战略级指令队列 …… <b>1 条待决</b>",
+          "> 退回站点管理链的战术请示 …… <b>越级</b>",
+          "> 跟踪 Omega-1 独立取证进度 …… <b>卷宗已接收</b>",
+          "> 挂载只读镜像控制台 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "你只签署战略问题。战术细节退回站点，处置须等独立取证。"
     },
     {
       "faction": "scp",
@@ -514,9 +732,22 @@
       "clearance": 5,
       "clearanceLabel": null,
       "loadout": "omega",
-      "accent": "omega",
+      "accent": "#a99bf0",
       "tabs": [],
-      "note": "伦理委员会直属执法队，对应 O5 的「红右手」。执行法律行动而非收容行动。"
+      "note": "伦理委员会直属执法队，对应 O5 的「红右手」。执行法律行动而非收容行动。",
+      "sigil": "⊛",
+      "scene": {
+        "title": "LAW'S LEFT HAND",
+        "sub": "ETHICS ENFORCEMENT",
+        "log": [
+          "> 校验伦理委员会执法授权 …… <b>通过</b>",
+          "> 接管 IS-O1 卷宗与证据袋 …… <b>已接管</b>",
+          "> 起草管理链传唤文书 …… <b>4 份待发</b>",
+          "> 封存采购账目与军械清册 …… <b>2 处已封</b>",
+          "> 执法小队接入设施内网 …… <b>已接入</b>"
+        ]
+      },
+      "welcome": "执法授权在你手上。管理链的处置意见不构成取证结论。"
     },
     {
       "faction": "scp",
@@ -534,9 +765,23 @@
       "clearance": 5,
       "clearanceLabel": null,
       "loadout": "omega",
-      "accent": "omega",
+      "accent": "#79b8e0",
       "tabs": [],
-      "note": "Omega-1 外勤调查员。负责在设施内部建立证据链并呼叫执法小队。"
+      "note": "Omega-1 外勤调查员。负责在设施内部建立证据链并呼叫执法小队。",
+      "sigil": "◌",
+      "scene": {
+        "title": "FIELD INVESTIGATOR",
+        "sub": "CHAIN OF CUSTODY",
+        "log": [
+          "> 定位 W-17 施工段现场 …… <b>已抵达</b>",
+          "> 采集饰面层材料样本 …… <b>3 件封装</b>",
+          "> 比对门禁时戳与巡查登记 …… <b>4 分钟不符</b>",
+          "> 访谈值班证人 K-07 …… <b>陈述已录</b>",
+          "> 呼叫执法小队接管现场 …… <b>已呼叫</b>",
+          "> 挂载外勤取证终端 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "现场只收你能编号的东西。未经封装的证物不算证物。"
     },
     {
       "faction": "goc",
@@ -553,7 +798,7 @@
       "clearance": 5,
       "clearanceLabel": "[数据删除]",
       "loadout": "goc",
-      "accent": "eng",
+      "accent": "#8a9a5b",
       "tabs": [
         {
           "id": "goc-doctrine",
@@ -577,7 +822,21 @@
           "href": "tab.html?id=goc-liaison"
         }
       ],
-      "note": "HEOF 现场指挥官。有权申请启用战术级现实中和授权，须完成双向语音确认。"
+      "note": "HEOF 现场指挥官。有权申请启用战术级现实中和授权，须完成双向语音确认。",
+      "sigil": "⌖",
+      "scene": {
+        "title": "HEOF COMMAND UPLINK",
+        "sub": "TERMINATION AUTHORITY",
+        "log": [
+          "> 挂接 HEOF 现场指挥链 …… <b>在位</b>",
+          "> 调阅摧毁授权书 GOC/HEOF/372-AUTH …… <b>未启用</b>",
+          "> 核算抑制系统失效时长 …… <b>已超 6 小时</b>",
+          "> 校验四项前置条件 …… <b>第 4 项不可确认</b>",
+          "> 载入作战条令第十四条交火规则 …… <b>已锁定</b>",
+          "> 现场指挥终端已挂载 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "授权书未启用，深层通讯随时会断。双向确认可能完不成——先确认你在对谁下令。"
     },
     {
       "faction": "goc",
@@ -592,7 +851,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "goc",
-      "accent": "eng",
+      "accent": "#9aab68",
       "tabs": [
         {
           "id": "goc-doctrine",
@@ -616,7 +875,21 @@
           "href": "tab.html?id=goc-liaison"
         }
       ],
-      "note": "HEOF 战斗专家。装备优于常规部队，对异常实体无交火限制。"
+      "note": "HEOF 战斗专家。装备优于常规部队，对异常实体无交火限制。",
+      "sigil": "⚔",
+      "scene": {
+        "title": "COMBAT LOADOUT SYNC",
+        "sub": "NO ENGAGEMENT LIMIT",
+        "log": [
+          "> 装载战斗专家配装 …… <b>优于此区常规</b>",
+          "> 同步作战条令第十四条 …… <b>已载入</b>",
+          "> 识别目标：SCP 实体 …… <b>无交火限制</b>",
+          "> 识别目标：D 级人员 …… <b>视同平民，禁火</b>",
+          "> 侦测基金会武装单位距离 …… <b>待其先开火</b>",
+          "> 火控链路已接管 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "对异常无限制，对人有。D 级不是目标，先开枪的才还击。这两条记错，你就站错了阵营。"
     },
     {
       "faction": "goc",
@@ -632,7 +905,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "goc",
-      "accent": "eng",
+      "accent": "#b08d57",
       "tabs": [
         {
           "id": "goc-doctrine",
@@ -656,7 +929,21 @@
           "href": "tab.html?id=goc-liaison"
         }
       ],
-      "note": "实地评估特工。以 D 级人员身份潜伏，负责评估设施是否已丧失控制。"
+      "note": "实地评估特工。以 D 级人员身份潜伏，负责评估设施是否已丧失控制。",
+      "sigil": "¶",
+      "scene": {
+        "title": "FIELD ASSESSMENT",
+        "sub": "TERMINATE OR HOLD",
+        "log": [
+          "> 核验潜伏身份：D 级人员编号 …… <b>已在名册</b>",
+          "> 读取设施控制状态 …… <b>已实质失效</b>",
+          "> 追查三层隔离边界穿越记录 …… <b>已越界</b>",
+          "> 调用现场判断条款 …… <b>可越过第四类</b>",
+          "> 生成评估结论：抹除 / 保留 …… <b>待签署</b>",
+          "> 评估终端已挂载 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "你的结论会盖在整座设施上。名册认为你是犯人——在签字前，继续让他们这么认为。"
     },
     {
       "faction": "uiu",
@@ -673,7 +960,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "uiu",
-      "accent": "adm",
+      "accent": "#5b8bb0",
       "tabs": [
         {
           "id": "uiu-cases",
@@ -690,7 +977,21 @@
           "href": "tab.html?id=uiu-wiretap"
         }
       ],
-      "note": "特异事故处外勤组长。任务是骇入设施电脑并回传资料，不是收容异常。"
+      "note": "特异事故处外勤组长。任务是骇入设施电脑并回传资料，不是收容异常。",
+      "sigil": "⚑",
+      "scene": {
+        "title": "UIU FIELD OFFICE",
+        "sub": "CASE TRK-372",
+        "log": [
+          "> 挂接 TRK-372 案卷链 …… <b>本案未结</b>",
+          "> 检索基金会协作回函 …… <b>无回复</b>",
+          "> 接入设施内网终端 …… <b>握手中</b>",
+          "> 设定回传目标：档案与勘验数据 …… <b>非收容</b>",
+          "> 核对窃听授权 FISA-███ 范围 …… <b>与本案不符</b>",
+          "> 外勤组通讯已挂载 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "你要的是文件，不是犯人。资料回传完毕就撤——这里没有给你关人的地方。"
     },
     {
       "faction": "uiu",
@@ -706,7 +1007,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "uiu",
-      "accent": "adm",
+      "accent": "#78aed6",
       "tabs": [
         {
           "id": "uiu-cases",
@@ -723,7 +1024,21 @@
           "href": "tab.html?id=uiu-wiretap"
         }
       ],
-      "note": "万里挑一的精英特工，装备更先进。可通过支援平台换装柜转职获得。"
+      "note": "万里挑一的精英特工，装备更先进。可通过支援平台换装柜转职获得。",
+      "sigil": "⚡",
+      "scene": {
+        "title": "SPECIALIST OVERRIDE",
+        "sub": "LOADOUT PRECEDENCE",
+        "log": [
+          "> 校验特种干员资格 …… <b>万里挑一</b>",
+          "> 请求支援平台换装柜 …… <b>已解锁</b>",
+          "> 装载先进型装备清单 …… <b>优先分配</b>",
+          "> 接入现场突击频道 …… <b>低延迟</b>",
+          "> 标记高危接触项 …… <b>已标注</b>",
+          "> 干员终端已挂载 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "你比同组多一套装备，也多一份被点名的风险。换装柜随时可用，撤退路线要自己先看。"
     },
     {
       "faction": "uiu",
@@ -739,7 +1054,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "uiu",
-      "accent": "adm",
+      "accent": "#4a7a9e",
       "tabs": [
         {
           "id": "uiu-cases",
@@ -756,7 +1071,21 @@
           "href": "tab.html?id=uiu-wiretap"
         }
       ],
-      "note": "陆军部指挥官。由 UIU 间谍骇入基金会特殊电脑后呼叫刷新，负责接管现场。"
+      "note": "陆军部指挥官。由 UIU 间谍骇入基金会特殊电脑后呼叫刷新，负责接管现场。",
+      "sigil": "▣",
+      "scene": {
+        "title": "ARMY COMPONENT ARRIVAL",
+        "sub": "TAKEOVER AUTHORITY",
+        "log": [
+          "> 接收内部呼叫刷新 …… <b>已触发</b>",
+          "> 确认潜入方骇入特殊电脑 …… <b>链路有效</b>",
+          "> 部署陆军部外围封锁 …… <b>到位</b>",
+          "> 接管现场指挥权 …… <b>已移交</b>",
+          "> 核定行动目标：资料与人员 …… <b>非收容作业</b>",
+          "> 陆军部指挥终端已挂载 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "现场由你接管，但封锁不是收容。你的人只守圈，不进去碰那块地方。"
     },
     {
       "faction": "uiu",
@@ -775,7 +1104,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "uiu",
-      "accent": "adm",
+      "accent": "#6f9ec2",
       "tabs": [
         {
           "id": "uiu-cases",
@@ -790,7 +1119,21 @@
           "href": "tab.html?id=uiu-wiretap"
         }
       ],
-      "note": "以基金会人员身份潜伏在 AREA-372 内部的特异事故处特工。任务是收集中收容项目情报并回传，不参与正面交火。其真实身份不在任何基金会名册上。"
+      "note": "以基金会人员身份潜伏在 AREA-372 内部的特异事故处特工。任务是收集中收容项目情报并回传，不参与正面交火。其真实身份不在任何基金会名册上。",
+      "sigil": "◑",
+      "scene": {
+        "title": "DEEP COVER STATUS",
+        "sub": "NO ROSTER MATCH",
+        "log": [
+          "> 加载基金会人员身份 …… <b>可通行</b>",
+          "> 校验真实身份于名册 …… <b>无匹配</b>",
+          "> 收集收容项目情报 …… <b>累积中</b>",
+          "> 设定回传窗口 …… <b>避开交火时段</b>",
+          "> 抑制正面接触指令 …… <b>已生效</b>",
+          "> 潜伏终端静默挂载 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "这本证件能用，但它不属于你。回传照旧，不要参与交火——一旦被点名核对，你就没有第二张脸。"
     },
     {
       "faction": "ci",
@@ -807,7 +1150,7 @@
       "clearance": 5,
       "clearanceLabel": "[数据删除]",
       "loadout": "ci",
-      "accent": "finale",
+      "accent": "#e2542b",
       "tabs": [
         {
           "id": "ci-recruit",
@@ -831,7 +1174,21 @@
           "href": "tab.html?id=ci-maynard"
         }
       ],
-      "note": "侵入部队指挥官。核心目标是救援 D 级人员、摧毁 SCP-006 与广播室。"
+      "note": "侵入部队指挥官。核心目标是救援 D 级人员、摧毁 SCP-006 与广播室。",
+      "sigil": "☣",
+      "scene": {
+        "title": "INSURGENCY COMMAND",
+        "sub": "RAID AND RECRUIT",
+        "log": [
+          "> 建立前线指挥频道 …… <b>加密</b>",
+          "> 分发招募令至 D 级宿舍 …… <b>已散布</b>",
+          "> 接收梅纳德博士撤离通道清单 …… <b>1 条可用</b>",
+          "> 清点赃物运输批次 …… <b>实收 11 箱</b>",
+          "> 标定 SCP-006 与广播室 …… <b>待摧毁</b>",
+          "> 侵入部队指挥终端已挂载 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "名单上的人要带走，带不走的设备要砸掉。广播室放最后——先让人听到我们，再让它闭嘴。"
     },
     {
       "faction": "ci",
@@ -847,7 +1204,7 @@
       "clearance": 5,
       "clearanceLabel": "[数据删除]",
       "loadout": "ci",
-      "accent": "finale",
+      "accent": "#d1491f",
       "tabs": [
         {
           "id": "ci-recruit",
@@ -871,7 +1228,21 @@
           "href": "tab.html?id=ci-maynard"
         }
       ],
-      "note": "分裂者少数公开身份的中层成员。掌握设施附近的可用撤离通道。"
+      "note": "分裂者少数公开身份的中层成员。掌握设施附近的可用撤离通道。",
+      "sigil": "⚕",
+      "scene": {
+        "title": "DR. MAYNARD CHANNEL",
+        "sub": "EXFIL CORRIDOR",
+        "log": [
+          "> 校验频道访问者 …… <b>仅限中层</b>",
+          "> 读取第四列车运行记录 …… <b>仅一次</b>",
+          "> 核对撤离通道现状 …… <b>1 条可用</b>",
+          "> 排布撤离名单 …… <b>容纳三人</b>",
+          "> 覆盖频道内第四列车传闻 …… <b>已覆盖</b>",
+          "> 单向存档已挂载 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "第四列车不存在，但它必须开成一次。名单由你排，别在频道里报数字。"
     },
     {
       "faction": "ci",
@@ -886,7 +1257,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "ci",
-      "accent": "finale",
+      "accent": "#f06a3a",
       "tabs": [
         {
           "id": "ci-recruit",
@@ -910,7 +1281,21 @@
           "href": "tab.html?id=ci-maynard"
         }
       ],
-      "note": "重装单位。携带实验型护甲，对基金会武装单位无谈判程序。"
+      "note": "重装单位。携带实验型护甲，对基金会武装单位无谈判程序。",
+      "sigil": "▩",
+      "scene": {
+        "title": "HEAVY TROOPER DEPLOY",
+        "sub": "NO PARLEY",
+        "log": [
+          "> 装载实验型护甲 …… <b>校准完成</b>",
+          "> 核对护甲供电余量 …… <b>87%</b>",
+          "> 接触基金会武装单位 …… <b>无谈判程序</b>",
+          "> 掩护招募人员通过撤离通道 …… <b>已接应</b>",
+          "> 开启压制射击扇区 …… <b>已开启</b>",
+          "> 重装单元已上线 …… <b>会话建立</b>"
+        ]
+      },
+      "welcome": "护甲吃电，别指望它撑一整场。你负责把通道守到最后一箱上车——谈判不归你管。"
     },
     {
       "faction": "sh",
@@ -926,7 +1311,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "sh",
-      "accent": "isa",
+      "accent": "#6f8f6a",
       "tabs": [
         {
           "id": "sh-library",
@@ -943,7 +1328,20 @@
           "href": "tab.html?id=sh-rescue"
         }
       ],
-      "note": "行动组指挥官。可与有意识的 SCP 直接交流，负责规划传送路线。"
+      "note": "行动组指挥官。可与有意识的 SCP 直接交流，负责规划传送路线。",
+      "sigil": "⚚",
+      "scene": {
+        "title": "PORTAL COORDINATION",
+        "sub": "TANKAR BRANCH",
+        "log": [
+          "> 唤醒门户锚点 …… <b>塔卡尔-深层</b>",
+          "> 校准落点坐标 …… <b>偏移已补偿</b>",
+          "> 比对营救名单 …… <b>拒绝离场者已记录</b>",
+          "> 声明本次任务边界 …… <b>不设收容</b>",
+          "> 建立行动信道 …… <b>终端已挂载</b>"
+        ]
+      },
+      "welcome": "开门前先想好他们要去哪。名单上被划掉的名字，不要当作没写过。"
     },
     {
       "faction": "sh",
@@ -959,7 +1357,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "sh",
-      "accent": "isa",
+      "accent": "#7d9b76",
       "tabs": [
         {
           "id": "sh-library",
@@ -976,7 +1374,20 @@
           "href": "tab.html?id=sh-rescue"
         }
       ],
-      "note": "特种探员。熟悉塔卡尔支线的全部已知节点。"
+      "note": "特种探员。熟悉塔卡尔支线的全部已知节点。",
+      "sigil": "⌗",
+      "scene": {
+        "title": "NODE RECON",
+        "sub": "TANKAR LINE",
+        "log": [
+          "> 载入支线节点表 …… <b>东/南/深层</b>",
+          "> 校验无光行进条件 …… <b>需四十米以上</b>",
+          "> 探测抑制系统边界 …… <b>与入口重叠</b>",
+          "> 标记出口偏移记录 …… <b>多次</b>",
+          "> 建立侦察信道 …… <b>终端已挂载</b>"
+        ]
+      },
+      "welcome": "支线不稳，别照着地图走。出口偏了先数脚步，再数人头。"
     },
     {
       "faction": "sh",
@@ -991,7 +1402,7 @@
       "clearance": 3,
       "clearanceLabel": "[数据删除]",
       "loadout": "sh",
-      "accent": "isa",
+      "accent": "#86a184",
       "tabs": [
         {
           "id": "sh-library",
@@ -1008,7 +1419,20 @@
           "href": "tab.html?id=sh-rescue"
         }
       ],
-      "note": "普通成员。多为前基金会人员或被放逐者之图书馆的读者。"
+      "note": "普通成员。多为前基金会人员或被放逐者之图书馆的读者。",
+      "sigil": "⁂",
+      "scene": {
+        "title": "LINE ESCORT",
+        "sub": "LIMITED ORDERS",
+        "log": [
+          "> 领取通行印记 …… <b>本次行动有效</b>",
+          "> 申请调阅图书馆索引 …… <b>权限不足</b>",
+          "> 接收护送对象 …… <b>编号未告知</b>",
+          "> 确认撤退口令 …… <b>已下发</b>",
+          "> 挂载随行终端 …… <b>只读</b>"
+        ]
+      },
+      "welcome": "你的权限只到护送队列。别问名单上是谁，把人送到门口就行。"
     },
     {
       "faction": "cotsk",
@@ -1025,7 +1449,7 @@
       "clearance": 5,
       "clearanceLabel": "█",
       "loadout": "cotsk",
-      "accent": "finale",
+      "accent": "#bf1f2c",
       "tabs": [
         {
           "id": "cotsk-ritual",
@@ -1042,7 +1466,21 @@
           "href": "tab.html?id=cotsk-whisper"
         }
       ],
-      "note": "仪式第三阶段的核心执行者。可被击杀，但仪式不会因此终止。"
+      "note": "仪式第三阶段的核心执行者。可被击杀，但仪式不会因此终止。",
+      "sigil": "✚",
+      "scene": {
+        "title": "BLOOD PACT",
+        "sub": "STAGE THREE",
+        "log": [
+          "> 对齐召唤点位 …… <b>已锁定</b>",
+          "> 校核「书」的页码 …… <b>缺一页</b>",
+          "> 清点献祭份数 …… <b>不足</b>",
+          "> 听取低语 …… <b>它在数还剩几个</b>",
+          "> 载入容错条款 …… <b>继任者即为本人</b>",
+          "> 仪式终端接入 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "第三阶段在你手上。倒下也不要紧，血已经算进去了。"
     },
     {
       "faction": "cotsk",
@@ -1058,7 +1496,7 @@
       "clearance": 5,
       "clearanceLabel": "█",
       "loadout": "cotsk",
-      "accent": "finale",
+      "accent": "#8e1b3a",
       "tabs": [
         {
           "id": "cotsk-ritual",
@@ -1075,7 +1513,20 @@
           "href": "tab.html?id=cotsk-whisper"
         }
       ],
-      "note": "负责诵读「书」的第一章。其遗体同样可作为仪式的接续材料。"
+      "note": "负责诵读「书」的第一章。其遗体同样可作为仪式的接续材料。",
+      "sigil": "⟡",
+      "scene": {
+        "title": "FIRST CHAPTER",
+        "sub": "RITUAL CORE",
+        "log": [
+          "> 展开「书」的第一章 …… <b>可读</b>",
+          "> 校订诵读节律 …… <b>与低语同步</b>",
+          "> 查核接续人选 …… <b>未指定</b>",
+          "> 递交自身为材料 …… <b>已备案</b>",
+          "> 仪式终端接入 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "念完第一章就该有人接上。别指望仪式会等你。"
     },
     {
       "faction": "cotsk",
@@ -1091,7 +1542,7 @@
       "clearance": 4,
       "clearanceLabel": "█",
       "loadout": "cotsk",
-      "accent": "finale",
+      "accent": "#a3212f",
       "tabs": [
         {
           "id": "cotsk-ritual",
@@ -1108,7 +1559,20 @@
           "href": "tab.html?id=cotsk-whisper"
         }
       ],
-      "note": "组织的武装序列。对一切非本组织人员采取无条件敌对。"
+      "note": "组织的武装序列。对一切非本组织人员采取无条件敌对。",
+      "sigil": "◈",
+      "scene": {
+        "title": "SCARLET ADVANCE",
+        "sub": "COMBAT SEQUENCE",
+        "log": [
+          "> 解锁战斗序列 …… <b>无限制</b>",
+          "> 识别非本组织人员 …… <b>一律敌对</b>",
+          "> 封锁撤离通道 …… <b>已完成</b>",
+          "> 清点铁骑存量 …… <b>仍在列</b>",
+          "> 战术信道接入 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "不要谈判，不要留活口。仪式在推进，通道不能开。"
     },
     {
       "faction": "ar",
@@ -1124,7 +1588,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "ar",
-      "accent": "o5",
+      "accent": "#39c6d6",
       "tabs": [
         {
           "id": "ar-catalog",
@@ -1141,7 +1605,20 @@
           "href": "tab.html?id=ar-recovery"
         }
       ],
-      "note": "以普通员工身份潜伏于设施内。任务是活着离开，并带回客户的资产。"
+      "note": "以普通员工身份潜伏于设施内。任务是活着离开，并带回客户的资产。",
+      "sigil": "⌁",
+      "scene": {
+        "title": "EMPLOYEE ACCESS",
+        "sub": "ASSET RECOVERY",
+        "log": [
+          "> 校验员工工牌 …… <b>通过，照片模糊</b>",
+          "> 比对在岗记录 …… <b>一致</b>",
+          "> 拉取资产回收单 …… <b>两单，一单失败</b>",
+          "> 评估离场路线 …… <b>三处已封锁</b>",
+          "> 企业内网接入 …… <b>终端已挂载</b>"
+        ]
+      },
+      "welcome": "先保住自己，再谈资产。回收单取消过一次，别让第二次也黄。"
     },
     {
       "faction": "ar",
@@ -1157,7 +1634,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "ar",
-      "accent": "o5",
+      "accent": "#4fd8e0",
       "tabs": [
         {
           "id": "ar-catalog",
@@ -1174,7 +1651,21 @@
           "href": "tab.html?id=ar-recovery"
         }
       ],
-      "note": "模拟型产品。可冒充除特殊科研与伦理检察官外的任何科研人员，包括科研主管。"
+      "note": "模拟型产品。可冒充除特殊科研与伦理检察官外的任何科研人员，包括科研主管。",
+      "sigil": "⧉",
+      "scene": {
+        "title": "BEHAVIOR MIMIC",
+        "sub": "SIMULATION UNIT",
+        "log": [
+          "> 加载行为样本 …… <b>六十一小时</b>",
+          "> 校准步态与停顿 …… <b>匹配</b>",
+          "> 比对声纹呼吸位置 …… <b>通过</b>",
+          "> 排除冒充禁区 …… <b>科研主管：可用</b>",
+          "> 静默运行 …… <b>遥测已关闭</b>",
+          "> 身份信道接入 …… <b>已挂载</b>"
+        ]
+      },
+      "welcome": "你就是他。别露出破绽，先学他怎么呼吸。"
     },
     {
       "faction": "ar",
@@ -1190,7 +1681,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "ar",
-      "accent": "o5",
+      "accent": "#29aebf",
       "tabs": [
         {
           "id": "ar-catalog",
@@ -1207,7 +1698,20 @@
           "href": "tab.html?id=ar-recovery"
         }
       ],
-      "note": "设施外回收小组的战斗单位。不参与谈判，只负责把东西带出去。"
+      "note": "设施外回收小组的战斗单位。不参与谈判，只负责把东西带出去。",
+      "sigil": "◉",
+      "scene": {
+        "title": "RECOVERY ESCORT",
+        "sub": "SAKER AIRFRAME",
+        "log": [
+          "> 检查机身框架 …… <b>外骨骼完好</b>",
+          "> 接收回收清单 …… <b>客户资产优先</b>",
+          "> 校准目标识别 …… <b>不作谈判</b>",
+          "> 规划装载路线 …… <b>外围维护门不通</b>",
+          "> 战斗信道接入 …… <b>终端已挂载</b>"
+        ]
+      },
+      "welcome": "东西带出去，人不必。客户只在资产那栏签字。"
     },
     {
       "faction": "grup",
@@ -1224,7 +1728,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "grup",
-      "accent": "warn",
+      "accent": "#a63a3a",
       "tabs": [
         {
           "id": "gru-brief",
@@ -1241,7 +1745,21 @@
           "href": "tab.html?id=gru-codebook"
         }
       ],
-      "note": "加强排指挥官。任务是夺取机密文件并篡改权限以提前启动疏散。"
+      "note": "加强排指挥官。任务是夺取机密文件并篡改权限以提前启动疏散。",
+      "sigil": "◼",
+      "scene": {
+        "title": "P DEPARTMENT / STEEL",
+        "sub": "SECTION P-055",
+        "log": [
+          "> 核对钢制识别牌 …… <b>一致</b>",
+          "> 比对密码本当日页 …… <b>第 3 页</b>",
+          "> 载入行动简报 …… <b>已解密</b>",
+          "> 站点指挥官通话请求 …… <b>未响应</b>",
+          "> 请求外部火力支援通道 …… <b>受限</b>",
+          "> 挂载 P 部门终端 …… <b>就绪</b>"
+        ]
+      },
+      "welcome": "密码本每二十四小时换页。若接到以你名义发出的指令，先核对当日页，再回电。"
     },
     {
       "faction": "grup",
@@ -1256,7 +1774,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "grup",
-      "accent": "warn",
+      "accent": "#8f3030",
       "tabs": [
         {
           "id": "gru-brief",
@@ -1273,7 +1791,21 @@
           "href": "tab.html?id=gru-codebook"
         }
       ],
-      "note": "接应部队队长。负责在 B 门直升机撤离点接应 P-055 部队。"
+      "note": "接应部队队长。负责在 B 门直升机撤离点接应 P-055 部队。",
+      "sigil": "◐",
+      "scene": {
+        "title": "P DEPARTMENT / GUARD",
+        "sub": "SECTION P-035",
+        "log": [
+          "> 校验队长凭证 …… <b>通过</b>",
+          "> 清点护卫班次在册人数 …… <b>缺 2 人</b>",
+          "> 载入掩护任务清单 …… <b>完成</b>",
+          "> 申请开启军械库外闸 …… <b>驳回</b>",
+          "> 与 055 建立加密信道 …… <b>已建立</b>",
+          "> 挂载护卫终端 …… <b>就绪</b>"
+        ]
+      },
+      "welcome": "护卫任务以掩护优先，不以交战优先。缺员两人按阵亡登记，暂不补编。"
     },
     {
       "faction": "grup",
@@ -1288,7 +1820,7 @@
       "clearance": 3,
       "clearanceLabel": "[数据删除]",
       "loadout": "grup",
-      "accent": "warn",
+      "accent": "#b04444",
       "tabs": [
         {
           "id": "gru-brief",
@@ -1305,7 +1837,20 @@
           "href": "tab.html?id=gru-codebook"
         }
       ],
-      "note": "传送分遣队成员。刷新后 B 门将出现可撤离的 BTR 支援。"
+      "note": "传送分遣队成员。刷新后 B 门将出现可撤离的 BTR 支援。",
+      "sigil": "▫",
+      "scene": {
+        "title": "P DEPARTMENT / TRANSFER",
+        "sub": "SECTION P-422",
+        "log": [
+          "> 校验士兵凭证 …… <b>通过</b>",
+          "> 核对传送锚点序列 …… <b>偏移 4 米</b>",
+          "> 请求读取行动简报全文 …… <b>权限不足</b>",
+          "> 载入本次跳跃窗口 …… <b>仅剩 1 次</b>",
+          "> 挂载士兵终端 …… <b>就绪</b>"
+        ]
+      },
+      "welcome": "锚点已偏移，落地位置会比预计偏四米。汇报前先确认自己站在哪一侧。"
     },
     {
       "faction": "skp",
@@ -1321,7 +1866,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "skp",
-      "accent": "mono",
+      "accent": "#8f7fd0",
       "tabs": [
         {
           "id": "skp-crystal",
@@ -1338,7 +1883,21 @@
           "href": "tab.html?id=skp-blackbox"
         }
       ],
-      "note": "C 组指挥官。负责采集晶体、装载黑箱，并在窗口关闭前完成任务。"
+      "note": "C 组指挥官。负责采集晶体、装载黑箱，并在窗口关闭前完成任务。",
+      "sigil": "◇",
+      "scene": {
+        "title": "SKP / GROUP C COMMAND",
+        "sub": "CRYSTAL RECOVERY",
+        "log": [
+          "> 校验探险队凭证 …… <b>通过</b>",
+          "> 读取晶体清单 …… <b>已回收 7/12</b>",
+          "> 查询黑箱状态 …… <b>未应答</b>",
+          "> 重建对外通讯 …… <b>失败 3 次</b>",
+          "> 标记本次撤离路线 …… <b>已标记</b>",
+          "> 挂载 C 组终端 …… <b>就绪</b>"
+        ]
+      },
+      "welcome": "黑箱连续三次未应答，按规程不得单独前往。先带两人，再谈回收。"
     },
     {
       "faction": "skp",
@@ -1353,7 +1912,7 @@
       "clearance": 4,
       "clearanceLabel": "[数据删除]",
       "loadout": "skp",
-      "accent": "mono",
+      "accent": "#9c8ee0",
       "tabs": [
         {
           "id": "skp-crystal",
@@ -1370,7 +1929,20 @@
           "href": "tab.html?id=skp-blackbox"
         }
       ],
-      "note": "特工。获准招募本世界的科研与 D 级人员，招募标准由帝国定义。"
+      "note": "特工。获准招募本世界的科研与 D 级人员，招募标准由帝国定义。",
+      "sigil": "◆",
+      "scene": {
+        "title": "SKP / GROUP C FIELD",
+        "sub": "RECOVERY OPERATION",
+        "log": [
+          "> 校验特工凭证 …… <b>通过</b>",
+          "> 载入晶体方位 …… <b>部分失效</b>",
+          "> 读取黑箱最近一次信号 …… <b>42 分钟前</b>",
+          "> 申请越界通行 …… <b>需指挥官签署</b>",
+          "> 挂载外勤终端 …… <b>就绪</b>"
+        ]
+      },
+      "welcome": "晶体方位只到区块级，别按旧地图走。黑箱信号已停四十二分钟，回不来就撤。"
     },
     {
       "faction": "skp",
@@ -1385,7 +1957,7 @@
       "clearance": 3,
       "clearanceLabel": "[数据删除]",
       "loadout": "skp",
-      "accent": "mono",
+      "accent": "#a99ae8",
       "tabs": [
         {
           "id": "skp-crystal",
@@ -1402,7 +1974,20 @@
           "href": "tab.html?id=skp-blackbox"
         }
       ],
-      "note": "士兵。不具备晶体用途的相关权限，也不需要知道。"
+      "note": "士兵。不具备晶体用途的相关权限，也不需要知道。",
+      "sigil": "▪",
+      "scene": {
+        "title": "SKP / GROUP C RANK",
+        "sub": "LIMITED ACCESS",
+        "log": [
+          "> 校验士兵凭证 …… <b>通过</b>",
+          "> 读取晶体清单 …… <b>只读</b>",
+          "> 查询黑箱状态 …… <b>权限不足</b>",
+          "> 载入小队集结点 …… <b>已标注</b>",
+          "> 挂载士兵终端 …… <b>就绪</b>"
+        ]
+      },
+      "welcome": "你的终端只读。看到黑箱相关提示不要自行处置，原样上报给你的队长。"
     },
     {
       "faction": "unreg",
@@ -1419,9 +2004,23 @@
       "clearance": 6,
       "clearanceLabel": "█",
       "loadout": "darl",
-      "accent": "finale",
+      "accent": "#6b6b6f",
       "tabs": [],
-      "note": "身份核验异常。权限徽记在档案设立之初即已被写入，写入人为空。"
+      "note": "身份核验异常。权限徽记在档案设立之初即已被写入，写入人为空。",
+      "sigil": "█",
+      "scene": {
+        "title": "UNREGISTERED",
+        "sub": "NO PERSONNEL RECORD",
+        "log": [
+          "> 读取人员凭证 …… <b>失败</b>",
+          "> 查询人事登记表 …… <b>无此记录</b>",
+          "> 校验权限徽记 …… <b>不属于现行编制</b>",
+          "> 尝试回溯徽记写入来源 …… <b>写入人为空</b>",
+          "> 加密卷宗索引 …… <b>全部可读</b>",
+          "> 挂载终端会话 …… <b>已存在</b>"
+        ]
+      },
+      "welcome": "你的徽记不在任何一张登记表上，却比所有人都早被写入。这一点系统从未解释过。"
     },
     {
       "faction": "unreg",
@@ -1437,9 +2036,22 @@
       "clearance": 0,
       "clearanceLabel": "[数据删除]",
       "loadout": "standard",
-      "accent": "mono",
+      "accent": "#7d7d82",
       "tabs": [],
-      "note": "已阵亡或在回合开始后加入的人员。无权访问任何档案，只能等待。"
+      "note": "已阵亡或在回合开始后加入的人员。无权访问任何档案，只能等待。",
+      "sigil": "◻",
+      "scene": {
+        "title": "OBSERVER",
+        "sub": "READ-ONLY SESSION",
+        "log": [
+          "> 读取观察者标识 …… <b>部分损坏</b>",
+          "> 查询人员状态 …… <b>已阵亡</b>",
+          "> 或 …… <b>后续加入</b>",
+          "> 载入档案访问权 …… <b>无</b>",
+          "> 挂载旁观会话 …… <b>只读</b>"
+        ]
+      },
+      "welcome": "你没有档案访问权。你能看到的，只是别人愿意留在屏幕上的部分。"
     }
   ],
   "guest": {

@@ -2061,3 +2061,143 @@ img.ldr-mark {
   font-family: var(--f-mono); font-size: 10px; letter-spacing: .18em;
   color: var(--eng);
 }
+
+/* ---------- 身份徽记 ---------- */
+.id-sigil {
+  display: inline-block;
+  margin-right: 7px;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--accent, var(--fg));
+  opacity: .95;
+}
+.top-user .id-sigil { font-size: 11px; margin-right: 5px; }
+.tier .id-sigil { margin-right: 6px; margin-left: 2px; }
+
+/* ============================================================
+   阵营皮肤：登录身份不同 → 整套外壳的纹理、边框、排版随阵营改变
+   SCP 保持原样；以下仅作用于非 SCP 阵营
+   ============================================================ */
+
+/* 品牌区里的阵营字母块 */
+.skin-mark {
+  width: 34px; height: 34px; flex: 0 0 34px;
+  display: grid; place-items: center;
+  border: 1px solid var(--accent);
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em;
+  color: var(--accent);
+}
+
+/* ---------- GOC：战术斜纹 + 双线 + 超宽字距 ---------- */
+body[data-faction="goc"]::before {
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 14px, rgba(138,154,91,.10) 14px 16px),
+    repeating-linear-gradient(-45deg, transparent 0 22px, rgba(138,154,91,.05) 22px 23px);
+  opacity: .8;
+}
+body[data-faction="goc"]::after {
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.34) 0 1px, transparent 1px 4px),
+              radial-gradient(ellipse at 50% 0%, rgba(138,154,91,.09), transparent 55%, rgba(0,0,0,.78) 100%);
+}
+body[data-faction="goc"] .side { border-right: 3px double rgba(138,154,91,.32); }
+body[data-faction="goc"] .phead h1 { letter-spacing: .3em; }
+body[data-faction="goc"] .nav-item.on { border-left: 3px solid var(--accent); }
+
+/* ---------- UIU：纸档 + 虚线分隔 + 偏暖 ---------- */
+body[data-faction="uiu"]::before {
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 26px, rgba(91,139,176,.055) 26px 27px),
+    radial-gradient(circle at 18% 12%, rgba(91,139,176,.10), transparent 45%);
+  opacity: .9;
+}
+body[data-faction="uiu"]::after {
+  background: linear-gradient(180deg, rgba(120,110,90,.05), transparent 40%, rgba(0,0,0,.7));
+}
+body[data-faction="uiu"] .side { border-right: 1px dashed rgba(91,139,176,.35); }
+body[data-faction="uiu"] .nav-sep,
+body[data-faction="uiu"] .side-foot .side-wiki { border-top-style: dashed; }
+body[data-faction="uiu"] .phead h1 { letter-spacing: .12em; }
+
+/* ---------- CI：噪点 + 斜切 + 高对比 ---------- */
+body[data-faction="ci"]::before {
+  background-image:
+    repeating-conic-gradient(from 12deg at 70% 20%, rgba(226,84,43,.05) 0deg 6deg, transparent 6deg 22deg),
+    radial-gradient(circle at 82% 8%, rgba(226,84,43,.16), transparent 46%);
+  opacity: .95;
+}
+body[data-faction="ci"]::after {
+  background: repeating-linear-gradient(115deg, transparent 0 5px, rgba(0,0,0,.42) 5px 6px);
+}
+body[data-faction="ci"] .side { border-right: 4px solid rgba(226,84,43,.42); }
+body[data-faction="ci"] .phead h1 { font-weight: 800; letter-spacing: -.01em; transform: skewX(-4deg); }
+body[data-faction="ci"] .nav-item.on { border-left: 4px solid var(--accent); background: rgba(226,84,43,.10); }
+
+/* ---------- 蛇之手：放射晕 + 圆角 ---------- */
+body[data-faction="sh"]::before {
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(111,143,106,.16), transparent 58%),
+    repeating-radial-gradient(circle at 50% 0%, transparent 0 40px, rgba(111,143,106,.05) 40px 41px);
+}
+body[data-faction="sh"] .side { border-right: 1px solid rgba(111,143,106,.4); }
+body[data-faction="sh"] .panel, body[data-faction="sh"] .strip > div { border-radius: 10px; }
+body[data-faction="sh"] .phead h1 { letter-spacing: .2em; font-weight: 400; }
+
+/* ---------- COTSK：血色径向 + 粗边 ---------- */
+body[data-faction="cotsk"]::before {
+  background:
+    radial-gradient(circle at 50% 120%, rgba(191,31,44,.30), transparent 62%),
+    radial-gradient(circle at 50% 120%, rgba(122,43,82,.22), transparent 80%);
+  opacity: 1;
+}
+body[data-faction="cotsk"]::after {
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.4) 0 1px, transparent 1px 5px);
+}
+body[data-faction="cotsk"] .side { border-right: 3px solid rgba(191,31,44,.45); }
+body[data-faction="cotsk"] .phead h1 { letter-spacing: .26em; text-shadow: 0 0 22px rgba(191,31,44,.45); }
+
+/* ---------- 安德森：电路点阵 ---------- */
+body[data-faction="ar"]::before {
+  background-image:
+    radial-gradient(circle, rgba(57,198,214,.16) 1px, transparent 1.4px),
+    linear-gradient(180deg, rgba(57,198,214,.05), transparent 45%);
+  background-size: 18px 18px, auto;
+  opacity: .9;
+}
+body[data-faction="ar"] .side { border-right: 1px solid rgba(57,198,214,.38); }
+body[data-faction="ar"] .phead h1 { font-family: var(--f-mono); letter-spacing: .16em; font-size: 1.6rem; }
+
+/* ---------- GRU-P：老式军事 + 粗衬线 ---------- */
+body[data-faction="grup"]::before {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 30px, rgba(166,58,58,.06) 30px 31px),
+    radial-gradient(circle at 12% 88%, rgba(166,58,58,.14), transparent 52%);
+}
+body[data-faction="grup"]::after {
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.36) 0 1px, transparent 1px 3px);
+}
+body[data-faction="grup"] .side { border-right: 2px solid rgba(166,58,58,.45); }
+body[data-faction="grup"] .phead h1 { font-weight: 700; letter-spacing: .04em; }
+
+/* ---------- SKP：冷紫光晕 ---------- */
+body[data-faction="skp"]::before {
+  background:
+    radial-gradient(ellipse at 30% 8%, rgba(143,127,208,.20), transparent 55%),
+    radial-gradient(ellipse at 78% 92%, rgba(143,127,208,.12), transparent 60%);
+}
+body[data-faction="skp"]::after {
+  background: repeating-linear-gradient(115deg, transparent 0 40px, rgba(143,127,208,.05) 40px 41px);
+}
+body[data-faction="skp"] .side { border-right: 1px solid rgba(143,127,208,.4); }
+body[data-faction="skp"] .phead h1 { letter-spacing: .22em; }
+
+/* ---------- 未登记：几乎无彩，极细线 ---------- */
+body[data-faction="unreg"]::before { background: none; }
+body[data-faction="unreg"]::after {
+  background: radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.03), transparent 60%, rgba(0,0,0,.86));
+}
+body[data-faction="unreg"] .side { border-right: 1px solid rgba(125,125,130,.28); }
+body[data-faction="unreg"] .phead h1 {
+  letter-spacing: .3em; font-weight: 300; color: var(--dim); text-shadow: none;
+}
+body[data-faction="unreg"] .nav-item .e { opacity: .35; }

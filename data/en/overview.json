@@ -1,0 +1,181 @@
+{
+  "basic": [
+    {
+      "k": "Designation",
+      "ke": "DESIGNATION",
+      "v": "AREA-372"
+    },
+    {
+      "k": "Official name",
+      "ke": "OFFICIAL NAME",
+      "v": "Takal Underground Complex"
+    },
+    {
+      "k": "Location",
+      "ke": "LOCATION",
+      "v": "Nevada, United States, Sector ████, deep levels of the Takal mine network"
+    },
+    {
+      "k": "Established",
+      "ke": "ESTABLISHED",
+      "v": "195█"
+    },
+    {
+      "k": "Class",
+      "ke": "CLASS",
+      "v": "Large integrated subsurface containment and research facility"
+    },
+    {
+      "k": "Mandate",
+      "ke": "MANDATE",
+      "v": "In-situ suppression and study of SCP-vein-572; long-term containment of high-risk anomalies; subsurface emergency response and structural maintenance"
+    },
+    {
+      "k": "Current status",
+      "ke": "STATUS",
+      "v": "TOTAL FAILURE / SITE LOST (chain of command broken, containment control lost)"
+    },
+    {
+      "k": "Record status",
+      "ke": "RECORD STATUS",
+      "v": "Revised edition; the status stated in each incident report applies only as of that report's own date"
+    }
+  ],
+  "lead": [
+    "AREA-372 occupies a subsurface region where natural caverns interleave with historic mining galleries. It was not built to a single plan as a standardised facility; it grew outward along existing workings over several decades.",
+    "The current zone names indicate primary function. They do not imply that the mine as a whole has a regular, continuous or fully surveyed floor plan. Some older galleries are sealed, collapsed or no longer carry a reliable designation; non-essential personnel must not enter the deeper levels on the strength of an old map."
+  ],
+  "history": [
+    {
+      "era": "195█",
+      "zh": "Discovery and founding",
+      "en": "DISCOVERY",
+      "text": "A Foundation geological survey team found an anomalous vein deep inside an abandoned mine and later designated it SCP-vein-572. Initial testing indicated that the vein network could not be worked or moved without substantially increasing the anomalous risk. The Foundation therefore decided to build a suppression and research outpost on site rather than transport the vein."
+    },
+    {
+      "era": "196█—197█",
+      "zh": "Subsurface expansion",
+      "en": "EXPANSION",
+      "text": "During the Cold War the Foundation acquired rights to the surrounding workings under the cover of military mining and geological survey work. The old galleries were surveyed, reinforced and sealed in sections, then progressively converted into laboratories, personnel quarters, storage space and high-risk containment cells. Some areas were given a subsurface emergency hub role, but not every old gallery was brought to the same engineering standard."
+    },
+    {
+      "era": "198█—199█",
+      "zh": "Specialised zoning",
+      "en": "ZONING",
+      "text": "As containment duties grew, the facility established a heavy containment zone, a special containment zone, an armed bio-containment zone and a separate fire containment zone. The zones are connected by tiered access control, ventilated isolation and controlled passages. Because expansion was constrained by the natural terrain, a few systems still share upstream infrastructure, which became a focus for later maintenance and risk assessment."
+    },
+    {
+      "era": "200█—20██",
+      "zh": "Routine operation and accumulated maintenance debt",
+      "en": "DECAY",
+      "text": "AREA-372 became a significant subsurface anomaly containment and research node in the western United States. The TUC specialist units took shape and took on tactical response, emergency repair, transport, construction and post-incident duties. Internal audit material shows that in the facility's later years maintenance budgets were irregular, personnel conditions deteriorated and procurement processes no longer reflected reality; some of these problems were never effectively corrected before the formal incident."
+    },
+    {
+      "era": "20██",
+      "zh": "Total failure",
+      "en": "TOTAL FAILURE",
+      "text": "After a major cascading containment failure and the subsequent temporal anomaly event, the facility never regained control and its overall assessment was downgraded to \"total failure\". The administrative chain of command broke down and most containment cells lost independent power and monitoring; damaged corridors, sealed galleries and areas with incomplete records can no longer be entered, and neither the actual losses nor the whereabouts of personnel can be verified. The \"critical / limited operation\" assessments in earlier incident reports represent only the conclusion at the time of writing and do not apply to the current state. Because the exact dates of different incidents and parts of the records are redacted, the sequence of events should be established from the timestamps and revision records of the individual incident reports."
+    }
+  ],
+  "zones": [
+    {
+      "code": "ADM",
+      "zh": "Administration and personnel services",
+      "en": "ADMIN & PERSONNEL",
+      "desc": "Used for administrative offices, research management, security command, medical triage, rest areas and daily supply. SCP-294 is located in a controlled personnel rest area and is an approved utility anomaly; its presence does not mean other anomalies may enter personnel living space. The staff canteen, D-class quarters and medical area are ordinary functional areas and do not constitute a \"light containment zone\".",
+      "items": [
+        "SCP-294"
+      ],
+      "accent": "adm"
+    },
+    {
+      "code": "HCZ",
+      "zh": "Heavy containment zone",
+      "en": "HEAVY CONTAINMENT",
+      "desc": "Used for items that present a significant physical threat, a specific perceptual hazard, or a need for dedicated environmental control. The zone has independent access control, ventilation, imagery control and segmented isolation. Items with an imagery hazard, such as SCP-096 and SCP-895, must be handled under their own imagery procedures; ordinary camera surveillance must not be used as a general observation method without approval.",
+      "items": [
+        "SCP-002",
+        "SCP-966",
+        "SCP-096",
+        "SCP-895",
+        "SCP-060",
+        "SCP-019",
+        "SCP-029"
+      ],
+      "accent": "mono"
+    },
+    {
+      "code": "SCZ",
+      "zh": "Special containment zone",
+      "en": "SPECIAL CONTAINMENT",
+      "desc": "Used for items that are hard to control by ordinary means, highly adaptive, spatially anomalous, or otherwise in need of special containment. Requirements differ from item to item; a single \"reinforced room\" standard is not an acceptable substitute for an item-by-item risk assessment. Field testing and personnel contact involving items such as SCP-682 and SCP-106 must follow the applicable higher-level authorisation rules.",
+      "items": [
+        "SCP-3199",
+        "SCP-682",
+        "SCP-106",
+        "SCP-058",
+        "SCP-017"
+      ],
+      "accent": "mono"
+    },
+    {
+      "code": "ABCA",
+      "zh": "Armed bio-containment zone-372",
+      "en": "ARMED BIO-CONTAINMENT",
+      "desc": "Used for pathogens, infectious samples, biochemical hazards and gregarious predatory items. The zone uses segregated ventilation, individually sealed samples, controlled personnel flow and dedicated emergency isolation. Power and access-control failures have occurred in the affected area; the state of remediation is a matter for the engineering audit record.",
+      "items": [
+        "SCP-939",
+        "SCP-610",
+        "SCP-016",
+        "SCP-047",
+        "SCP-059"
+      ],
+      "accent": "warn"
+    },
+    {
+      "code": "FIRE",
+      "zh": "SCP-457 dedicated fire zone",
+      "en": "FIRE ZONE",
+      "desc": "A separate high-temperature risk area established for SCP-457, using heat-resistant isolation, fire monitoring and dedicated suppression measures. An isolation buffer separates it from adjacent zones, and unrelated stores must not be stacked there.",
+      "items": [
+        "SCP-457"
+      ],
+      "accent": "eng"
+    },
+    {
+      "code": "AND",
+      "zh": "Anderson Robotics anomaly zone",
+      "en": "ANDERSON ROBOTICS",
+      "desc": "Separate management space reserved for anomalous entities or artefacts associated with Anderson Robotics. The specific designation, anomalous properties and containment measures await approval of a formal project file. Until that file is complete, this zone must not be treated as cleared to receive any unassessed anomaly.",
+      "items": [
+        "Reserved / not in service"
+      ],
+      "accent": "mono"
+    }
+  ],
+  "notAbca": {
+    "zh": "No separate light containment zone",
+    "en": "NO SEPARATE LIGHT CONTAINMENT ZONE",
+    "text": "AREA-372 has no separate \"light containment zone\". Low-risk material, administrative facilities and personnel living space are divided by function and cannot be conflated with anomaly containment levels. Phrases such as \"light containment canteen\" or \"light containment corridor\" in existing documents should be understood, and revised, as the corresponding personnel living area or D-class quarters."
+  },
+  "vein": {
+    "code": "SCP-vein-572",
+    "zh": "Primary anomaly",
+    "en": "PRIMARY ANOMALY",
+    "paras": [
+      "SCP-vein-572 is a network of anomalous veins running through the deep levels of the Takal mine. Observation to date shows that the veins continuously produce or release an anomalous substance / effect that has not been fully characterised; manifestations include local reality displacement and phenomena that observation and records struggle to map consistently. The research department has proposed hypotheses involving antimemetic properties and reality-bending effects, but the relationship between the two remains unproven.",
+      "There is currently no reliable evidence that SCP-vein-572 possesses awareness, intent or active behaviour. The facility must not describe it as an organism that tracks, responds to or selects targets. Its risk arises from the persistent anomalous property and from the possible spread of effects caused by extraction, cutting, transfer or an interruption of suppression.",
+      "The Foundation assesses that if the vein effect were lost on a large scale, the consequences could reach global-disaster level. That judgement rests on risk modelling and limited observation and should not be treated as a verified certainty. The containment objective for SCP-vein-572 is to keep it stable in place and limit the spread of its effects, not to attempt removal or conventional extraction.",
+      "The suppression system has independent downstream power and monitoring lines, but some basic distribution and switching equipment has historically shared nodes with other zones. Incident investigation has made this upstream dependency a priority for remediation."
+    ],
+    "warning": "Independent downstream lines are no substitute for independent power and independent verification. Shared upstream nodes remain one of the highest-level maintenance risks at this site."
+  },
+  "principles": [
+    "Unsurveyed galleries must not be used to make up capacity shortfalls; every usable space must have survey and engineering assessment records.",
+    "Each containment zone should keep its own equipment maintenance records; shared infrastructure must be flagged explicitly in the risk register.",
+    "Major repairs, project transfers, imagery-hazard experiments and high-risk personnel contact require a traceable authorisation chain.",
+    "Financial audit, facility reliability audit and containment compliance audit must not all be completed solely within the same management chain.",
+    "Unknown phenomena in an incident report must be labelled as fact, inference or unconfirmed hypothesis; speculation must not be written up as an established mechanism."
+  ],
+  "facilityTeamNote": "TUC designations are numbers for specialist task units registered, coordinated or dispatched by the Takal Underground Complex. They do not constitute an independent organisation empowered to command every site without authorisation. When a cross-site unit is deployed, on-scene command authority is set by the tasking order, the home site's protocols and the authorisation for that operation."
+}

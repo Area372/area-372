@@ -1,0 +1,504 @@
+{
+  "announce": {
+    "versions": [
+      {
+        "version": "1.5",
+        "title": "1.5 Update",
+        "badge": "RELEASE 1.5",
+        "subtitle": "AREA-372 Terminal · Inference Core, Developer Mode and Glitch Easter Eggs",
+        "date": "20██-██-██",
+        "lead": "This update adds the on-site inference core AIC-372, configurable model routes, developer mode and the glitch easter-egg system, and updates the facility status to its actual state after total failure. The full change list for this version follows.",
+        "sections": [
+          {
+            "h": "I. Identity and Site Status",
+            "items": [
+              "The identity roster is now open to every visitor: the up arrow on the verification page is no longer restricted, so the full identity register can be expanded and entered directly",
+              "Site status changed from \"CRITICAL / LIMITED OPERATION\" to **TOTAL FAILURE / SITE LOST**, synchronized across the overview and the council console",
+              "The \"critical\" assessments in historical incident reports remain verbatim, annotated as conclusions valid only at that point in time",
+              "Resource version numbers unified site-wide, fixing changes that did not take effect on refresh"
+            ]
+          },
+          {
+            "h": "II. Inference Core AIC-372",
+            "items": [
+              "New \"Inference Core\" panel: one entry in the left sidebar and one in the top bar; it slides in full-screen from the right, with ease-in-out",
+              "Persona: AIC-372 \"Little E\" — 16 years old, a product of the memory-digitization program, uploaded personally by the Facility Director and holding the site's highest clearance",
+              "Site data injection: before each conversation it reads the facility overview, zones, contained items and senior personnel, so answers can be traced back",
+              "Supports new conversations, conversation history and deletion (deletion requires a second confirmation); records are kept locally and survive a refresh",
+              "Context memory: when a conversation grows too long, older content is compressed into memory points, and the process is not shown in the interface"
+            ]
+          },
+          {
+            "h": "III. Routes and Settings",
+            "items": [
+              "New API configuration in the settings panel: a public route (no configuration needed) and a custom route (address, key, model, temperature)",
+              "Address auto-completion and format correction; one-click retrieval of the models callable by the account; connection testing supported",
+              "Compatible with OpenAI-format endpoints such as DeepSeek, ModelScope and SiliconFlow"
+            ]
+          },
+          {
+            "h": "IV. Developer Mode",
+            "items": [
+              "The Chinese/English switch now sits inside developer mode and is available only to authorized sessions",
+              "New \"high-frequency glitch\" toggle; switching it on reveals a frequency slider for adjusting how often glitches occur",
+              "Both glitch frequency and cooldown follow the slider, and changes take effect immediately"
+            ]
+          },
+          {
+            "h": "V. Glitch Easter Eggs",
+            "items": [
+              "Five forms: AIC-372 corruption notice, load-failure prompt, glass shatter, screen-tear flash, kernel fault",
+              "The screen-tear flash is a one-shot animation that ends on its own; the others need a refresh to recover",
+              "Fixed the glitch layer misaligning on long pages, which required scrolling down before the message could be seen"
+            ]
+          },
+          {
+            "h": "VI. Terminal and Console",
+            "items": [
+              "New in-page terminal (visible to developers): supports help, whoami, status, scp(number), veil, slogan and other commands",
+              "Browser console commands now sit behind an authorization gate and return only \"UNAUTHORIZED\" when not authorized",
+              "Both paths share the same command set and data source"
+            ]
+          },
+          {
+            "h": "VII. Voice Call (Developer Test)",
+            "items": [
+              "New call page: orb animation, call timer, live captions, hang up to return",
+              "Speech synthesis uses the device's built-in Chinese voice, with voice switching and preview",
+              "Speech recognition now records audio and hands it to cloud transcription, avoiding the problem that mobile browser recognition is unavailable",
+              "The feature is still in testing; the entry point is shown only to developer sessions"
+            ]
+          },
+          {
+            "h": "VIII. Acknowledgements",
+            "items": [
+              "First member added: **Area372 Facility Director** (overall facility production · planning, website creator)",
+              "The facility mark uses the AREA-372 hexagonal emblem, white lines on a transparent background, matching the layout of the other members"
+            ]
+          },
+          {
+            "h": "IX. Fixes",
+            "items": [
+              "The model list is now a clickable list, fixing the unresponsive dropdown on mobile",
+              "Inference failures now appear as system notices instead of posing as her answers, and are no longer written to history",
+              "Fixed new conversations creating a stray \"Untitled\" entry"
+            ]
+          }
+        ],
+        "footer": "That is the complete change list for version 1.5. Versions 1.1.7 and earlier are listed in the history below."
+      },
+      {
+        "version": "1.1.7",
+        "title": "1.1.7 Update",
+        "badge": "RELEASE 1.1.7",
+        "subtitle": "AREA-372 Terminal · Developer Authentication Channel and Acknowledgements",
+        "date": "20██-██-██",
+        "lead": "This update opens a second developer authentication channel, rebuilds the acknowledgements page, and fixes the validation flow for the secondary passphrase. The full change list for this version follows.",
+        "sections": [
+          {
+            "h": "I. Developer Authentication",
+            "items": [
+              "New second developer authentication channel, listed alongside the existing authorized command and effective independently",
+              "Both channels require a **secondary passphrase**: after the credential is entered, a further verification is needed to unlock",
+              "Either channel grants the highest clearance and unlocks every exclusive page and settings entry",
+              "Authentication markers are recorded separately and do not overwrite each other; both are cleared on sign-out"
+            ]
+          },
+          {
+            "h": "II. Acknowledgements",
+            "items": [
+              "The acknowledgements page is now open, listing **3** members so far",
+              "Entries support an **avatar**, a **duty description** and the **facility emblem**",
+              "External platform entries are now high-contrast buttons that invert on hover, making them easier to identify",
+              "The list will keep growing; members are added only with their explicit consent"
+            ]
+          },
+          {
+            "h": "III. Fixes",
+            "items": [
+              "Fixed the credential misalignment in the secondary passphrase validation flow: the second authentication channel previously could not be unlocked with the correct passphrase",
+              "Fixed the secondary passphrase incorrectly starting a session when validation failed",
+              "The single-file offline build carries the same fixes"
+            ]
+          }
+        ],
+        "footer": "That is the complete change list for version 1.1.7. Versions 1.1.5 and earlier are listed in the history below."
+      },
+      {
+        "version": "1.1.5",
+        "title": "1.1.5 Update",
+        "badge": "RELEASE 1.1.5",
+        "subtitle": "AREA-372 Terminal · Rebuilt Intro Animation and a Standalone Script Catalogue",
+        "date": "20██-██-██",
+        "lead": "This update rebuilds the terminal intro animation, turns the script catalogue into a standalone page, and adds a secondary passphrase to the authorized command. The full change list for this version follows.",
+        "sections": [
+          {
+            "h": "I. Intro Animation",
+            "items": [
+              "The intro animation is **entirely rebuilt**: the previous emblem fade-in and session log give way to a horizontal loader layout — outlined emblem, vertical divider, striped progress bar and rolling status line",
+              "The progress bar is **stripe-filled**, advancing cell by cell as loading proceeds, with the percentage shown in step on the right",
+              "The status line scrolls through the current loading item and ends with a blinking cursor; once loading finishes the loader shrinks, moves down and fades out, then identity verification begins",
+              "The whole animation runs about **2.5 seconds**, and keeps a `prefers-reduced-motion` fallback: when the system reduces motion, the result is presented directly",
+              "The icon on the left of the loader now uses the official emblem bitmap, cropped to the content bounds so transparent padding no longer makes it look undersized"
+            ]
+          },
+          {
+            "h": "II. Script Catalogue",
+            "items": [
+              "The script catalogue is now a **standalone page**: it no longer inherits the site sidebar and top bar, keeping only the page name and clearance rating",
+              "The page is a card catalogue, one full-width card per script; entries not yet created show a \"not added\" placeholder",
+              "Currently **1** script: The 5K Script, marked as an alternate world line, with the body not yet wired in",
+              "The entry sits in the world-line selector at the bottom right of the splash screen, alongside \"standard version\" and \"5K\""
+            ]
+          },
+          {
+            "h": "III. Authorized Command",
+            "items": [
+              "The authorized command now carries a **secondary passphrase**: the credential no longer grants entry directly, and a further passphrase check is needed to unlock",
+              "A wrong passphrase returns a clear prompt and allows retrying in place, without going back to the splash screen",
+              "The secondary passphrase applies only to the authorized command itself; the normal identity sign-in flow is unchanged"
+            ]
+          },
+          {
+            "h": "IV. Experience",
+            "items": [
+              "New **reading progress bar** at the top of the page, showing progress while a long document scrolls",
+              "New **back-to-top** button at the bottom right, appearing after a certain scroll distance",
+              "New shortcuts: press `/` or `Ctrl/Cmd + K` to jump straight to archive search",
+              "The update notice is now a **multi-version archive**: this release and earlier releases are listed separately, and past versions can be read by scrolling down"
+            ]
+          },
+          {
+            "h": "V. Fixes",
+            "items": [
+              "Fixed duplicated log elements during the intro animation, which stacked text on top of the loader",
+              "Fixed the splash welcome image letting text show through and interfering with the loader layout",
+              "Fixed the progress bar fill not rendering",
+              "Fixed the script entry not navigating when clicked",
+              "Fixed Chinese sentences being cut mid-word when English copy was substituted"
+            ]
+          },
+          {
+            "h": "VI. Assets and Performance",
+            "items": [
+              "Images gain **lazy loading** and asynchronous decoding, reducing first-screen waiting",
+              "Pages gain descriptions and theme colours, improving share previews and mobile display",
+              "Removed one unreferenced font file, reducing the overall package size"
+            ]
+          },
+          {
+            "h": "VII. Technical",
+            "items": [
+              "Static asset references now carry a unified version suffix, preventing an out-of-sync interface caused by cached old scripts",
+              "The terminal build number is updated in step, with the current version visible in the footer"
+            ]
+          }
+        ],
+        "footer": "That is the complete change list for version 1.1.5. The full contents of versions 1.1 and 1.0 are listed in the history below."
+      },
+      {
+        "version": "1.1",
+        "title": "1.1 Update",
+        "badge": "RELEASE 1.1",
+        "subtitle": "AREA-372 Terminal · Factions, Authorization and the Script Catalogue",
+        "date": "20██-██-██",
+        "lead": "This update adds the faction and identity system, opens the authorized command channel, and expands the terminal into a catalogue that can hold scripts and multiple world lines. The full change list for this version follows.",
+        "sections": [
+          {
+            "h": "I. Faction System",
+            "items": [
+              "**Ten factions** added: the SCP Foundation, the Global Occult Coalition, the Unusual Incidents Unit, the Chaos Insurgency, the Serpent's Hand, the Children of the Scarlet King, Anderson Robotics, GRU-P, SKP, and unregistered identities",
+              "Registered identities expanded from 11 to **45**, each labelled with its faction, department and sequence",
+              "Clearance for non-Foundation factions displays as **`[DATA EXPUNGED]`** — not a system fault, but that the Foundation genuinely does not know where their authority ends",
+              "Children of the Scarlet King and DARL-related identities display **`█`**: not missing data, but the record as it stands"
+            ]
+          },
+          {
+            "h": "II. Faction Archives",
+            "items": [
+              "**18** faction documents added, covering rules of engagement, destruction authorizations, wiretap transcripts, recruitment orders, lists of seized goods, ritual progress, product catalogues, codebooks, crystal inventories and more",
+              "Each faction has **2–5** dedicated tabs, listed under the sidebar's main directory alongside the Foundation archives",
+              "Faction badges are drawn in geometric lines: the Foundation's three-arrow ring, the Coalition's globe, the Unit's shield and scales, the Serpent's Hand spiral, the Scarlet King's seven-pointed crown, the Anderson gear, the GRU-P star and the SKP crystal column"
+            ]
+          },
+          {
+            "h": "III. Authorized Command",
+            "items": [
+              "Enter `director grant` at identity verification to switch to the **authorized command** session: clearance `∞`, every archive open",
+              "A **▲** appears to the right of the identity field; opening it shows the **full roster**, grouped by faction. Clicking any identity signs in as that identity, and **the authorization stays in effect**",
+              "Identities picked from the roster do **not** inherit the universal authorization; each keeps its original clearance tier — an engineer remains an engineer"
+            ]
+          },
+          {
+            "h": "IV. Graphics",
+            "items": [
+              "Timeline nodes are now solid and glowing, so the order and ownership of major events reads at a glance",
+              "Council console site metrics are now bar charts, with status swatches for items that need no quantification",
+              "The sidebar footnote, personnel roster and faction pages all show the badge of the faction they belong to"
+            ]
+          },
+          {
+            "h": "V. Script Catalogue",
+            "items": [
+              "New **world-line selector** at the bottom right of the splash screen, switching between \"standard version\" and \"5K\"",
+              "**5K** is marked in red with the note `(coming soon)` alongside",
+              "The \"scripts\" directory is visible only to authorized users; it lists the titles and numbers of recorded footage and broadcast scripts, with **1 / 4** in use so far"
+            ]
+          },
+          {
+            "h": "VI. Experience and Fixes",
+            "items": [
+              "The \"scripts\" entry is now a native link, so a click no longer leaves the page where it was",
+              "The world-line selector moved to the bottom right, opening upward and right-aligned",
+              "Long pages gain a **reading progress bar** at the top and a **back-to-top** control at the bottom right, appearing only after scrolling",
+              "Shortcuts: press `/` or `Ctrl / Cmd + K` to go straight to archive search",
+              "Respects the system \"reduce motion\" setting: with it on, all animations and transitions degrade",
+              "Images are lazy-loaded, so assets outside the first screen no longer block rendering",
+              "Descriptions and share metadata completed on every page"
+            ]
+          },
+          {
+            "h": "VII. Technical",
+            "items": [
+              "16 pages in total, build number `372.1.12`",
+              "Added `script.html` and `data/factions.json`",
+              "All pages remain purely static: no framework, no build step, no external runtime dependencies"
+            ]
+          }
+        ],
+        "footer": "That is the complete change list for version 1.1. The full contents of version 1.0 are listed in the history below."
+      },
+      {
+        "version": "1.0",
+        "title": "1.0 Update",
+        "subtitle": "AREA-372 Terminal · First Launch",
+        "badge": "RELEASE 1.0",
+        "date": "20██-██-██",
+        "lead": "The AREA-372 facility archive terminal is now live. This version builds the entire archive system, identity clearances and faction system in a single release. Everything contained in this version follows.",
+        "sections": [
+          {
+            "h": "I. Facility Master Archive",
+            "items": [
+              "The complete **Takal Underground Complex** setting: designation, location, founding date, facility type and current status",
+              "**Five phases of history**: discovery and founding in 195█ → Cold War expansion → formation of the specialized zones → routine operation and accumulated maintenance debt → status after the major incident",
+              "**Six zones**: Administrative and Personnel Services, Heavy Containment, Special Containment, Armed Bio-Containment-372, the SCP-457 Fire Zone and the Anderson Robotics reserved zone",
+              "The **core anomaly SCP-vein-572** in full: the anomalous vein network, the structure of the suppression system and the upstream dependency risk",
+              "**Five management requirements** and the erratum that \"this site has no light-containment zone\""
+            ]
+          },
+          {
+            "h": "II. Containment Catalogue",
+            "items": [
+              "**21 entries** in total: 19 contained items + 1 reserved zone + 1 invalidated item",
+              "Grouped by zone and filterable by class; every entry opens a panel with its containment measures, key risks and related records",
+              "**Progressive tiered locking**: lower tiers see only the designation and zone, with containment measures opening tier by tier from L-0 to L-5",
+              "Item class labels (Safe / Euclid / Keter / Invalidated) with an illustrated card layout"
+            ]
+          },
+          {
+            "h": "III. Incident Archives",
+            "items": [
+              "**6 major incident reports**: EC-68G chained containment failure, K96-X temporal anomaly containment failure, SCP-682-258X, SCP-939-1, AND-372-01, SV572-MAP-02",
+              "A **vertical timeline** visualization that orders the reports by their cross-references and marks explicitly that \"the order is inferred\"",
+              "Each report includes: full timeline, cause analysis, casualty figures, conclusions and citation constraints",
+              "**Two reading tiers**: lower tiers can read the summary and casualties; the timeline and cause analysis need a higher tier",
+              "The **K96-X temporal discontinuity** section and the **EC-68G multi-clock-source** section carry glitch jitter effects"
+            ]
+          },
+          {
+            "h": "IV. Daily Logs",
+            "items": [
+              "**14 DLY records** (DLY-001 to DLY-014)",
+              "Each record includes: event summary, confirmed items, unknown items, handling and corrective action, conclusion",
+              "Covers SCP-294 / 096 / 895 / 966 / 457 / 019 / 060 / 682 / 939 plus routine incidents involving the veins, access control, logistics, the canteen and the elevator"
+            ]
+          },
+          {
+            "h": "V. Task Forces",
+            "items": [
+              "**6 TUC units**: TUC-25 \"Vanguard Shield\", TUC-13 \"Vanguard Fixer\", TUC-138-1 \"Rubble Wranglers\", TUC-138-2 \"Trauma Wranglers\", TUC-7 \"Cargo Cult\", TUC-5 \"Breach Busters\"",
+              "Each includes: formation purpose, duty boundaries, capability record, itemized staffing table, operating principles, motto and notes"
+            ]
+          },
+          {
+            "h": "VI. Internal Investigation (Omega-1 Evidence Package)",
+            "items": [
+              "**Seven groups of anomalies**: armory falsification, the IS-07 death, procurement kickbacks, maintenance falsification, budget drift, suppression of dissent, unauthorized materiel transfer",
+              "**Evidence compilations O1-A to O1-G** and **attachment index A to L**",
+              "**Related dossiers**: the W-17 foam-wall engineering audit, site top-secret file 1/2, personnel attrition records, defective nuclear warheads, famine records",
+              "The whole volume is marked **L-5**; the Facility Director and the Security Chief see \"this dossier's subjects include the management chain the current account belongs to\" when consulting it"
+            ]
+          },
+          {
+            "h": "VII. Threat Assessment (Terminus Program)",
+            "items": [
+              "**Five new origin-volume files** (ꙮ-372-1963-0217 and others): the whole process by which the Foundation established TERMINUS, a \"deniable research unit\"",
+              "**Core reversal**: the Terminus Program was set up by the Foundation itself, but Darl really did defect — a \"controlled loss of control\" became genuine loss of control",
+              "**Internal chapters**: organizational history, management system, research system, logistics, external relations, intelligence status, operational assessment",
+              "**Tiered release**: L-5 can read only the origin part; the internal chapters need unregistered level 6 clearance"
+            ]
+          },
+          {
+            "h": "VIII. Identity and Clearance System",
+            "items": [
+              "**44 identities / 10 factions**: SCP Foundation 18, GOC 3, UIU 3, Chaos Insurgency 3, Serpent's Hand 3, Children of the Scarlet King 3, Anderson Robotics 3, GRU-P 3, SKP 3, unregistered 2",
+              "**Seven clearance levels** L-0 to L-6, unlocking archives tier by tier, with full definitions of every level",
+              "**`L-█`**: marker exclusive to internal security agents (secret investigators appointed directly by O5)",
+              "**`[DATA EXPUNGED]`**: the clearance shown for non-Foundation factions — the Foundation cannot assess where their authority ends",
+              "**`█`**: the Children of the Scarlet King and DARL, whose levels this system cannot describe",
+              "**Automatic session alignment**: no re-login needed after an account definition changes"
+            ]
+          },
+          {
+            "h": "IX. Faction-Specific Tabs",
+            "items": [
+              "**18 faction archives** in total, with 0–5 left-hand tabs available to each identity",
+              "**GOC**: rules of engagement / destruction authorization / liaison office to the Foundation",
+              "**UIU**: case files / wiretap transcripts",
+              "**Chaos Insurgency**: recruitment order / list of seized goods / Dr. Maynard's channel",
+              "**Serpent's Hand**: index of the Library of the Wanderers / rescue list",
+              "**Children of the Scarlet King**: ritual progress / whispers of the \"King\"",
+              "**Anderson Robotics**: product catalogue / asset recovery orders",
+              "**GRU-P**: operations briefing / codebook",
+              "**SKP**: crystal inventory / black-box status",
+              "**Foundation exclusives**: director communications / internal communications / council console / Security Chief Speaking Loudly / full identity roster"
+            ]
+          },
+          {
+            "h": "X. Splash and Identity Verification",
+            "items": [
+              "**2.3-second boot sequence** (13 self-check log lines + progress bar + slogan fade-in, with a 2.9-second watchdog fallback)",
+              "**8 identity loading screens**: standard / restricted / internal security / Omega-1 / O5 / Terminus / GOC / UIU / Chaos Insurgency / Serpent's Hand / Children of the Scarlet King / Anderson Robotics / GRU-P / SKP / authorized command",
+              "**Facility slogan**: \"WE DIG DOWNWARD. WE STAND WATCH ABOVE.\"",
+              "**`director grant` universal authorization**: permanent permission, 5 full-permission tabs, persisting independently of the session",
+              "**▲ full roster**: after authorization an up arrow appears in the identity field; opening it shows all 44 identities, and clicking one signs in as that identity"
+            ]
+          },
+          {
+            "h": "XI. Search and Navigation",
+            "items": [
+              "**Archive search**: full-text search across every archive, strictly filtered by the current clearance tier",
+              "Results carry keyword highlighting, source category and summary excerpts",
+              "Fixed left navigation + top breadcrumbs + the account tier always on display",
+              "The **SCP wiki archive** external link (bottom of the sidebar and in the footer)"
+            ]
+          },
+          {
+            "h": "XII. Visuals and Motion",
+            "items": [
+              "A terminal visual system of **pure black, diagonal data streams and CRT scanlines**",
+              "The **facility emblem** is taken from the original mark and cut out with a transparent background, then used uniformly site-wide",
+              "**Department accent colours**: engineering yellow / administrative blue / threat red / O5 gold / internal security cyan / Omega-1 purple",
+              "**Glitch effects**: roughly a 30% chance of a random flicker site-wide, more frequent on the Terminus Program page; specific passages trigger text jitter",
+              "**Offline fonts**: the Chinese font is subset to the characters actually used (about 175 KB per weight), so no glyphs drop out without a network",
+              "**Responsive**: desktop first, with the sidebar collapsing into a drawer on mobile"
+            ]
+          },
+          {
+            "h": "XIII. Easter Eggs",
+            "items": [
+              "Type **`做的很好`** in the search box → a note left by an anonymous administrative staff member (the phrase means \"well done\")",
+              "The **Security Chief** identity has an exclusive directory, \"Security Chief Speaking Loudly\" → a screenshot of breaking news from Site-19TV",
+              "Console commands: `area372.help()` / `status()` / `scp(682)` / `veil()` / `slogan()` / `grant()` / `revokeGrant()` / `sudo()` (which is refused)",
+              "The \"talking-point review\" annotation below the department poster on the home page"
+            ]
+          },
+          {
+            "h": "XIV. Technical Implementation",
+            "items": [
+              "**A purely static site**: no framework, no build step, no backend, no external CDN dependencies",
+              "**Data separated from pages**: 12 JSON data files, so archives can be changed without touching page code",
+              "**Single-file offline build**: every asset inlined, runs on a double-click, and can be sent to someone else directly",
+              "**Dual builds, multi-page and single-file**: one set of sources, produced separately by `build-deploy.sh` and `build-single.py`",
+              "A custom 404 page and platform cache-response-header configuration"
+            ]
+          }
+        ],
+        "footer": "That is everything included when version 1.0 launched."
+      }
+    ]
+  },
+  "credits": {
+    "title": "Acknowledgements",
+    "badge": "ACKNOWLEDGEMENTS",
+    "state": "published",
+    "lead": "This page records the people who offered help while this site was being made.",
+    "body": [
+      "The setting, copy and visual assets of this site come from the collaboration and authorization of several members.",
+      "The members already confirmed are listed below. The list will keep growing; members who have been contacted but are still pending confirmation will be added once explicit consent is given."
+    ],
+    "note": "Any name not listed here does not mean that person took no part, only that we do not yet have permission.",
+    "members": [
+      {
+        "name": "Area372 设施主管",
+        "avatar": "assets/img/cred-area372.webp",
+        "facility": "assets/img/cred-area372-facility.webp",
+        "facilityName": "AREA-372",
+        "role": "Facility Production Lead · Planning",
+        "duties": [
+          "Overall facility design and planning",
+          "Website production and maintenance",
+          "Archive and world-building writing"
+        ],
+        "links": [
+          {
+            "label": "Bilibili account",
+            "text": "Area372设施主管",
+            "url": "https://b23.tv/HO9xDIs"
+          }
+        ]
+      },
+      {
+        "name": "落子",
+        "avatar": "assets/img/cred-luozi.webp",
+        "facility": "assets/img/cred-luozi-facility.webp",
+        "facilityName": "TIANQIU BASE STATION",
+        "role": "Tianqiu Base Station · Builder",
+        "duties": [
+          "Architectural guidance and building work",
+          "Providing reference material and assisting with facility construction"
+        ],
+        "links": [
+          {
+            "label": "Bilibili account",
+            "text": "事落子吖",
+            "url": "https://b23.tv/erWXnTS"
+          }
+        ]
+      },
+      {
+        "name": "大叔今天不偷懒",
+        "avatar": "assets/img/cred-uncle.webp",
+        "role": "Site Production · Archives and Art",
+        "duties": [
+          "Producing most of the archives",
+          "Video editing",
+          "Producing some areas and decorations"
+        ],
+        "links": [
+          {
+            "label": "Bilibili account",
+            "text": "大叔今天不偷懒",
+            "url": "https://b23.tv/KGxcbuA"
+          }
+        ]
+      },
+      {
+        "name": "不会起名的屑222",
+        "avatar": "assets/img/cred-noname.webp",
+        "role": "Site Production · Commands and Furnishings",
+        "duties": [
+          "Command guidance and producing most of the commands",
+          "Decorating with cargo and miscellaneous props"
+        ],
+        "links": [
+          {
+            "label": "Bilibili account",
+            "text": "不会起名的屑222",
+            "url": "https://b23.tv/Y2QY24u"
+          }
+        ]
+      }
+    ]
+  }
+}

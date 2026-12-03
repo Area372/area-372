@@ -25,8 +25,7 @@ const AREA = (function () {
   let _lang = null;
 
   function getLang() {
-    // 内测门禁：英文模式仅对 director grant 授权者开放，其他人强制中文
-    if (!hasAnyGrant()) return 'zh';
+    /* 正式版：语言切换对所有会话开放 */
     if (_lang) return _lang;
     let v = 'zh';
     try { v = localStorage.getItem(LKEY) || 'zh'; } catch (e) {}
@@ -35,8 +34,6 @@ const AREA = (function () {
   }
 
   function setLang(l) {
-    if (!hasAnyGrant()) { _lang = 'zh'; return; }   // 内测门禁：仅授权会话可切换语言
-
     _lang = (l === 'en') ? 'en' : 'zh';
     try { localStorage.setItem(LKEY, _lang); } catch (e) {}
     Object.keys(_cache).forEach(k => { delete _cache[k]; });  // 清缓存，强制按新语言重载
@@ -266,6 +263,9 @@ const AREA = (function () {
       note: acc.note,
       faction: acc.faction || 'unreg',
       tabs: acc.tabs || [],
+      sigil: acc.sigil || '',
+      welcome: acc.welcome || '',
+      scene: acc.scene || null,
       denied: ''
     });
   }
@@ -579,16 +579,20 @@ const AREA = (function () {
   /* ---------- load scene ---------- */
   async function runScene(sess, redirect) {
     const key = sess.loadout || 'standard';
-    const sc = SCENES[key] || SCENES.standard;
-    const accentVar = sess.accent === 'mono' ? 'var(--fg)' : 'var(--' + sess.accent + ')';
+    const sc = (sess.scene && sess.scene.log && sess.scene.log.length)
+      ? sess.scene
+      : (SCENES[key] || SCENES.standard);
+    const accentVar = /^#/.test(sess.accent || '')
+      ? sess.accent
+      : (sess.accent === 'mono' || !sess.accent ? 'var(--fg)' : 'var(--' + sess.accent + ')');
 
     const host = document.createElement('div');
     host.className = 'load-scene scene-' + key;
     host.style.setProperty('--accent', accentVar);
     host.innerHTML = `
       <div class="load-ring"><i></i><i></i><i></i><b>${esc(String(sess.clearance))}</b></div>
-      <div class="load-title">${esc(sc.title)}</div>
-      <div class="load-sub">${esc(sc.sub)}</div>
+      <div class="load-title">${esc(sc.title || 'AREA-372')}</div>
+      <div class="load-sub">${esc(sc.sub || 'ACCESS GRANTED')}</div>
       <div class="load-log" id="scLog"></div>
       <div class="load-bar"><i id="scBar"></i></div>
       <div class="load-badge">登记者 <u>${esc(sess.display)}</u> · ${esc(sess.dept)} · L-${esc(String(sess.clearance))}</div>

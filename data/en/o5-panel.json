@@ -1,0 +1,77 @@
+{
+  "classification": "O5 COUNCIL CONSOLE",
+  "fileNo": "AREA-372/O5/CONSOLE",
+  "note": "This console does not route through the site administrative server. All entries are read-only mirrors; the act of reading is not recorded in the site management chain audit.",
+  "levels": [
+    { "lv": 0, "code": "L-0", "zh": "Public information only" },
+    { "lv": 1, "code": "L-1", "zh": "Confidential" },
+    { "lv": 2, "code": "L-2", "zh": "Restricted" },
+    { "lv": 3, "code": "L-3", "zh": "Secret" },
+    { "lv": 4, "code": "L-4", "zh": "Top Secret" },
+    { "lv": 5, "code": "L-5", "zh": "Thaumiel / Top Secret" },
+    { "lv": 6, "code": "L-6", "zh": "Unregistered clearance" }
+  ],
+
+  "personnel": [
+    { "role": "Site Director", "code": "Dr.████", "lv": 4, "state": "In post", "flag": "Subject of an open investigation", "risk": "High" },
+    { "role": "Security Chief", "code": "SEC-02", "lv": 4, "state": "Access suspended", "flag": "Personnel record: unauthorized absence from post", "risk": "High" },
+    { "role": "Internal Security Agent", "code": "IS-12", "lv": 4, "state": "In post", "flag": "Independent evidence custodian", "risk": "Medium" },
+    { "role": "Former Internal Security Agent", "code": "IS-07", "lv": 4, "state": "Deceased", "flag": "Case closed as \"accidental\"; reopening requested", "risk": "Critical" },
+    { "role": "Finance Director", "code": "FIN-03", "lv": 3, "state": "In post", "flag": "Transfer request denied", "risk": "Medium" },
+    { "role": "Procurement Director", "code": "PR-11", "lv": 3, "state": "In post", "flag": "Account closure request denied", "risk": "High" },
+    { "role": "Armory Storage Officer", "code": "ARM-06", "lv": 3, "state": "In post", "flag": "Discrepancy in armory inventory", "risk": "Medium" },
+    { "role": "Deputy Engineering Director", "code": "ENG-02", "lv": 4, "state": "Demoted", "flag": "Now registered as \"Class-D — low trust\"", "risk": "—" },
+    { "role": "Nutrition and Supply Director", "code": "Dr.███", "lv": 3, "state": "Registered as defected", "flag": "No record of leaving the site", "risk": "—" },
+    { "role": "Research Department Researcher", "code": "Angela", "lv": 2, "state": "Transferred out", "flag": "Mandatory psychological evaluation after appeal", "risk": "—" },
+    { "role": "Engineer", "code": "Nakle", "lv": 2, "state": "Deceased", "flag": "Cause of death disputed", "risk": "—" },
+    { "role": "Engineering Duty Technician", "code": "K-07", "lv": 1, "state": "Reassigned to logistics storage", "flag": "Reason field on transfer order left blank", "risk": "—" },
+    { "role": "Medical Ward Attendant", "code": "A-03", "lv": 1, "state": "In post", "flag": "Witness", "risk": "—" },
+    { "role": "External Investigative Unit", "code": "Omega-1 \"Law's Left Hand\"", "lv": 5, "state": "Attached", "flag": "Site internal security is not part of the review", "risk": "—" },
+    { "role": "Unregistered Identity", "code": "DARL", "lv": 6, "state": "Unverifiable", "flag": "Clearance sigil is not in the current personnel register", "risk": "Critical" }
+  ],
+
+  "metrics": [
+    { "k": "Facility status", "v": "TOTAL FAILURE", "tone": "warn" },
+    { "k": "Items in custody", "v": "19 / 21 registered", "tone": "" },
+    { "k": "Sealed zones", "v": "Special Containment · Admin Perimeter · M-17 Branch", "tone": "warn" },
+    { "k": "Cumulative deaths, major incidents", "v": "70", "tone": "warn" },
+    { "k": "Open investigations", "v": "3 (IS-O1 / IS-07 / AND-372-01)", "tone": "" },
+    { "k": "Upstream dependencies, suppression system", "v": "Separation incomplete", "tone": "warn" },
+    { "k": "K-96 status", "v": "Decommissioned and sealed", "tone": "" },
+    { "k": "Threat assessment file", "v": "Origin section only", "tone": "warn" }
+  ],
+
+  "notices": [
+    {
+      "lv": 5, "accent": "o5",
+      "title": "On the \"Need-to-Know\" Principle at This Site",
+      "body": "Level 5 clearance grants access to strategic and sensitive data, but does not mean any file may be read at will. This session is on record: all reads were confined to investigation-related files, with no unauthorized access."
+    },
+    {
+      "lv": 5, "accent": "warn",
+      "title": "On the Disposition of the Site Director",
+      "body": "The existing material is sufficient to open a formal investigation into the Director's office, but not to reach a disciplinary conclusion without independent forensics. Any disposition must rest on Omega-1's independent findings; the site management chain may not close the matter on its own authority."
+    },
+    {
+      "lv": 6, "accent": "finale",
+      "title": "On DARL and the Threat Assessment File",
+      "body": "This clearance sigil does not appear in the Foundation's current personnel register, yet it can read every encrypted file — including the internal sections of the threat assessment file, which even Level 5 clearance opens only as far as the origin portion. This is not a system fault. System records show the sigil was written in when the file was first created, and the author field is empty."
+    }
+  ],
+
+  "encryptedIndex": [
+    { "code": "AREA-372/EC/K96-X/REV.2", "zh": "Temporal anomaly containment failure", "state": "Decrypted", "keep": "None" },
+    { "code": "AREA-372/IS-O1/FINAL-SUBMISSION-01", "zh": "Omega-1 investigation file", "state": "Decrypted", "keep": "Blocked by site management chain" },
+    { "code": "AREA-372/THREAT/PFD-01", "zh": "Threat assessment · Endgame plan", "state": "Partially decrypted", "keep": "Internal sections sealed" },
+    { "code": "AREA-372/EC/68G/ANNEX-03", "zh": "EC-68G budget anomaly annex", "state": "Decrypted", "keep": "None" },
+    { "code": "AREA-372/IS-07/CASE", "zh": "IS-07 death, original case file", "state": "Sealed", "keep": "Requires independent reopening" },
+    { "code": "AREA-372/ꙮ-ORIGIN", "zh": "TERMINUS founding minutes, original", "state": "Origin section only", "keep": "Internal sections sealed" }
+  ],
+
+  "council": [
+    "Conclusions on site reliability must rest on verifiable records; summaries provided by the Director's office may not substitute for the original files.",
+    "Reopening any zone requires confirmation from three parties: item status, engineering safety, and containment control.",
+    "Memory treatment is not a routine after-action step and may not substitute for incident investigation, accountability findings, or formal records of affected personnel.",
+    "A manager under investigation may not hold sole authority to screen evidence, set the scope of the inquiry, or close the case."
+  ]
+}

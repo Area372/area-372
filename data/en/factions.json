@@ -1,0 +1,481 @@
+{
+  "note": "Faction and identity data layer. The tab content for each faction follows the faction settings of the RXSEND MIO server (wiki-cn.rxsend.cn/camps), written to give a cross-faction view of the AREA-372 setting.",
+  "factions": [
+    {
+      "id": "scp", "zh": "SCP Foundation", "en": "SCP FOUNDATION", "abbr": "SCP",
+      "accent": "mono",
+      "tagline": "Secure. Contain. Protect.",
+      "desc": "The sovereign authority at this site. It is divided by function into six systems: research, security, tactical response, mobile task forces, ethics oversight, and the Council. No single chain of command spans those systems — a fact that has been exploited at this site more than once.",
+      "tabs": {}
+    },
+    {
+      "id": "goc", "zh": "Global Occult Coalition", "en": "GLOBAL OCCULT COALITION", "abbr": "GOC",
+      "accent": "eng",
+      "tagline": "Humanity must survive. Every sacrifice is necessary.",
+      "desc": "An alliance of 108 paranormal organizations operating under a United Nations framework. The fundamental disagreement with the Foundation is this: the GOC advocates destroying anomalies that cannot be controlled, while the Foundation advocates containment. On the question of AREA-372 the two reached a rare provisional collaboration — but the wording of its terms has never been made public.",
+      "tabs": {
+        "goc-doctrine": {
+          "zh": "Combat Doctrine", "en": "DOCTRINE", "accent": "eng",
+          "sub": "GOC-HEOF / 7th Revision",
+          "blocks": [
+            { "t": "note", "label": "Scope", "x": "Articles 7 through 14 of this section apply only to facilities holding a valid collaboration agreement with the SCP Foundation. Facilities without an agreement are handled as Category I targets.", "tone": "warn" },
+            { "t": "h", "x": "Article 1 · Target Priority" },
+            { "t": "list", "items": [
+              "Category I: destroyable anomalous entities below the EK-class threshold — destroy on site.",
+              "Category II: anomalies coupled to human settlements — isolate, then transfer to the Physical Department.",
+              "Category III: anomalies with global-scale propagation potential — assess, then report to the Coalition Council; do not act on your own authority.",
+              "Category IV: Foundation projects currently under containment — **do not intervene**, unless containment has substantively failed."
+            ]},
+            { "t": "h", "x": "Article 7 · Regarding SCP-vein-572" },
+            { "t": "p", "x": "The anomaly is classified as Category III by the Coalition. The Council's formal position is that if the suppression system fails and propagation becomes irreversible, regional neutralization with a tactical-grade reality anchor should be considered." },
+            { "t": "p", "x": "That proposal was never submitted to the Foundation. The Coalition's assessment is that the Foundation would refuse on \"containment ethics\" grounds; the more likely reason is that the Foundation could not absorb the accountability should the proposal fail." },
+            { "t": "note", "label": "Field Judgment Clause", "x": "If the on-site commander judges that the Foundation has lost control of the facility, the Category IV restriction may be overridden and direct action taken. An independent review must be filed afterward. This clause has never been formally invoked at this site — but it has remained in HEOF deployment orders throughout." },
+            { "t": "h", "x": "Article 14 · Rules of Engagement" },
+            { "t": "list", "items": [
+              "Against Foundation armed units: return fire only after being fired upon.",
+              "Against Foundation personnel: do not fire on the basis of position alone; a specific threatening act is required.",
+              "Against SCP entities: no restrictions.",
+              "Against Class-D personnel: treat as civilians."
+            ]}
+          ]
+        },
+        "goc-auth": {
+          "zh": "Termination Warrant", "en": "TERMINATION WARRANT", "accent": "warn",
+          "sub": "File no. GOC/HEOF/372-AUTH-██",
+          "blocks": [
+            { "t": "kv", "rows": [
+              ["Authorized subject", "SCP-vein-572 suppression system (perimeter facilities)"],
+              ["Authorization type", "Regional reality neutralization (restricted)"],
+              ["Authorization status", "**Not activated**"],
+              ["Issued by", "Coalition Council, Third Standing Committee"],
+              ["Countersigned by", "[DATA EXPUNGED]"],
+              ["Valid until", "Facility containment status returns to \"stable\""]
+            ]},
+            { "t": "p", "x": "This warrant permits the HEOF on-site commander to request activation of a tactical-grade reality anchor for regional neutralization of the eastern vein branch, once all four preconditions are met." },
+            { "t": "h", "x": "The Four Preconditions" },
+            { "t": "list", "items": [
+              "The suppression system has been confirmed non-functional for more than 6 hours, and the Foundation has given no restoration timeline;",
+              "Anomalous effects have propagated beyond the facility's third containment boundary;",
+              "The Coalition has completed evacuation of facility personnel, or evacuation is no longer possible;",
+              "The on-site commander and the Council's duty member have completed two-way voice confirmation."
+            ]},
+            { "t": "note", "label": "Note · Countersignature Field", "x": "The countersignature field of this warrant was erased in the archived copy. Coalition internal records show the field was signed by someone who is not a member of the Coalition — the Coalition has never disclosed this person's identity, nor explained why external countersignature was required.", "tone": "warn" },
+            { "t": "p", "x": "Condition 4 faces a structural obstacle at this site: deep-facility communications drop out periodically during an incident. This means that at the moment the warrant is actually needed, two-way confirmation may be impossible to complete at all." }
+          ]
+        },
+        "goc-liaison": {
+          "zh": "Foundation Liaison", "en": "LIAISON", "accent": "adm",
+          "sub": "Correspondence · 3 extracts",
+          "blocks": [
+            { "t": "p", "x": "Three liaison channels exist between the Coalition and AREA-372: official correspondence, a field liaison officer, and a private line that neither party has ever acknowledged. The first two are on file. The third is not." },
+            { "t": "h", "x": "Extract 1 · Official Correspondence" },
+            { "t": "kv", "rows": [
+              ["Direction", "GOC → AREA-372 Site Director's Office"],
+              ["Subject", "Confirmation of HEOF deployment scope"],
+              ["Points", "The Coalition reiterates that HEOF deployment is limited to perimeter support and anomaly neutralization, and does not enter Foundation containment cells."],
+              ["Reply", "The Foundation confirms the scope, with one addition: do not touch the SCP-vein-572 suppression equipment."],
+              ["Remarks", "Neither side stated how compliance would be verified."]
+            ]},
+            { "t": "h", "x": "Extract 2 · Field Liaison Officer's Report" },
+            { "t": "p", "x": "\"The Foundation has sent three liaison officers. The first was from engineering, the second from security, and the third wore no department insignia and gave no introduction. He asked one question: who countersigned your warrant.\"" },
+            { "t": "p", "x": "\"I said I did not know. He nodded, said 'then that is correct,' and left.\"" },
+            { "t": "h", "x": "Extract 3 · Unfiled" },
+            { "t": "list", "items": [
+              "At 02:00 on ██/██ the liaison office terminal received a text message with no traceable origin. It contained three letters: `RRN`.",
+              "The duty officer reported it per procedure. The reply from above: no action required.",
+              "The message is still held in the liaison office local cache; it was never synchronized to Coalition central records."
+            ]}
+          ]
+        }
+      }
+    },
+
+    {
+      "id": "uiu", "zh": "Unusual Incidents Unit", "en": "UNUSUAL INCIDENTS UNIT", "abbr": "UIU",
+      "accent": "adm",
+      "tagline": "The FBI's anomalous affairs desk. The budget is never enough.",
+      "desc": "The anomalous affairs division of the United States Federal Bureau of Investigation, responsible for anomalous incidents and paranormal crime on American soil. The difference from the Foundation is this: the UIU has judicial authority but no containment capability. It can arrest, but it cannot hold.",
+      "tabs": {
+        "uiu-cases": {
+          "zh": "Case Files", "en": "CASE FILES", "accent": "adm",
+          "sub": "TRK-372 series · 3 case files",
+          "blocks": [
+            { "t": "note", "label": "Reading Restriction", "x": "These files are UIU internal working copies. Some content was provided by the Foundation under the collaboration terms; the Foundation is responsible for its veracity, and the UIU does not verify it." },
+            { "t": "h", "x": "TRK-372-01 · Disappearance Above the Vein" },
+            { "t": "kv", "rows": [
+              ["Opened", "19██"],
+              ["Summary", "Three geological surveyors disappeared above an abandoned mine shaft in the ████ region of Nevada."],
+              ["Conclusion", "Mine collapse. Bodies not recovered."],
+              ["Review", "**Rejected.** No collapse record exists, and the shaft was not registered as a work area that year."]
+            ]},
+            { "t": "h", "x": "TRK-372-02 · Second Filing at the Same Coordinates" },
+            { "t": "p", "x": "Twenty-three years later the same coordinates were filed again, for \"anomalous light at night.\" Responding agents recorded: no fire source at the surface, the light came from underground; instrument readings across the area ran systematically low by roughly 4%." },
+            { "t": "p", "x": "The file was closed by supervisors for \"absence of a federal nexus.\" Three days later a man claiming to be a Foundation liaison took all the original photographs. The UIU kept one photocopy." },
+            { "t": "h", "x": "TRK-372-03 · Current Year" },
+            { "t": "list", "items": [
+              "A person claiming to be a \"former facility employee\" delivered an internal telephone recording to the UIU in Las Vegas.",
+              "The recording concerns material transfers and funding, but the recording environment cannot be confirmed.",
+              "The person became unreachable the day after delivery. The credentials provided do not match any known organization.",
+              "**Status:** open. Foundation assistance requested; no reply."
+            ]}
+          ]
+        },
+        "uiu-wiretap": {
+          "zh": "Wiretap Transcript", "en": "WIRETAP", "accent": "warn",
+          "sub": "Authorization FISA-███ · Transcript 1/1",
+          "blocks": [
+            { "t": "note", "label": "Legality", "x": "The original authorization for this transcript covered \"domestic wire fraud,\" which has nothing to do with this case. If the transcript were submitted in court, the entire evidence chain would collapse. The author knew this and preserved it anyway.", "tone": "warn" },
+            { "t": "chat", "msgs": [
+              { "from": "them", "name": "Male voice (unidentified)", "t": "22:41", "x": "The first batch is out. The rest waits until next week." },
+              { "from": "them", "name": "Female voice (unidentified)", "t": "22:41", "x": "The receiving end is asking why the numbers were changed." },
+              { "from": "them", "name": "Male voice", "t": "22:42", "x": "Say the annexes were incomplete, so it had to be re-registered. They won't check." },
+              { "from": "them", "name": "Female voice", "t": "22:43", "x": "And if they do check." },
+              { "from": "them", "name": "Male voice", "t": "22:45", "x": "Then say I approved it. The one upstairs won't own it anyway." },
+              { "from": "sys", "name": "Transcript note", "t": "—", "x": "The call drops here for 11 seconds. When it resumes, both parties are discussing the weather." }
+            ]},
+            { "t": "h", "x": "Analyst's Assessment" },
+            { "t": "p", "x": "\"The stuff\" could mean anomalous materiel, or ordinary goods. This excerpt cannot distinguish between them. But \"why the numbers were changed\" matches the pattern of altered material designations found in the Foundation's internal audit files." },
+            { "t": "p", "x": "The last line is worth noting: the speaker does not expect \"the one upstairs\" to answer for him. That is not the tone of a corrupt man. It is the tone of an abandoned one." }
+          ]
+        }
+      }
+    },
+
+    {
+      "id": "ci", "zh": "Chaos Insurgency", "en": "CHAOS INSURGENCY", "abbr": "CI",
+      "accent": "finale",
+      "tagline": "The Foundation made us, then called us traitors.",
+      "desc": "A hostile organization founded after several O5 members defected. Its principal methods are infiltration with anomalous technology, the cultivation of conflict, and the seizure of resources. Insurgency propaganda describes the Foundation as a monopoly; Foundation files describe the Insurgency as a terrorist organization. Neither account is complete.",
+      "tabs": {
+        "ci-recruit": {
+          "zh": "Recruitment Notice", "en": "RECRUITMENT", "accent": "finale",
+          "sub": "Single-page leaflet aimed at Class-D personnel",
+          "blocks": [
+            { "t": "p", "x": "(Physical scan. The original is a single A5 sheet, no letterhead, no signature, distributed through internal facility channels.)" },
+            { "t": "h", "x": "Body" },
+            { "t": "p", "x": "How many years were you given?" },
+            { "t": "p", "x": "Have you ever counted your own number. Do you know that a month from today you will still be the same number." },
+            { "t": "p", "x": "Here you are test material. Failure is recorded. Success is recorded. Then you are replaced." },
+            { "t": "p", "x": "We do not promise freedom. We promise this: **you will have a name, and it will not be reclaimed.**" },
+            { "t": "list", "items": [
+              "First train: D Gate, two in the morning. Bring your access card. Bring nothing metal.",
+              "Second train: if you miss the first, go to vent shaft three on the west side of the light containment zone.",
+              "Third train: there will not be one."
+            ]},
+            { "t": "note", "label": "Foundation Marginal Note", "x": "Twenty-seven copies were recovered. Nine of them were voluntarily surrendered in Class-D quarters. Fiber inspection shows the paper of those nine differs from the other eighteen — meaning someone inside the facility produced and distributed copies.", "tone": "warn" },
+            { "t": "p", "x": "Which is to say: the Insurgency's recruitment notice may be a forgery, but it is working." }
+          ]
+        },
+        "ci-loot": {
+          "zh": "Loot Manifest", "en": "MANIFEST", "accent": "warn",
+          "sub": "Accompanying transport slip · handwritten",
+          "blocks": [
+            { "t": "kv", "rows": [
+              ["Batch", "██-██-07"],
+              ["Carrier", "TUC-7 designation verified — **the vehicle bearing that designation was scrapped two years ago**"],
+              ["Quantity", "14 crates / 11 received"],
+              ["Signed for", "Refused"]
+            ]},
+            { "t": "table",
+              "head": ["Crate", "Declared contents", "Actual contents", "Remarks"],
+              "rows": [
+                ["01-04", "Engineering consumables", "Unopened", "Weight does not match the declaration"],
+                ["05-08", "Decommissioned equipment components", "Unopened", "Outer seal intact"],
+                ["09", "Samples (unused)", "Opened", "Empty"],
+                ["10-11", "Test instruments", "Opened", "3 serial numbers missing"],
+                ["12-14", "—", "Not delivered", "Carrier states it was never received"]
+              ]
+            },
+            { "t": "h", "x": "Handwritten Annotation" },
+            { "t": "p", "x": "\"Crate 09 is empty. Not emptied — never packed. Someone sealed an empty crate and signed for it. That means either the receiver did not look, or the receiver knew and agreed.\"" },
+            { "t": "p", "x": "\"This man still has not explained crates 12 through 14. If he does not explain, I am not booking this batch into the ledger.\"" },
+            { "t": "note", "label": "Cross Reference", "x": "The crate numbering scheme on this manifest is identical to the TR-372 series in the site's O1-C evidence annex. The two documents are less than two months apart." }
+          ]
+        },
+        "ci-maynard": {
+          "zh": "Dr. Maynard's Channel", "en": "DR. MAYNARD", "accent": "finale",
+          "sub": "Encrypted channel · one-way archive",
+          "blocks": [
+            { "t": "p", "x": "Dr. Maynard is one of the few mid-level Insurgency members whose identity is public. This channel is a one-way archive recording only transcriptions of his internal voice posts." },
+            { "t": "chat", "msgs": [
+              { "from": "them", "name": "Dr. Maynard", "t": "██-██", "x": "Stop passing around the fourth train. There is no fourth train." },
+              { "from": "them", "name": "Dr. Maynard", "t": "██-██", "x": "You think we are saving people. We cannot even draw up an evacuation roster ourselves." },
+              { "from": "them", "name": "Dr. Maynard", "t": "██-██", "x": "I have seen what AREA-372 is asking for. It is not money they want." },
+              { "from": "them", "name": "Dr. Maynard", "t": "██-██", "x": "They want us to make \"Class-D personnel can be evacuated\" a fact. Not a promise. A fact. They want to see footage." },
+              { "from": "them", "name": "Dr. Maynard", "t": "██-██", "x": "So the fourth train has to exist. Even if it runs once, with three people aboard." },
+              { "from": "sys", "name": "Archive note", "t": "—", "x": "The channel goes silent for 19 days after this entry. The first message after it returns is two words: \"It's done.\"" }
+            ]},
+            { "t": "note", "label": "Analysis", "x": "The files do not state what \"done\" refers to. If it means the fourth train did in fact run once, then the Insurgency holds at least one usable evacuation route near this site — something the Foundation has never established.", "tone": "warn" }
+          ]
+        }
+      }
+    },
+
+    {
+      "id": "sh", "zh": "Serpent's Hand", "en": "SERPENT'S HAND", "abbr": "SH",
+      "accent": "isa",
+      "tagline": "They are not collectibles.",
+      "desc": "An organization based in the Wanderers' Library that holds anomalous entities to be autonomous beings and opposes both containment and destruction. Its size, technical capability, and inventory of anomalies are all unknown. At this site the Serpent's Hand is not dangerous for its firepower; it is dangerous because it can genuinely persuade some people.",
+      "tabs": {
+        "sh-library": {
+          "zh": "Wanderers' Library Index", "en": "LIBRARY INDEX", "accent": "isa",
+          "sub": "Portal nodes / Takal branch",
+          "blocks": [
+            { "t": "p", "x": "The Library is not a building but a set of interconnected entrances. A branch node exists deep in the Takal mine — it appears on no Foundation map, but it exists." },
+            { "t": "table",
+              "head": ["Node", "Entry condition", "Stability", "Remarks"],
+              "rows": [
+                ["Takal-East", "Requires travelling more than 40 meters without a light source", "Unstable", "Exit displacement recorded repeatedly"],
+                ["Takal-South", "Requires carrying a contained object", "Fairly stable", "Entrance may overlap the suppression system"],
+                ["Takal-Deep", "[DATA EXPUNGED]", "[DATA EXPUNGED]", "Redacted by the Library itself"]
+              ]
+            },
+            { "t": "h", "x": "Note on the \"Deep\" Node" },
+            { "t": "p", "x": "\"Deep\" is the oldest node on the Takal branch. It predates the Foundation. Some argue that it and SCP-vein-572 are one structure — that the vein did not intrude into the mine, but that **the mine is a product of the vein**." },
+            { "t": "p", "x": "The hypothesis is a minority view within the Library and remains unproven. But it explains why the suppression system could only be built in place: that location is itself part of it." },
+            { "t": "note", "label": "Statement of Position", "x": "The Library does not recognize the Foundation's \"containment right\" over the vein. In the Library's cataloguing system, SCP-vein-572 is classified as a \"**resident**,\" not an \"**item**.\"" }
+          ]
+        },
+        "sh-rescue": {
+          "zh": "Rescue List", "en": "RESCUE LIST", "accent": "adm",
+          "sub": "Takal operation · handwritten list",
+          "blocks": [
+            { "t": "p", "x": "This list records the subjects the Serpent's Hand intended to remove via the Takal branch. It is handwritten and some entries are struck through." },
+            { "t": "table",
+              "head": ["Ref", "Subject", "Status", "Remarks"],
+              "rows": [
+                ["S-01", "SCP-999", "Removed", "Cooperative"],
+                ["S-02", "SCP-1903", "Removed", "—"],
+                ["S-03", "SCP-096", "~~Planned~~", "Struck through. Marginal note: **\"It is not to be saved. It is to be forgotten.\"**"],
+                ["S-04", "[DATA EXPUNGED]", "Undetermined", "This entry contains a single word: **\"it\"**"],
+                ["S-05", "4 Class-D personnel", "Refused", "The intended rescuees themselves refused to leave"]
+              ]
+            },
+            { "t": "h", "x": "Regarding S-05" },
+            { "t": "p", "x": "\"We opened the passage and told those four they could go. They asked where they would go. We said we did not know. So they stayed.\"" },
+            { "t": "p", "x": "\"It is not that they did not want freedom. It is that we could not offer them a place better than this one.\"" },
+            { "t": "note", "label": "Compiler's Addendum", "x": "After this entry the list breaks off for eleven pages. The twelfth page holds a single signature and one line: **\"Next time, find the place first. Then open the door.\"**" }
+          ]
+        }
+      }
+    },
+
+    {
+      "id": "cotsk", "zh": "Children of the Scarlet King", "en": "CHILDREN OF THE SCARLET KING", "abbr": "COTSK",
+      "accent": "finale",
+      "tagline": "Do not disappoint the Lord.",
+      "desc": "A small extremist group that split from former Serpent's Hand members, worshipping SCP-001, the Scarlet King. It has a single objective: complete the summoning ritual. At this site its danger is not its fighting strength but the fact that it is entirely unconstrained by the strategic logic the other factions play by.",
+      "tabs": {
+        "cotsk-ritual": {
+          "zh": "Ritual Progress", "en": "RITUAL PROGRESS", "accent": "finale",
+          "sub": "Summoning point · heavy containment",
+          "blocks": [
+            { "t": "note", "label": "Warning", "x": "This page reproduces a hostile organization's internal document. Its technical descriptions are not actionable and are included solely for threat assessment. Any attempt at reproduction is a serious violation.", "tone": "warn" },
+            { "t": "h", "x": "Ritual Stages" },
+            { "t": "list", "items": [
+              "Stage 1 · Locate: confirm the summoning point (complete)",
+              "Stage 2 · Opening: the **priest** recites the first chapter of the \"book\" (complete)",
+              "Stage 3 · Blood pact: the **acolyte** completes the sacrifice (**incomplete**)",
+              "Stage 4 · Advent: indescribable"
+            ]},
+            { "t": "h", "x": "Fallback" },
+            { "t": "p", "x": "If the priest and the acolyte are both killed, the remaining members can recover the \"book\" from their bodies, and any member may continue. The group's fault tolerance means: **killing key figures can only delay, never terminate.**" },
+            { "t": "p", "x": "The only genuine abort condition is the facility entering emergency evacuation — at which point the movement of personnel and resources makes the point impossible to stabilize. This is why the group actively blocks evacuation routes during an evacuation." },
+            { "t": "kv", "rows": [
+              ["Current stage", "Stage 3"],
+              ["Sacrificed", "[DATA EXPUNGED]"],
+              ["Remaining", "████"],
+              ["Projected window", "██ hours"]
+            ]}
+          ]
+        },
+        "cotsk-whisper": {
+          "zh": "Whispers of the Lord", "en": "WHISPERS", "accent": "finale",
+          "sub": "Dictated record, cult member",
+          "blocks": [
+            { "t": "p", "x": "The following is an interview with a cult member. The subject remained calm throughout and used no recognizable language structure." },
+            { "t": "chat", "msgs": [
+              { "from": "me", "name": "Interviewer", "t": "00:00", "x": "What is the sound you hear." },
+              { "from": "them", "name": "Cultist", "t": "00:11", "x": "It is not a sound. Someone is counting." },
+              { "from": "me", "name": "Interviewer", "t": "00:14", "x": "Counting what." },
+              { "from": "them", "name": "Cultist", "t": "00:23", "x": "Counting how many are left. It counts until we have finished counting too." },
+              { "from": "me", "name": "Interviewer", "t": "00:27", "x": "Why do you call it the Lord." },
+              { "from": "them", "name": "Cultist", "t": "00:41", "x": "Because it loves us." },
+              { "from": "them", "name": "Cultist", "t": "00:44", "x": "It has never lied to us. Everything it said has happened. Your people cannot do that." },
+              { "from": "sys", "name": "Record note", "t": "—", "x": "The interview ends at minute 51. The subject does not speak or eat again for 3 hours." }
+            ]},
+            { "t": "note", "label": "Interviewer's Comment", "x": "\"Everything it said has happened\" — that sentence unsettled me more than any act of violence. An organization held together by fanaticism alone will not last; but a being that **never breaks its word** will always have followers." }
+          ]
+        }
+      }
+    },
+
+    {
+      "id": "ar", "zh": "Anderson Robotics", "en": "ANDERSON ROBOTICS", "abbr": "AR",
+      "accent": "o5",
+      "tagline": "We sell anything you need. Including the identity you need.",
+      "desc": "An anomalous technology firm led by Vincent Anderson, dealing in anomalous androids, robotics, artificial intelligence, and neuroelectronics. Based in the Pacific Northwest. At this site the greatest risk is not its armed strength but the fact that its products can impersonate anyone.",
+      "tabs": {
+        "ar-catalog": {
+          "zh": "Catalog", "en": "CATALOG", "accent": "o5",
+          "sub": "Internal edition · Edition ██",
+          "blocks": [
+            { "t": "p", "x": "This catalog is for contracted clients. Prices are quoted in \"service units\"; the exchange rate is not disclosed." },
+            { "t": "table",
+              "head": ["Model", "Class", "Lead time", "Remarks"],
+              "rows": [
+                ["Peregrine series", "Combat android", "6 weeks", "Appearance and voiceprint customizable"],
+                ["Saker series", "Recovery operations", "3 weeks", "No combat module available"],
+                ["Emulation type (designation withheld)", "Infiltration", "12 weeks", "Client must supply a complete behavioral sample of the target"],
+                ["Maintenance type", "Civilian", "In stock", "Most common, and most easily overlooked"]
+              ]
+            },
+            { "t": "h", "x": "Regarding the \"Emulation Type\"" },
+            { "t": "p", "x": "The emulation type does not disguise itself through appearance but through **behavioral pattern**. It requires at least 40 hours of behavioral sample from the target: gait, habits of pause, where the breath falls when speaking." },
+            { "t": "p", "x": "This means a successful emulation deployment is always preceded by prolonged internal observation. **The person being impersonated was usually studied long before the impersonation began.**" },
+            { "t": "note", "label": "Client Notice", "x": "The company accepts no liability for the behavioral consequences of emulation-type products. If a product develops self-awareness during a deployment, the company reserves the right to remote recovery — **even if the client is still within the contract term.**", "tone": "warn" }
+          ]
+        },
+        "ar-recovery": {
+          "zh": "Asset Recovery Manifest", "en": "RECOVERY MANIFEST", "accent": "warn",
+          "sub": "Two recoveries against AREA-372",
+          "blocks": [
+            { "t": "h", "x": "First Recovery · Failed" },
+            { "t": "kv", "rows": [
+              ["Deployed", "One unregistered maintenance unit (chassis disguised as sensor calibration equipment)"],
+              ["Objective", "SCP-vein-572 peripheral diagnostics directory"],
+              ["Result", "Maintenance door denied access; unit isolated offline by TUC-13"],
+              ["Losses", "1 main chassis + 1 facial assembly + 1 short-range comms unit"]
+            ]},
+            { "t": "p", "x": "The failure was not technical but at the **receiving end**: the company predicted that the Site Director's office would wave it through with a temporary annotation, and it did. The real obstacle was that perimeter maintenance door — it is not networked, and it does not recognize annotations." },
+            { "t": "h", "x": "Second Recovery · Not Executed" },
+            { "t": "list", "items": [
+              "Planned deployment: emulation type (61 hours of target sample already collected)",
+              "Objective: enter the mid-level vein under facility personnel cover and read suppression system parameters",
+              "Cancellation: the client canceled the order. **The client gave no reason.**",
+              "Internal note: \"The client asked for the deposit back on the last day. Not that they did not want it done — they were afraid. They did not say of what, but it frightened our people too.\""
+            ]},
+            { "t": "note", "label": "Cross Reference", "x": "The deployment time of the first recovery matches the site incident report AND-372-01 exactly. The Foundation's conclusion was \"suspected technology infiltration of Anderson Robotics origin,\" qualified as \"attribution unconfirmed.\" On the evidence of this manifest, that qualification is correct — but only half correct." }
+          ]
+        }
+      }
+    },
+
+    {
+      "id": "grup", "zh": "GRU-P Division \"P\"", "en": "DIVISION \"P\"", "abbr": "GRU-P",
+      "accent": "warn",
+      "tagline": "For the red ideal and the revival of the Union.",
+      "desc": "An anomalous affairs division created by direct order of the Soviet leadership. It was nominally dissolved after the collapse of the USSR, and some of its personnel joined the Insurgency or MC&D. What remains is \"GRU-P (post-era)\" — people attempting to rebuild the old division, well equipped, clear in purpose, and with no identifiable source of funding.",
+      "tabs": {
+        "gru-brief": {
+          "zh": "Operation Brief", "en": "OPERATION BRIEF", "accent": "warn",
+          "sub": "P-055 \"Steel\" · pre-entry brief",
+          "blocks": [
+            { "t": "kv", "rows": [
+              ["Mission code", "Steel-██"],
+              ["Target facility", "AREA-372 Takal Underground Complex"],
+              ["Strength", "One reinforced platoon, P-055"],
+              ["Primary objective", "Seize classified documents carried by Foundation personnel"],
+              ["Secondary objective", "Enter the control room, alter access privileges, and trigger evacuation early"]
+            ]},
+            { "t": "h", "x": "Why Trigger Evacuation Early" },
+            { "t": "p", "x": "Once evacuation begins, all access control in the facility unlocks along predetermined routes to allow personnel out. For an assault force, that amounts to a pass for the entire facility." },
+            { "t": "p", "x": "This plan was not designed to take the facility. It was designed to get **inside first when the facility is abandoned**. We do not intend to win this battle. We intend to enter after someone else has lost it." },
+            { "t": "h", "x": "Interrogation Authority" },
+            { "t": "list", "items": [
+              "Enemy personnel may be rendered incapable on interrogation grounds; the decision to execute is made afterward.",
+              "Enemy movement may be blocked on interrogation grounds, not exceeding 15 seconds at a time.",
+              "Use of Serpent's Hand random portals is prohibited before mission failure.",
+              "**Interrogation of anyone other than Foundation personnel is prohibited.** (Reason: they do not know more than we do)"
+            ]},
+            { "t": "note", "label": "Political Officer's Note", "x": "\"We are not here to take things. We are here to prove one thing: that a division which is already dead can still complete its mission.\"" }
+          ]
+        },
+        "gru-codebook": {
+          "zh": "Codebook", "en": "CODEBOOK", "accent": "adm",
+          "sub": "P-055 platoon level · Edition ██",
+          "blocks": [
+            { "t": "p", "x": "This codebook is single-use and is destroyed by the political officer at mission end. Below are the available entries (some already used and voided)." },
+            { "t": "table",
+              "head": ["Code", "Meaning", "Status"],
+              "rows": [
+                ["Steel-1", "I have entered the facility", "Used"],
+                ["Steel-2", "I have encountered an SCP and need cover", "Used"],
+                ["Steel-3", "Target documents secured", "Unused"],
+                ["Steel-4", "**[Do not use]**", "Voided"],
+                ["Steel-5", "Withdraw, leave me", "Used"],
+                ["Steel-6", "Mission canceled", "Unused"]
+              ]
+            },
+            { "t": "h", "x": "Regarding \"Steel-4\"" },
+            { "t": "p", "x": "In edition ██, \"Steel-4\" originally meant \"the situation is unrecoverable; all mission objectives may be abandoned.\" This edition voids it and marks it prohibited." },
+            { "t": "p", "x": "The reason for voiding was added by hand by the political officer: \"**If this code is ever spoken, it means we have already lost. And we cannot lose.**\"" },
+            { "t": "note", "label": "Note", "x": "In a military organization, deleting a withdrawal code usually means one of two things: either the commander does not believe the unit will withdraw, or the commander knows he will not give the order to." }
+          ]
+        }
+      }
+    },
+
+    {
+      "id": "skp", "zh": "SKP Otherworld Expedition", "en": "SONDERKOMMANDO FÜR PARANORMALES", "abbr": "SKP",
+      "accent": "mono",
+      "tagline": "The Empire never lingers over a single world.",
+      "desc": "An imperial anomalous unit from another timeline, in which the Empire had mastered cross-dimensional technology by 1983 and established an otherworld survey corps in 1988, infiltrating anomalous organizations' sites across many worlds. At this site the threat of SKP is that it belongs to no known faction and does not care what happens here.",
+      "tabs": {
+        "skp-crystal": {
+          "zh": "Crystal Manifest", "en": "CRYSTAL MANIFEST", "accent": "mono",
+          "sub": "Group C · current recovery batch",
+          "blocks": [
+            { "t": "p", "x": "Group C's task is to collect \"crystals\" — the crystallized form of high-concentration anomalous residue. In this world's containment system they are usually logged as \"waste.\"" },
+            { "t": "table",
+              "head": ["Ref", "Form", "Source area", "Status"],
+              "rows": [
+                ["C-01", "Needle-like, approx. 4 cm long", "Perimeter of heavy containment", "Crated"],
+                ["C-02", "Irregular block", "Eastern vein branch", "Crated"],
+                ["C-03", "[DATA EXPUNGED]", "Mid-level vein", "**Not recovered**"],
+                ["C-04", "Powder", "Suppression equipment maintenance passage", "Crated"]
+              ]
+            },
+            { "t": "h", "x": "Regarding C-03" },
+            { "t": "p", "x": "C-03 is the only entry marked \"not recovered.\" The original record contains a single line about the object:" },
+            { "t": "p", "x": "\"**It will be watching you.**\"" },
+            { "t": "p", "x": "The recorder did not specify whether \"it\" refers to the crystal itself or to the place the crystal occupies. That recorder has taken no further deployment since this batch." },
+            { "t": "note", "label": "Technical Note", "x": "The use of the crystals within the Empire is not stated in this document. Group C members lack the clearance and do not need to know — they only have to put the material into the crates." }
+          ]
+        },
+        "skp-blackbox": {
+          "zh": "Black Box Status", "en": "BLACK BOX", "accent": "warn",
+          "sub": "Trans-dimensional carrier · live",
+          "blocks": [
+            { "t": "kv", "rows": [
+              ["Unit designation", "SKP-BB-██"],
+              ["Current status", "**Open 41%**"],
+              ["Capacity", "61 / 100 units"],
+              ["Dimensional anchor", "Stable (drift < 0.3%)"],
+              ["Projected closure", "Forced return in ██ minutes"]
+            ]},
+            { "t": "h", "x": "Operating Restrictions" },
+            { "t": "list", "items": [
+              "The black box must not be moved while open; movement causes anchor drift.",
+              "Forced return triggers above 85 units of capacity; unloaded material is left behind in this world.",
+              "Under no circumstances may living subjects be placed in the black box. **This is the Empire's highest prohibition.**",
+              "If the black box is touched by personnel of this world, abort the mission and return immediately."
+            ]},
+            { "t": "h", "x": "Why Living Subjects Are Prohibited" },
+            { "t": "p", "x": "The operating manual gives this entry a single sentence of explanation: \"**We tried it once.**\"" },
+            { "t": "p", "x": "The detailed record of that event is outside Group C's clearance. Every member of Group C was individually told before departure not to ask about it." },
+            { "t": "note", "label": "Recruitment Note", "x": "Group C is authorized to recruit researchers and Class-D personnel from this world. The Empire does not want \"fat ones\" or \"special science\" — that is the original wording, with no reason given. Some speculate it is because the black box's capacity is limited; others, that the former cannot survive dimensional transit. Neither explanation is confirmed." }
+          ]
+        }
+      }
+    },
+
+    {
+      "id": "unreg", "zh": "Unregistered", "en": "UNREGISTERED", "abbr": "—",
+      "accent": "finale",
+      "tagline": "The identity is not on the roster, yet its clearance exceeds the roster.",
+      "desc": "Belongs to no faction and to no personnel system at this site. The existence of these identities is itself the problem.",
+      "tabs": {}
+    }
+  ]
+}

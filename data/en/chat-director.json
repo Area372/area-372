@@ -1,0 +1,336 @@
+{
+  "header": {
+    "code": "AREA-372/DIR-OFFICE/RELAY",
+    "zh": "Director's office · Communications archive",
+    "en": "DIRECTOR OFFICE · RELAY ARCHIVE",
+    "holder": "Facility Director Dr.████",
+    "note": "This archive is the director's office's own session record, containing every message sent and received, filed automatically by that office's terminal. Note that the archiving scope is configured by the office itself, so the completeness of this archive does not make it a complete record of the facts."
+  },
+  "caution": "The holder of this archive is himself the subject of several open investigation files. Read with that in mind: what was left in the record and what was left out matter equally.",
+  "threads": [
+    {
+      "id": "D-01",
+      "kind": "Budget",
+      "with": "Finance Director FIN-03",
+      "accent": "warn",
+      "risk": "High",
+      "title": "Maintenance funds and \"emergency procurement\"",
+      "summary": "Suppression-system maintenance funds, D-class supply funds and equipment-renewal funds were moved into emergency procurement. The finance director raised the risk twice and was told not to \"judge risk on behalf of other departments\".",
+      "msgs": [
+        {
+          "from": "them",
+          "name": "FIN-03",
+          "t": "██-██ 10:20",
+          "x": "This quarter's money is in. Per the earlier instruction, the suppression maintenance line, the D-class supply line and a few equipment renewals all went into emergency procurement."
+        },
+        {
+          "from": "them",
+          "name": "FIN-03",
+          "t": "10:21",
+          "x": "Part of it has already gone out of the designated supplier accounts."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "10:24",
+          "x": "Are the paper justifications complete."
+        },
+        {
+          "from": "them",
+          "name": "FIN-03",
+          "t": "10:26",
+          "x": "There are contract numbers. But a few vendors have no acceptance report. Stated purpose is repairs and material purchase; the actual delivery records are incomplete."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "10:27",
+          "x": "Handle it the usual way. Don't let a gap show on the books for now."
+        },
+        {
+          "from": "them",
+          "name": "FIN-03",
+          "t": "10:33",
+          "x": "Engineering has applied twice for a review of the suppression-system maintenance delays. Staff are complaining about pay cuts too. Push this much further and the site is carrying serious risk."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "10:34",
+          "x": "You're responsible for the accounts, not for judging risk on behalf of other departments."
+        },
+        {
+          "from": "them",
+          "name": "FIN-03",
+          "t": "10:41",
+          "x": "...Understood."
+        }
+      ],
+      "flag": "This session is preserved in full. FIN-03 applied for transfer three months later; the transfer was not approved."
+    },
+    {
+      "id": "D-02",
+      "kind": "Engineering change",
+      "with": "Deputy Head of Engineering ENG-02",
+      "accent": "finale",
+      "risk": "High",
+      "title": "W-17 barrier material substitution",
+      "summary": "The director gives a verbal order to swap the specified compliant material for foam core and cover it with a cement render skin, while the acceptance file is still submitted under the original specification. The deputy head refuses to sign.",
+      "msgs": [
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "██-██ 15:02",
+          "x": "That wall in W-17. Original spec is too expensive and it'll hold up reopening the corridor. Swap in foam core, put a cement render on the outside."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "15:02",
+          "x": "Keep the original item name on the acceptance sheet. Don't push the material question upstairs again."
+        },
+        {
+          "from": "them",
+          "name": "ENG-02",
+          "t": "15:11",
+          "x": "I don't agree. There's no material testing and no barrier performance certification. Looking like a wall doesn't mean it meets the original fire and isolation requirements."
+        },
+        {
+          "from": "them",
+          "name": "ENG-02",
+          "t": "15:12",
+          "x": "I can't sign off on something that hasn't been accepted."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "15:14",
+          "x": "Your job is to execute the engineering, not to re-decide the budget."
+        },
+        {
+          "from": "them",
+          "name": "ENG-02",
+          "t": "15:18",
+          "x": "I can record that you requested a material change, but I won't sign a compliance conclusion that contradicts the material actually installed. I'm requesting an independent engineering review."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "15:26",
+          "x": "Get security in here first. Check his contacts with outside organisations."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "15:27",
+          "x": "This audio segment contains an interruption of approximately 37 seconds. The material after it contains no instruction to re-verify the actual construction materials."
+        }
+      ],
+      "flag": "ENG-02's engineering authorisation was revoked the next day and his grade was changed to \"D-class personnel — low trust\". No senior approval for that conversion was found in the file."
+    },
+    {
+      "id": "D-03",
+      "kind": "Material transfer",
+      "with": "Unregistered recipient · tagged \"GOC-LIAISON\"",
+      "accent": "warn",
+      "risk": "Critical",
+      "title": "Waypoint storage site",
+      "summary": "The director arranges an item transfer and a payment with an unidentified recipient. The other party states plainly that the authorisation chain is incomplete; the director carries on, citing an \"insufficient budget\".",
+      "msgs": [
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "██-██ 01:38",
+          "x": "The items have gone to the waypoint storage site per the list. Your payment enters the designated account as agreed."
+        },
+        {
+          "from": "them",
+          "name": "Unknown recipient",
+          "t": "01:41",
+          "x": "Our receiving document says only \"non-critical research materials\". The actual provenance and authorisation chain of the items are not complete. Are you certain you have the authority to approve this transfer?"
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "01:43",
+          "x": "This facility is underfunded. The things sitting here earn nothing. Moving them out at least covers part of the gap."
+        },
+        {
+          "from": "them",
+          "name": "Unknown recipient",
+          "t": "01:45",
+          "x": "This isn't a routine inter-organisational exchange. Without Foundation authorisation and a formal handover, we can't register it as a compliant receipt."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "01:52",
+          "x": "Access log entry: Security Chief SEC-02 entering the office."
+        },
+        {
+          "from": "them",
+          "name": "SEC-02",
+          "t": "01:53",
+          "x": "Director, the transfer order has no containment-control signature. Why are unregistered recipients entering a restricted area?"
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "01:54",
+          "x": "You have no authority to look at this work. Close the door."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "01:55",
+          "x": "Audio interrupted. SEC-02's access was disabled at 02:52 that day; the personnel record was changed to \"absence without authorisation\"."
+        }
+      ],
+      "flag": "The recipient's identity is unconfirmed. The available material does not support the claim that the vein body itself was moved out in full; the disputed items are attachments, samples and instruments."
+    },
+    {
+      "id": "D-04",
+      "kind": "Personnel",
+      "with": "Security duty channel",
+      "accent": "finale",
+      "risk": "Critical",
+      "title": "Handling of the night of IS-07",
+      "summary": "An instruction record initiated from the director's office with the subject redacted. It asks that a certain area be \"logged as an accident first\", and that the access cache be compiled.",
+      "msgs": [
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "██-██ 04:12",
+          "x": "The maintenance area. Log it as an accident for now."
+        },
+        {
+          "from": "them",
+          "name": "Duty team",
+          "t": "04:13",
+          "x": "Received. Do we notify internal security? Under procedure IS-07 falls to internal security."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "04:13",
+          "x": "I'll deal with internal security. You get me a copy of that night's door cache."
+        },
+        {
+          "from": "them",
+          "name": "Duty team",
+          "t": "04:14",
+          "x": "The cache is read-only. Pulling it generates an operation log."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "04:15",
+          "x": "Then the log comes too."
+        },
+        {
+          "from": "them",
+          "name": "Duty team",
+          "t": "04:16",
+          "x": "...Understood."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "05:31",
+          "x": "Export operation performed on the maintenance area access controller cache during this period. Exported-by field is blank."
+        }
+      ],
+      "flag": "IS-07's death was initially classified as \"accident in a restricted maintenance area\". Door state records recovered from an independent backup show at least one access state change inside the critical window that the summary does not account for."
+    },
+    {
+      "id": "D-05",
+      "kind": "Supply",
+      "with": "Head of Nutrition and Supply Dr.███",
+      "accent": "warn",
+      "risk": "High",
+      "title": "D-class rations cut again",
+      "summary": "The director orders a further ration cut. The supply head raises the health risk and asks that the opinion be attached to the record; a pause in implementation is refused.",
+      "msgs": [
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "██-██ 08:40",
+          "x": "From this week, D-class rations are cut again. Run the supply table on the version I approved."
+        },
+        {
+          "from": "them",
+          "name": "Dr.███",
+          "t": "08:46",
+          "x": "The current ration already falls short of what the required daily work and medical observation need. Cutting further creates a health risk and may affect facility tasks."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "08:47",
+          "x": "The budget is approved. Run the new table and stop using health assessments to stall."
+        },
+        {
+          "from": "them",
+          "name": "Dr.███",
+          "t": "08:49",
+          "x": "I'll record how it's implemented, but the risk opinion goes into the record with it."
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "08:50",
+          "x": "You can write the opinion. You don't get to suspend the order on your own."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "18:22",
+          "x": "Dr.███ logged as \"absence without authorisation\"."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "Next day 07:10",
+          "x": "Status change: \"suspected contact with the Chaos Insurgency; defected\". No matching off-site access record found."
+        }
+      ],
+      "flag": "The nutrition head's written risk opinion does not appear in any later official version. The file contains no off-site record, no investigation report and no property handover list."
+    },
+    {
+      "id": "D-06",
+      "kind": "External",
+      "with": "O4-██ (number redacted)",
+      "accent": "mono",
+      "risk": "Unknown",
+      "title": "An exchange of two lines",
+      "summary": "An exchange between the director and an O4 commander. Extremely short: no sum, no project name, just \"same route as last time\" and \"don't put it in writing\".",
+      "msgs": [
+        {
+          "from": "them",
+          "name": "O4-██",
+          "t": "██-██ 22:03",
+          "x": "This lot going the same route as last time?"
+        },
+        {
+          "from": "me",
+          "name": "Dr.████",
+          "t": "22:11",
+          "x": "Same route as last time. Don't put it in writing."
+        },
+        {
+          "from": "them",
+          "name": "O4-██",
+          "t": "22:12",
+          "x": "Understood."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "22:12",
+          "x": "Session ended. This segment contains no attachments, no sums, no project numbers."
+        }
+      ],
+      "flag": "This is the only exchange in the archive that reaches O4 level. It carries almost no information — so little that it does not look like something left behind by accident."
+    }
+  ]
+}

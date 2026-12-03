@@ -1,0 +1,541 @@
+{
+  "header": {
+    "code": "AREA-372/IS-12/RELAY",
+    "zh": "Internal Security Agent · Isolated communications archive",
+    "en": "INTERNAL SECURITY AGENT · ISOLATED RELAY",
+    "holder": "IS-12",
+    "note": "This archive is IS-12's own complete session record, including every message sent and received. It does not pass through the site administration server. All sessions are one-way exports; the recipient cannot delete them."
+  },
+  "caution": "The following conversations contain unverified statements. Witnesses may misremember, may withhold, and may be under pressure. No single session is enough on its own to support a conclusion; names, dates and sums must be cross-checked against other evidence.",
+  "threads": [
+    {
+      "id": "R-01",
+      "kind": "Internal management chain",
+      "with": "Facility Director Dr.████",
+      "accent": "warn",
+      "risk": "High",
+      "title": "ENG-02 disciplinary action and the W-17 review",
+      "summary": "The facility director tells internal security to \"get the man out of the way first, the engineering problem can wait\". This session is the first time the agent says plainly that he disagrees; afterwards the terminal is removed from the management-chain broadcast list.",
+      "msgs": [
+        {
+          "from": "them",
+          "name": "Dr.████",
+          "t": "██-██ 09:12",
+          "x": "How are you getting on with ENG-02."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "09:14",
+          "x": "I'm pulling the paperwork. The acceptance sheet he refused to sign doesn't match the material that actually came in."
+        },
+        {
+          "from": "them",
+          "name": "Dr.████",
+          "t": "09:15",
+          "x": "I'll explain the parts that don't match. What you need to confirm is whether he had outside contact."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "09:17",
+          "x": "No verifiable comms records so far. The registration number he gave for an \"external contact device\" is a dead terminal engineering reported for repair last month."
+        },
+        {
+          "from": "them",
+          "name": "Dr.████",
+          "t": "09:18",
+          "x": "Then he's lying. Freeze his access, drop his grade, and keep him off the work orders."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "09:21",
+          "x": "Under current procedure a downgrade needs an independent review opinion. I've got nothing to base that opinion on."
+        },
+        {
+          "from": "them",
+          "name": "Dr.████",
+          "t": "09:22",
+          "x": "Your job is to carry it out, not to judge my decisions."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "09:26",
+          "x": "I can log that you requested the change and note my objection in the record. But I'm not signing the disciplinary form."
+        },
+        {
+          "from": "them",
+          "name": "Dr.████",
+          "t": "09:27",
+          "x": "Understood."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "09:41",
+          "x": "This terminal has been removed from the \"site management chain broadcast\" list. The session log has been sealed locally and was not synchronised to the administration server."
+        }
+      ],
+      "flag": "This session survives intact only because it happened before the removal from the broadcast list. Nothing sent afterwards can be retrieved from the administration side."
+    },
+    {
+      "id": "R-02",
+      "kind": "Witness statement",
+      "with": "Engineering duty technician K-07",
+      "accent": "eng",
+      "risk": "Medium",
+      "title": "Materials drawn the night of the W-17 work",
+      "summary": "The duty technician confirms that what came out that night was foam core board and a little cement render, while the requisition form carried the name of the originally specified compliant barrier material.",
+      "msgs": [
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "██-██ 14:02",
+          "x": "The night of the W-17 job. Do you remember what materials came out?"
+        },
+        {
+          "from": "them",
+          "name": "K-07",
+          "t": "14:05",
+          "x": "Yeah. Eleven crates of foam core, four bags of render cement. We asked about it. Told us to just fill the form in under the old name."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "14:06",
+          "x": "Who told you."
+        },
+        {
+          "from": "them",
+          "name": "K-07",
+          "t": "14:08",
+          "x": "A runner from the director's office. No engineering gear, no signature."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "14:09",
+          "x": "You still have the original requisition?"
+        },
+        {
+          "from": "them",
+          "name": "K-07",
+          "t": "14:11",
+          "x": "The settlement sheet got filed. The requisition one... it's not in the system anymore."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "14:12",
+          "x": "Would you still say all that in a formal interview?"
+        },
+        {
+          "from": "them",
+          "name": "K-07",
+          "t": "14:19",
+          "x": "...Yeah. But if I get moved somewhere one day, check my door records first. Before anything else."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "14:20",
+          "x": "I keep my own copy of your door records. You don't need to remind me."
+        }
+      ],
+      "flag": "K-07 was transferred to the logistics storage area nine days later. The reason field on the transfer order is blank."
+    },
+    {
+      "id": "R-03",
+      "kind": "Person of interest",
+      "with": "Procurement Director PR-11",
+      "accent": "warn",
+      "risk": "High",
+      "title": "The shortfall on PO-372-129",
+      "summary": "Asked about the shortfall in ventilation barrier material, the procurement director volunteers to \"make the paperwork disappear\" and then tries to trade terms in the conversation that follows.",
+      "msgs": [
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "██-██ 16:30",
+          "x": "PO-372-129 settled at 240 units. 190 drawn on site. Where are the other 50."
+        },
+        {
+          "from": "them",
+          "name": "PR-11",
+          "t": "16:41",
+          "x": "Might be in another part of the warehouse. I'll get someone to count it."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "16:43",
+          "x": "I already counted it. I counted it three weeks ago too. Those 50 aren't in the warehouse."
+        },
+        {
+          "from": "them",
+          "name": "PR-11",
+          "t": "16:52",
+          "x": "So what do you want me to say?"
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "16:53",
+          "x": "The truth."
+        },
+        {
+          "from": "them",
+          "name": "PR-11",
+          "t": "17:02",
+          "x": "I could make two problems go away on your side. You delete the phone recording you've got on my supplier, and we're square."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "17:04",
+          "x": "I'm recording this one too."
+        },
+        {
+          "from": "them",
+          "name": "PR-11",
+          "t": "17:05",
+          "x": "...You bastard."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "17:06",
+          "x": "You've got two options now. Write an honest statement, or wait for the independent audit team to come and ask you."
+        }
+      ],
+      "flag": "PR-11 filed no statement of any kind. Three days later his account was put up for closure; the request was not approved."
+    },
+    {
+      "id": "R-04",
+      "kind": "Anonymous source",
+      "with": "Anonymous · callsign \"White Noise\"",
+      "accent": "mono",
+      "risk": "Unknown",
+      "title": "Session with the anonymous contact \"White Noise\"",
+      "summary": "A contact claiming to work in logistics settlement opens the channel unprompted. The agent presses repeatedly for a source and a reference number; the other party will go no further than an O4 designation. The other party breaks the connection.",
+      "msgs": [
+        {
+          "from": "them",
+          "name": "White Noise",
+          "t": "██-██ 23:58",
+          "x": "You're looking into the maintenance funds, aren't you. I've got three payments for you."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "23:58",
+          "x": "Who are you. Nobody's supposed to know about this line."
+        },
+        {
+          "from": "them",
+          "name": "White Noise",
+          "t": "23:59",
+          "x": "Doesn't matter. Start with the \"administrative consultancy\" entries in March. Same agency receiving all of them."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "00:00",
+          "x": "Name of the agency."
+        },
+        {
+          "from": "them",
+          "name": "White Noise",
+          "t": "00:00",
+          "x": "New Era Administrative Services. Contract number ends in 114. Go verify it yourself."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "00:01",
+          "x": "Already did. Three payments, two intermediary accounts. Is that what you want me looking at?"
+        },
+        {
+          "from": "them",
+          "name": "White Noise",
+          "t": "00:01",
+          "x": "No. I want you looking one level up. One of them went into a linked account held by an O4."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "00:02",
+          "x": "There's more than one O4. Give me the number."
+        },
+        {
+          "from": "them",
+          "name": "White Noise",
+          "t": "00:04",
+          "x": "O4-██. That's as far as I go. Any further down and they'll find me."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "00:05",
+          "x": "How did you get hold of this? I need a source description I can put in an evidence bag."
+        },
+        {
+          "from": "them",
+          "name": "White Noise",
+          "t": "00:11",
+          "x": "Because the people who handled it didn't know what they were handling."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "00:11",
+          "x": "I can't use that as a source. Give me something verifiable. A workstation, a terminal number, a handling time, anything."
+        },
+        {
+          "from": "them",
+          "name": "White Noise",
+          "t": "00:12",
+          "x": "One more thing. Your predecessor didn't die in a maintenance-area accident. Go look at the second door state change that night."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "00:12",
+          "x": "Hold on. You said the second—"
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "00:12",
+          "x": "The other party has disconnected. The source address cannot be resolved."
+        }
+      ],
+      "flag": "The other party both opened and closed the session, and the agent never obtained a verifiable source identifier. But that last line is the earliest lead on IS-07 in this archive, earlier than the point at which the agent himself began looking into it."
+    },
+    {
+      "id": "R-05",
+      "kind": "Witness statement",
+      "with": "Medical ward nurse A-03",
+      "accent": "adm",
+      "risk": "Medium",
+      "title": "The night engineer Nakle died",
+      "summary": "In this session the agent checks the triage records from the night Nakle died and makes an explicit commitment on witness protection. The other party agrees to repeat it in a formal interview, on condition that a transfer request is approved.",
+      "msgs": [
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "██-██ 20:10",
+          "x": "You took Nakle that night?"
+        },
+        {
+          "from": "them",
+          "name": "A-03",
+          "t": "20:14",
+          "x": "Yeah. But he was already gone by the time he got here."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "20:15",
+          "x": "The record says mechanical trauma during maintenance work. You signed it."
+        },
+        {
+          "from": "them",
+          "name": "A-03",
+          "t": "20:18",
+          "x": "I didn't write that. What I wrote was crush injury to the chest, restraint marks on the neck."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "20:19",
+          "x": "Do you still have the original triage sheet?"
+        },
+        {
+          "from": "them",
+          "name": "A-03",
+          "t": "20:24",
+          "x": "They had me sign a new one. Said the first one had the wrong number copied onto it and was voided."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "20:25",
+          "x": "Did you read it before you signed?"
+        },
+        {
+          "from": "them",
+          "name": "A-03",
+          "t": "20:31",
+          "x": "Didn't dare. Everyone was being called in to sign things that night."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "20:33",
+          "x": "I need you to say it out loud once. Not just on paper. I need to hear it in a formal interview."
+        },
+        {
+          "from": "them",
+          "name": "A-03",
+          "t": "20:41",
+          "x": "I'll get moved. The last person who told the truth is counting boxes in storage right now."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "20:42",
+          "x": "A transfer is possible. But it has to be a recorded transfer, not \"absent without authorisation\". That part I can guarantee you."
+        },
+        {
+          "from": "them",
+          "name": "A-03",
+          "t": "20:47",
+          "x": "...Then I'll wait for your notice. Don't book me through the admin channel."
+        }
+      ],
+      "flag": "The second triage sheet from that day does not appear in the filing system. The submission timestamp of the first one can still be recovered from a backup directory."
+    },
+    {
+      "id": "R-06",
+      "kind": "Internal management chain",
+      "with": "Security Chief SEC-02",
+      "accent": "finale",
+      "risk": "High",
+      "title": "The last session with Security Chief SEC-02",
+      "summary": "After questioning the anomalous material transfer and before his access is disabled, the security chief messages the agent. The agent's replies never arrive — the other party's credentials were disabled between his two messages. This is the only session in the archive in which the agent never got a word back in.",
+      "msgs": [
+        {
+          "from": "them",
+          "name": "SEC-02",
+          "t": "██-██ 02:47",
+          "x": "IS-12, are you there."
+        },
+        {
+          "from": "them",
+          "name": "SEC-02",
+          "t": "02:47",
+          "x": "The people who came in tonight don't have a containment-control signature. Neither does the transfer order."
+        },
+        {
+          "from": "them",
+          "name": "SEC-02",
+          "t": "02:48",
+          "x": "I asked the director. He told me to shut the door and get out."
+        },
+        {
+          "from": "them",
+          "name": "SEC-02",
+          "t": "02:49",
+          "x": "I probably won't be able to talk in a minute. Someone just came for my card."
+        },
+        {
+          "from": "them",
+          "name": "SEC-02",
+          "t": "02:50",
+          "x": "Some of the crates in that lot have altered numbers. I got a clear look at two: TR-372-11, TR-372-14."
+        },
+        {
+          "from": "them",
+          "name": "SEC-02",
+          "t": "02:50",
+          "x": "Don't work off what I tell you alone. Go through the door cache from that night, not the summary."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "02:50",
+          "x": "Don't go anywhere. Where are you right now, do you still have your card."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "02:51",
+          "x": "SEC-02, answer me. Send the TR numbers again, I'm writing them down."
+        },
+        {
+          "from": "me",
+          "name": "IS-12",
+          "t": "02:51",
+          "x": "I'm on my way to you. Don't open the corridor door."
+        },
+        {
+          "from": "sys",
+          "name": "SYSTEM",
+          "t": "02:52",
+          "x": "Access credentials for user SEC-02 have been disabled. Reason: absence without authorisation."
+        }
+      ],
+      "flag": "SEC-02's account shows no login after the access was disabled. All three messages the agent sent failed to deliver, error code \"recipient credential invalid\". The two numbers in his last message match the anomalous entries under O1-C exactly."
+    }
+  ],
+  "dossier": {
+    "fileNo": "AREA-372/IS-O1/FINAL-SUBMISSION-01",
+    "name": "Corruption evidence folder, submitted to Law's Left Hand",
+    "count": "14 attachments · 7 anomaly groups · 1 main submission report",
+    "seal": "IS12-SEAL-04",
+    "intro": "Everything I could recover is in here. Not so that anyone believes it straight away — so that it can be found, pulled back out, and checked against itself.",
+    "transmission": [
+      {
+        "t": "21:04:11",
+        "x": "Package attachments A–L and O1-A–G",
+        "s": "ok"
+      },
+      {
+        "t": "21:04:19",
+        "x": "Compute SHA-256 checksums",
+        "s": "ok",
+        "n": "14/14"
+      },
+      {
+        "t": "21:04:26",
+        "x": "Seal independent evidence bag IS12-SEAL-04",
+        "s": "ok"
+      },
+      {
+        "t": "21:04:31",
+        "x": "Target node Omega-1 / LAW'S LEFT HAND",
+        "s": "ok",
+        "n": "Addressed"
+      },
+      {
+        "t": "21:04:36",
+        "x": "Initiate transfer",
+        "s": "wait"
+      },
+      {
+        "t": "21:04:41",
+        "x": "WARNING: forced block by unknown signal",
+        "s": "fail"
+      },
+      {
+        "t": "21:04:41",
+        "x": "Link dropped at third-tier proxy node",
+        "s": "fail"
+      },
+      {
+        "t": "21:04:43",
+        "x": "Retry 1/3",
+        "s": "fail"
+      },
+      {
+        "t": "21:04:47",
+        "x": "Retry 2/3",
+        "s": "fail"
+      },
+      {
+        "t": "21:04:52",
+        "x": "Retry 3/3",
+        "s": "ok"
+      },
+      {
+        "t": "21:04:53",
+        "x": "SENT — LAW'S LEFT HAND",
+        "s": "final"
+      }
+    ],
+    "finalNote": "The last line of the transfer log was written by the receiving end's receipt, not generated on this machine. Which means it did arrive."
+  }
+}
