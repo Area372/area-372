@@ -795,7 +795,7 @@
     /* 世界观选项。locked 项需要 director grant 才可见。 */
     const ITEMS = [
       { id: 'normal', name: TT('普通版本','Standard Version'), tag: 'STANDARD' },
-      { id: '5k', name: '5K', tag: 'ALT-CANON', is5k: true, beta: TT('内测 · 未完待续','BETA · TO BE CONTINUED') },
+      { id: '5k', name: '5K', tag: 'ALT-CANON', is5k: true, soon: TT('敬请期待','Coming soon') },
       { id: 'script', name: TT('剧本','Scripts'), tag: 'SCREENPLAY', locked: true }
     ];
 
@@ -842,14 +842,7 @@
           location.href = 'script.html';   /* 独立页面，直接进入；权限由该页自行校验 */
           return;
         }
-        if (id === '5k') {
-          close();
-          if (document.body.dataset.intro5k === '1') return;   /* 防止重复触发 */
-          document.body.dataset.intro5k = '1';
-          try { localStorage.setItem('area372.dom', '5k'); } catch (e) {}
-          run5KEntry().finally(() => { document.body.dataset.intro5k = ''; });
-          return;
-        }
+        if (id === '5k') { return; }   /* 敬请期待：不进入 */
         close();
       });
     });
