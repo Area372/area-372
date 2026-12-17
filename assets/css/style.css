@@ -2201,3 +2201,352 @@ body[data-faction="unreg"] .phead h1 {
   letter-spacing: .3em; font-weight: 300; color: var(--dim); text-shadow: none;
 }
 body[data-faction="unreg"] .nav-item .e { opacity: .35; }
+
+/* ============================================================
+   竖屏优化（手机 / 平板竖握）
+   - 顶栏：标题与图标不再互相挤压
+   - 首页英雄区：品牌行、标题、状态行分层，避免重叠
+   ============================================================ */
+
+/* ---------- 平板竖屏 / 窄屏顶栏：防止标题与按钮重叠 ---------- */
+@media (max-width: 900px) {
+  .top { gap: 10px; padding: 0 12px; }
+  .nav-toggle { width: 34px; height: 34px; flex: 0 0 34px; }
+  .top-id { flex: 1 1 auto; min-width: 0; gap: 8px; overflow: hidden; }
+  .top-id .cr { flex: 0 0 auto; font-size: 9px; }
+  .top-id .tt {
+    flex: 0 1 auto; min-width: 0; font-size: 11.5px; letter-spacing: .06em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .top-id .te { display: none; }
+  .top-spacer { display: none; }
+  .top-tools { gap: 4px; flex: 0 0 auto; margin-left: auto; }
+  .top-tool { width: 30px; height: 30px; font-size: 11px; flex: 0 0 30px; }
+  .top-search { flex: 0 0 auto; padding: 6px 8px; }
+  .top-user { flex: 0 0 auto; white-space: nowrap; padding-left: 10px; gap: 5px; font-size: 10px; }
+  .top-user .u { display: none; }
+  .top-user .c { white-space: nowrap; }
+}
+
+@media (max-width: 560px) {
+  :root { --top-h: 50px; }
+
+  /* 顶栏 */
+  .top { gap: 8px; padding: 0 10px; }
+  .nav-toggle { width: 32px; height: 32px; flex: 0 0 32px; }
+  .top-id { flex: 1 1 auto; overflow: hidden; min-width: 0; gap: 7px; }
+  .top-id .cr { display: none; }          /* 竖屏不显示页面编号，免得把标题挤成省略号 */
+  .top-user { white-space: nowrap; flex: 0 0 auto; padding-left: 8px; gap: 4px; font-size: 10px; }
+  .top-user .c { white-space: nowrap; }
+  .top-id .tt {
+    flex: 1 1 auto; min-width: 0; font-size: 10.5px; letter-spacing: .04em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .top-id .te { display: none; }
+  .top-spacer { display: none; }
+  .top-tools { gap: 2px; flex: 0 0 auto; }
+  .top-tool { width: 26px; height: 26px; font-size: 10px; border-radius: 4px; }
+  .top-search { padding: 5px 7px; flex: 0 0 auto; }
+  .top-search svg { width: 11px; height: 11px; }
+  .top-user .u { display: none; }
+  .top-user { font-size: 9.5px; padding-left: 6px; gap: 3px; }
+  .ai-entry { padding: 5px 7px; font-size: 9px; letter-spacing: .04em; }
+
+  /* 首页英雄区 */
+  .hero { min-height: 208px; margin-bottom: 26px; }
+  .hero-ov {
+    min-height: 208px; padding: 20px 16px 18px;
+    justify-content: flex-end;
+  }
+  .hero-ov .hk {
+    font-size: 8.5px; letter-spacing: .14em; margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  .hero-ov h1 {
+    font-size: 19px; letter-spacing: .04em; line-height: 1.35;
+    word-break: break-word;
+  }
+  .hero-ov .hc {
+    font-size: 11.5px; margin-top: 7px; line-height: 1.7;
+    letter-spacing: 0; color: var(--dim);
+  }
+  .hero-ov .hs {
+    margin-top: 13px; gap: 8px 18px; font-size: 9px; line-height: 1.7;
+    flex-wrap: wrap;
+  }
+
+  /* 状态条：两列改为一列自适应 */
+  .strip { grid-template-columns: repeat(2, 1fr); margin-bottom: 26px; }
+  .strip > div { padding: 13px 14px; }
+  .strip .sv { font-size: 17px; }
+
+  /* 正文留白收紧 */
+  .wrap { padding: 22px 14px 72px; }
+  .phead h1 { font-size: 22px; line-height: 1.3; }
+  .h1-cn { font-size: 11px; }
+
+  /* 侧栏在竖屏占满可用宽度，避免压住内容 */
+  .side { width: min(84vw, 300px); flex-basis: min(84vw, 300px); }
+}
+
+@media (max-width: 430px) {
+  .top-search { display: none; }   /* 窄屏收起搜索入口，侧栏里有「档案检索」 */
+  .top { gap: 6px; }
+}
+
+@media (max-width: 400px) {
+  .hero-ov h1 { font-size: 17px; }
+  .hero-ov .hs { font-size: 8.5px; gap: 6px 14px; }
+  .top-tool { width: 28px; height: 28px; }
+  .ai-entry { padding: 5px 7px; font-size: 9.5px; }
+}
+
+/* ---------- 短屏（横屏手机 / 平板横握）：加载界面不再被裁切 ---------- */
+@media (max-height: 620px) {
+  .load-scene {
+    /* 放得下就居中，放不下就从头排并可滚动（safe 关键字避免顶部被裁） */
+    justify-content: safe center;
+    overflow-y: auto;
+    padding: 16px 20px 24px;
+  }
+  .load-ring { width: 88px; height: 88px; margin-bottom: 16px; }
+  .load-ring i:nth-child(2) { inset: 10px; }
+  .load-ring i:nth-child(3) { inset: 20px; }
+  .load-ring b { inset: 28px; font-size: 10px; }
+  .load-title { font-size: 17px; letter-spacing: .16em; }
+  .load-sub { margin-top: 7px; font-size: 9.5px; letter-spacing: .2em; }
+  .load-log {
+    margin-top: 14px; min-height: 0; font-size: 10px; line-height: 1.8;
+    width: min(520px, 92vw);
+  }
+  .load-bar { margin-top: 12px; }
+  .load-badge { margin-top: 12px; padding: 6px 12px; font-size: 9px; }
+}
+
+@media (max-height: 460px) {
+  .load-ring { width: 64px; height: 64px; margin-bottom: 10px; }
+  .load-ring b { inset: 20px; font-size: 9px; }
+  .load-title { font-size: 15px; }
+  .load-log { font-size: 9.5px; line-height: 1.7; margin-top: 10px; }
+  .load-bar, .load-badge { margin-top: 8px; }
+}
+
+/* ---------- 短屏：初始启动画面（.boot）不被裁切 ---------- */
+@media (max-height: 620px) {
+  .boot {
+    justify-content: safe center;
+    overflow-y: auto;
+    padding: 14px 18px 18px;
+  }
+  .boot-mark { width: 56px; height: 56px; margin: 0 auto 12px; }
+  .boot-h1 { font-size: 22px; letter-spacing: .1em; }
+  .boot-sub { margin-top: 8px; font-size: 10px; letter-spacing: .22em; }
+  .boot-bar { margin-top: 16px; }
+  .boot-pct { margin-top: 8px; font-size: 10px; }
+  .boot-log { margin-top: 14px; font-size: 10px; line-height: 1.75; min-height: 0; }
+}
+
+@media (max-height: 440px) {
+  .boot-mark { width: 42px; height: 42px; margin-bottom: 8px; }
+  .boot-h1 { font-size: 18px; }
+  .boot-sub { font-size: 9px; }
+  .boot-bar { margin-top: 10px; }
+  .boot-log { margin-top: 10px; font-size: 9.5px; line-height: 1.65; }
+}
+
+/* ---------- 短屏 / 横屏：登录前「页面加载中」加载器 ---------- */
+@media (max-height: 620px) {
+  body { overflow-x: hidden; }
+  .ldr {
+    width: 100%;
+    max-width: 760px;
+    box-sizing: border-box;
+    padding: 0 10px;
+    margin: 0 auto;
+    transform: none;
+    gap: 16px 20px;
+  }
+  .ldr-copy { min-width: 0; }
+  .ldr-track { width: 100%; max-width: 100%; }
+  .ldr-mark { flex: 0 0 76px; width: 76px; height: 76px; }
+  .ldr-divider { min-height: 76px; }
+  .ldr-title { font-size: 20px; letter-spacing: .1em; }
+  .ldr-code { font-size: 9px; }
+  .ldr-head { margin-bottom: 9px; }
+  .ldr-track { height: 24px; padding: 2px; border-width: 1px; }
+  .ldr-foot { margin-top: 6px; font-size: 9px; }
+}
+
+@media (max-height: 470px) and (max-width: 700px) {
+  .ldr { flex-wrap: wrap; justify-content: center; gap: 10px 16px; width: min(660px, 96vw); }
+  .ldr-mark { flex-basis: 52px; width: 52px; height: 52px; }
+  .ldr-divider { display: none; }
+  .ldr-copy { flex: 1 1 100%; }
+  .ldr-title { font-size: 17px; }
+  .ldr-track { height: 20px; }
+}
+
+/* ---------- 平板竖屏（约 768px 宽）：登录加载器铺满可用宽度 ---------- */
+@media (max-width: 900px) {
+  .ldr {
+    width: 100%;
+    max-width: 700px;
+    box-sizing: border-box;
+    padding: 0 14px;
+    margin: 0 auto;
+    transform: none;
+    gap: 14px 18px;
+  }
+  .ldr-mark { flex: 0 0 92px; width: 92px; height: 92px; }
+  .ldr-divider { min-height: 92px; }
+  .ldr-title { font-size: 22px; letter-spacing: .1em; }
+  .ldr-track { height: 28px; }
+  .ldr-copy { min-width: 0; }
+  .ldr-track { max-width: 100%; }
+}
+
+/* ---------- 剧本阅读区 ---------- */
+.sc-reader { display: none; }
+.sc-reader.on { display: block; }
+.sd-bar {
+  display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  padding: 0 0 16px; margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.sd-back {
+  background: none; border: 1px solid var(--line-soft, #26262b); color: var(--fg-soft);
+  font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .12em;
+  padding: 6px 12px; cursor: pointer;
+}
+.sd-back:hover { border-color: var(--eng); color: var(--eng); }
+.sd-t { font-family: var(--f-display); font-size: 17px; letter-spacing: .1em; }
+.sd-sub { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: .18em; color: var(--dim-2); }
+.sd-body { max-width: 720px; }
+.sd-sec { margin-bottom: 30px; }
+.sd-h {
+  font-size: 12.5px; letter-spacing: .1em; color: var(--eng);
+  margin-bottom: 10px; font-weight: 700;
+}
+.sd-p {
+  font-size: 13.5px; line-height: 2.05; color: #b9b9b4;
+  margin: 0 0 10px; text-align: justify;
+}
+.sd-p b { color: var(--fg); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .sd-p { font-size: 13px; line-height: 2; }
+  .sd-t { font-size: 15px; }
+}
+
+/* 剧本问答形式 */
+.sd-qa { margin: 0 0 26px; padding-left: 0; }
+.sd-q {
+  display: flex; align-items: baseline; gap: 10px;
+  font-size: 13.5px; color: var(--fg); line-height: 1.75; margin-bottom: 8px;
+}
+.sd-no {
+  font-family: var(--f-code); font-size: 10px; letter-spacing: .1em;
+  color: var(--eng); flex: 0 0 auto;
+}
+.sd-a {
+  font-size: 13px; line-height: 2.05; color: #b0b0ab;
+  padding-left: 24px; text-align: justify;
+}
+@media (max-width: 900px) {
+  .sd-q { font-size: 13px; }
+  .sd-a { font-size: 12.5px; line-height: 2; padding-left: 20px; }
+}
+
+/* 剧本分支 */
+.sd-br { display: flex; gap: 14px; margin: 0 0 22px; }
+.sd-code {
+  flex: 0 0 46px; font-family: var(--f-code); font-size: 11px; letter-spacing: .08em;
+  color: var(--eng); border: 1px solid #2b2b31; padding: 3px 0; text-align: center;
+  align-self: flex-start;
+}
+.sd-brb { flex: 1; min-width: 0; }
+.sd-brt { font-size: 13px; color: var(--fg); margin-bottom: 7px; letter-spacing: .04em; }
+.sd-br-end { color: #8f9a86; border-left: 2px solid #3f4a3a; padding-left: 10px; margin-top: 8px; }
+
+/* 剧本分镜行 */
+.sd-dir { font-size: 12px; line-height: 1.95; color: #7e8288; margin: 0 0 8px; }
+.sd-line {
+  font-size: 13px; line-height: 1.95; color: #ddd9d0; margin: 0 0 8px;
+  padding-left: 12px; border-left: 2px solid #33333a;
+}
+
+/* ---------- 5K 开场：红屏闪烁 ---------- */
+.redflash {
+  position: fixed; inset: 0; z-index: 9800; pointer-events: none;
+  background: #000; opacity: 0;
+  animation: redFlash .46s steps(1, end) forwards;
+}
+.redflash .rf-r {
+  position: absolute; inset: 0; display: block;
+  background: radial-gradient(circle at 50% 46%, #ff3a2a 0%, #e00b00 46%, #8a0000 100%);
+}
+.redflash .rf-w {
+  position: absolute; inset: 0; display: block;
+  background: radial-gradient(circle at 50% 46%, rgba(255,255,255,.9), rgba(255,90,70,.35) 42%, transparent 72%);
+  mix-blend-mode: screen; opacity: .85;
+}
+.redflash .rf-s {
+  position: absolute; inset: 0; display: block;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, rgba(0,0,0,0) 2px 4px);
+  opacity: .45;
+}
+/* 硬切：4 次全屏闪红，中间留极短的暗场 */
+@keyframes redFlash {
+  0%   { opacity: 0 }
+  4%   { opacity: 1 }
+  14%  { opacity: .05 }
+  20%  { opacity: 1 }
+  36%  { opacity: .06 }
+  42%  { opacity: 1 }
+  66%  { opacity: .9 }
+  72%  { opacity: 1 }
+  90%  { opacity: .2 }
+  100% { opacity: 1 }
+}
+  5%   { opacity: 1 }
+  15%  { opacity: .04 }
+  21%  { opacity: 1 }
+  37%  { opacity: .05 }
+  43%  { opacity: 1 }
+  63%  { opacity: .9 }
+  69%  { opacity: 1 }
+  86%  { opacity: .15 }
+  92%  { opacity: 1 }
+  100% { opacity: 0 }
+}
+.redflash.out { opacity: 0; transition: opacity .3s ease; }
+
+body.rf-shake { animation: rfShake .09s linear 6; }
+@keyframes rfShake {
+  0% { transform: translate(0, 0) }
+  25% { transform: translate(-2px, 1px) }
+  50% { transform: translate(2px, -1px) }
+  75% { transform: translate(-1px, -1px) }
+  100% { transform: translate(0, 0) }
+}
+
+/* ---------- 5K 开场：影片层 ---------- */
+.intro-video {
+  position: fixed; inset: 0; z-index: 9900; background: #000;
+  display: flex; align-items: center; justify-content: center;
+}
+.intro-video.out { opacity: 0; transition: opacity .34s ease; }
+.intro-v {
+  width: 100%; height: 100%; max-width: 100vw; max-height: 100vh;
+  object-fit: contain; background: #000; display: block;
+}
+.intro-skip {
+  position: absolute; right: max(10px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.22);
+  color: rgba(255,255,255,.7); font-family: var(--f-mono, monospace);
+  font-size: 10px; letter-spacing: .1em; padding: 4px 9px;
+  border-radius: 3px; cursor: pointer; opacity: .62;
+}
+.intro-skip:hover, .intro-skip:active { opacity: 1; border-color: #ff3b2f; color: #fff; }
+}

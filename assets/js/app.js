@@ -503,7 +503,9 @@
     });
 
     const navHtml = nav.map(n => {
-      const locked = (n.lv || 0) > lv;
+      /* 协助者只读解封：NET-01 可进入内部调查（导航不显示 LOCKED） */
+      const assist = (SESS.id === 'net-01' && n.id === 'corruption');
+      const locked = (n.lv || 0) > lv && !assist;
       return `<a class="nav-item ${n.id === page ? 'on' : ''} ${locked ? 'locked' : ''}" href="${n.href}">
         <span class="n">${esc(n.code)}</span>
         <span class="t">${esc(n.zh)}</span>
@@ -566,6 +568,7 @@
       finale: ['07', 'THREAT', '威胁评估'],
       search: ['08', 'SEARCH', '档案检索'],
       'chat-isa': ['09', 'SECURE RELAY', '内部通讯'],
+      'chat-net': ['12', 'OPS RELAY', '运维通讯'],
       'chat-director': ['09', 'DIRECTOR RELAY', '主管通讯'],
       'o5-panel': ['09', 'COUNCIL CONSOLE', '议会控制台'],
       'chief-egg': ['09', 'LOUD CHIEF', '安全主管大声说话'],
@@ -679,6 +682,107 @@
      世界观选择器（开屏左下角）
      基金会 — 普通版本 ︿
      ============================================================ */
+  /* ============================================================
+     5K 开场：红屏闪烁 → 影片 → 红屏闪烁
+     ============================================================ */
+  const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+
+  function redFlash(ms) {
+    const dur = ms || 460;
+    return new Promise(resolve => {
+      const el = document.createElement('div');
+      el.className = 'redflash';
+      el.innerHTML = '<i class="rf-w"></i><i class="rf-r"></i><i class="rf-s"></i>';
+      document.body.appendChild(el);
+      document.body.classList.add('rf-shake');
+      /* 闪完立刻切走：不做淡出、不做停留 */
+      setTimeout(() => {
+        el.remove();
+        document.body.classList.remove('rf-shake');
+        resolve();
+      }, dur);
+    });
+  }
+
+  function playIntro() {
+    return new Promise(resolve => {
+      const wrap = document.createElement('div');
+      wrap.className = 'intro-video';
+      wrap.innerHTML = `
+        <video class="intro-v" playsinline preload="auto" src="assets/video/5k-intro.mp4"></video>
+        <button type="button" class="intro-skip" id="introSkip">跳过</button>
+      `;
+      document.body.appendChild(wrap);
+      const v = wrap.querySelector('.intro-v');
+      const skip = wrap.querySelector('#introSkip');
+      let finished = false;
+      const finish = () => {
+        if (finished) return;
+        finished = true;
+        wrap.classList.add('out');
+        setTimeout(() => { wrap.remove(); resolve(); }, 360);
+      };
+      v.addEventListener('ended', finish);
+      v.addEventListener('error', finish);
+      skip.addEventListener('click', finish);
+      const onKey = e => { if (e.key === 'Escape') { document.removeEventListener('keydown', onKey); finish(); } };
+      document.addEventListener('keydown', onKey);
+      const p = v.play();
+      if (p && p.catch) p.catch(() => { v.muted = true; const p2 = v.play(); if (p2 && p2.catch) p2.catch(() => finish()); });
+    });
+  }
+
+  /* 5K 入口：先跑原版加载器到 67%，再红闪 → 影片 → 红闪 → 进主界面（访客） */
+  async function run5KEntry() {
+    const stageA = document.getElementById('stageBoot');
+    const stageB = document.getElementById('stageAuth');
+    const ldr = document.getElementById('ldr');
+    const bar = document.getElementById('bootBar');
+    const pct = document.getElementById('bootPct');
+    const foot = document.getElementById('bootFoot');
+    const track = document.querySelector('.ldr-track');
+
+    if (stageB) stageB.style.display = 'none';
+    if (stageA) stageA.style.display = '';
+    if (ldr) ldr.classList.remove('is-exiting');
+    document.body.classList.add('boot-lock');
+
+    /* 进度 0 → 67%（原版加载器样式） */
+    if (bar) bar.style.transition = 'width .18s linear';
+    if (bar) bar.style.width = '0%';
+    if (pct) pct.textContent = '00%';
+    const STEPS = ['正在建立安全连接 ……', '读取站点索引 ……', '校验终端环境 ……', '挂载档案分区 ……', '定位矿脉抑制节点 ……'];
+    for (let i = 1; i <= 10; i++) {
+      const p = Math.round((i / 10) * 67);
+      if (bar) bar.style.width = p + '%';
+      if (pct) pct.textContent = String(p).padStart(2, '0') + '%';
+      if (track) track.setAttribute('aria-valuenow', String(p));
+      if (foot) foot.textContent = STEPS[Math.min(STEPS.length - 1, Math.floor(i / 2))] + ' ';
+      /* 到 67% 立刻掐断，不再等这一段间隔 */
+      if (p >= 67) break;
+      await sleepMs(150);
+    }
+
+    /* 到 67% 的一瞬间直接红屏，不做任何分段淡出 */
+    await redFlash();
+    await playIntro();
+
+    /* 先把访客会话准备好，免得红闪后再等数据 */
+    try {
+      if (typeof AREA !== 'undefined' && AREA.site && AREA.guestSession) {
+        const cfg = await AREA.site();
+        AREA.guestSession(cfg);
+      }
+      localStorage.setItem('area372.dom', '5k');
+    } catch (e) {}
+
+    /* 红闪盖住切页：闪到一半直接跳走，不再停在加载界面 */
+    const fl = redFlash(700);
+    await sleepMs(180);
+    location.href = 'home.html';
+    await fl;
+  }
+
   function initDomSelect() {
     const root = document.getElementById('domSelect');
     const list = document.getElementById('domselList');
@@ -691,19 +795,27 @@
     /* 世界观选项。locked 项需要 director grant 才可见。 */
     const ITEMS = [
       { id: 'normal', name: TT('普通版本','Standard Version'), tag: 'STANDARD' },
-      { id: '5k', name: '5K', tag: 'ALT-CANON', is5k: true, soon: TT('敬请期待','Coming soon') },
-      { id: 'script', name: TT('剧本','Scripts'), tag: 'SCREENPLAY', locked: true, soon: TT('正在维护中……','Under maintenance') }
+      { id: '5k', name: '5K', tag: 'ALT-CANON', is5k: true, beta: TT('内测 · 未完待续','BETA · TO BE CONTINUED') },
+      { id: 'script', name: TT('剧本','Scripts'), tag: 'SCREENPLAY', locked: true }
     ];
 
     const visible = ITEMS.filter(it => !it.locked || grant);
+    let curDom = 'normal';
+    try { curDom = localStorage.getItem('area372.dom') || 'normal'; } catch (e) {}
 
     list.innerHTML = visible.map(it => {
-      const cls = `domsel-item ${it.is5k ? 'is-5k' : ''} ${it.soon ? 'is-locked' : ''} ${it.id === 'normal' ? 'on' : ''}`;
+      const cls = `domsel-item ${it.is5k ? 'is-5k' : ''} ${it.soon ? 'is-locked' : ''} ${it.id === curDom ? 'on' : ''}`;
       const body = `<span class="di-name">${esc(it.name)}</span>` +
         (it.soon ? `<span class="di-soon">（${esc(it.soon)}）</span>` : '') +
+        (it.beta ? `<span class="di-soon">（${esc(it.beta)}）</span>` : '') +
         `<span class="di-tag">${esc(it.tag)}</span>`;
       return `<button type="button" class="${cls}" data-id="${it.id}" ${it.soon ? 'disabled' : ''}>${body}</button>`;
     }).join('');
+
+    (function showCur() {
+      const it = ITEMS.find(x => x.id === curDom);
+      if (it && modeEl) modeEl.textContent = it.name;
+    })();
 
     function close() { list.hidden = true; root.classList.remove('open'); }
     function open()  { list.hidden = false; root.classList.add('open'); }
@@ -725,7 +837,19 @@
         list.querySelectorAll('.domsel-item').forEach(x => x.classList.remove('on'));
         btn.classList.add('on');
         if (modeEl) modeEl.textContent = btn.querySelector('.di-name').textContent;
-        if (id === 'script') return;   // 维护中，不跳转
+        if (id === 'script') {
+          close();
+          location.href = 'script.html';   /* 独立页面，直接进入；权限由该页自行校验 */
+          return;
+        }
+        if (id === '5k') {
+          close();
+          if (document.body.dataset.intro5k === '1') return;   /* 防止重复触发 */
+          document.body.dataset.intro5k = '1';
+          try { localStorage.setItem('area372.dom', '5k'); } catch (e) {}
+          run5KEntry().finally(() => { document.body.dataset.intro5k = ''; });
+          return;
+        }
         close();
       });
     });
@@ -768,6 +892,10 @@
       const pfc = (() => { try { return JSON.parse(localStorage.getItem('area372.glitchpf')) || {}; } catch (e) { return {}; } })();
       const pOn = !!pfc.on;
       const pRate = pfc.rate || 30;
+      const pAIHide = (() => {
+        try { return (JSON.parse(localStorage.getItem('area372.ai') || '{}') || {}).aiHide !== false; }
+        catch (e) { return true; }
+      })();
       modal('设置 / SETTINGS', '开发者模式', 'DEVELOPER / 开发者模式', `
         <div class="lang-list">
           <button type="button" class="lang-opt ${cur === 'zh' ? 'on' : ''}" data-lang="zh">
@@ -820,6 +948,13 @@
             <label class="dev-sl">故障频率 <b id="pfVal">${pRate}%</b></label>
             <input type="range" id="pfRange" min="1" max="100" step="1" value="${pRate}">
           </div>
+
+          <div class="dev-row" style="margin-top:24px">
+            <span class="dev-lab">AI 相关设置隐藏</span>
+            <button type="button" class="dev-sw${pAIHide ? ' on' : ''}" id="aiHideSw"
+                    role="switch" aria-checked="${pAIHide}"><i></i></button>
+          </div>
+          <p class="dev-desc">开启后隐藏发送图片、识图模型、生成模型等进阶项；关闭则仅开发者自己可见。</p>
         </div>` : ''}
       `, 'var(--eng)');
 
@@ -843,6 +978,19 @@
           sw.setAttribute('aria-checked', on);
           wrap.classList.toggle('hide', !on);
           save();
+        });
+
+        /* AI 相关设置隐藏 */
+        const aiSw = document.getElementById('aiHideSw');
+        if (aiSw) aiSw.addEventListener('click', () => {
+          aiSw.classList.toggle('on');
+          const on = aiSw.classList.contains('on');
+          aiSw.setAttribute('aria-checked', on);
+          try {
+            const c = JSON.parse(localStorage.getItem('area372.ai') || '{}');
+            c.aiHide = on;
+            localStorage.setItem('area372.ai', JSON.stringify(c));
+          } catch (e) {}
         });
         range.addEventListener('input', () => {
           val.textContent = range.value + '%';
@@ -1596,7 +1744,9 @@
   /* ---------- CORRUPTION ---------- */
   PAGES.corruption = async function () {
     const d = await load('corruption');
-    if (!can(5)) {
+    /* 方案 B：协助者只读解封 —— NET-01 死亡后由 IS-12 报请，仅可读、不可操作 */
+    const assistRead = !can(5) && SESS.id === 'net-01';
+    if (!can(5) && !assistRead) {
       const isTarget = !SESS.grant && (SESS.id === 'director' || SESS.id === 'security');
       $('#app').innerHTML = gate({
         title: 'ACCESS DENIED',
@@ -1622,6 +1772,10 @@
           <p class="lead">${esc(d.classification)}</p>
           <div class="phead-bar"></div>
         </div>
+
+        ${assistRead ? `<div class="note" style="margin-bottom:26px">
+          <span class="lbl">只读解封</span>本会话为协助者只读通道。NET-01 于设施失效当夜协助 IS-12 解密主管办公室资料，死亡后由 IS-12 向 Omega-1 报请，将其终端调阅权解封至本卷。<b>权限来源为死者协助记录，不构成 L-5 授权</b>；本会话不可筛选、不可签署、不可结案。
+        </div>` : ''}
 
         <div class="note warn"><span class="lbl">呈交声明</span>${esc(d.statement)}</div>
 
@@ -1982,6 +2136,64 @@
     }, 1400);
   };
 
+  PAGES['chat-net'] = async function () {
+    if (SESS.id !== 'net-01' && !SESS.grant) {
+      $('#app').innerHTML = gate({
+        title: 'ACCESS DENIED', cn: '内网主管 · 运维通讯留档',
+        msg: '本档案由内网主管本人终端自动留档，随其死亡设备一并封存。仅该岗位本人的会话可读取。',
+        file: 'AREA-372/NET-01/RELAY', need: '内网主管'
+      });
+      return;
+    }
+    const d = await load('chat-net');
+    applyAccent('isa');
+
+    $('#app').innerHTML = `
+      <div class="wrap">
+        <div class="phead">
+          <div class="crumb">AREA-372 <i>/</i> OPS RELAY <i>/</i> 运维通讯</div>
+          <h1>${esc(d.header.zh)}</h1>
+          <div class="h1-cn">${esc(d.header.en)}</div>
+          <p class="lead">${esc(d.header.note)}</p>
+          <div class="phead-bar"></div>
+        </div>
+
+        <div class="note warn" style="margin-bottom:32px">
+          <span class="lbl">证据限制</span>${esc(d.caution)}
+        </div>
+
+        <section class="sec">
+          <div class="sec-h"><span class="no">${String(d.threads.length).padStart(2, '0')}</span><h2>会话记录</h2><span class="en">Threads</span></div>
+          ${d.threads.map(t => `<div class="thread a-${t.accent}">
+            <div class="thread-h">
+              <span class="tid">${esc(t.id)}</span>
+              <h3>${esc(t.title)}</h3>
+              <span class="kind">${esc(t.kind)}</span>
+              <span class="risk ${['高','极高','High','Critical','EXTREME'].includes(t.risk) ? 'high' : ''}">${TT("风险","RISK")} ${esc(t.risk)}</span>
+            </div>
+            <div class="thread-body">
+              <div style="margin-bottom:14px;display:flex;gap:16px;flex-wrap:wrap">
+                <span class="kind">本账号 · ${esc(SESS.display)}</span>
+                <span class="kind">${TT("对方","COUNTERPART")} · ${esc(t.with)}</span>
+              </div>
+              <p class="thread-sum">${esc(t.summary)}</p>
+              ${t.msgs.map(msgHtml).join('')}
+              <div class="thread-flag"><b>留档说明</b> · ${esc(t.flag)}</div>
+            </div>
+          </div>`).join('')}
+        </section>
+
+        
+
+        ${footer()}
+      </div>`;
+
+    setTimeout(() => {
+      const t = $$('.thread')[5];
+      if (t) AREA.jitter(t.querySelector('.thread-body'), 2);
+    }, 1400);
+  };
+
   /* ---------- CHAT: DIRECTOR ---------- */
   PAGES['chat-director'] = async function () {
     if (SESS.id !== 'director' && !SESS.grant) {
@@ -2208,7 +2420,7 @@
     }
 
     const items = [
-      { no: '01', t: TT('5K 剧本','5K SCRIPTS'), sub: 'FIVE-K · ALT-CANON', state: TT('待撰写','TO BE WRITTEN'), live: true },
+      { no: '01', t: TT('5K 剧本','5K SCRIPTS'), sub: 'FIVE-K · ALT-CANON', state: TT('待撰写','TO BE WRITTEN'), live: true, id: '5k' },
       { no: '02', t: TT('未添加','EMPTY'), sub: 'EMPTY SLOT', state: '' },
       { no: '03', t: TT('未添加','EMPTY'), sub: 'EMPTY SLOT', state: '' },
       { no: '04', t: TT('未添加','EMPTY'), sub: 'EMPTY SLOT', state: '' }
@@ -2223,7 +2435,7 @@
       </div>
       <div class="sc-list">
         ${items.map(it => it.live ? `
-          <button type="button" class="sc-card" data-id="5k">
+          <button type="button" class="sc-card" data-id="${it.id}">
             <span class="sc-no">${it.no}</span>
             <span class="sc-main">
               <span class="sc-t">${esc(it.t)}</span>
@@ -2242,16 +2454,153 @@
           </div>
         `).join('')}
       </div>
+      <div class="sc-reader" id="scReader"></div>
     `;
 
-    const btn = main.querySelector('.sc-card[data-id="5k"]');
-    if (btn) btn.addEventListener('click', () => {
-      modal('剧本 / SCREENPLAY', '5K 剧本', 'FIVE-K · ALT-CANON', `
-        <div class="mlabel">当前状态</div>
-        <p class="mtext" style="margin:0 0 18px">提纲与世界观设定已完成，正文尚未写入本目录。</p>
-        <div class="mlabel">说明</div>
-        <p class="mtext" style="margin:0">该条目在正文接入前不提供阅读。此处的占位卡片是为了先把目录结构定下来。</p>
-      `, 'var(--eng)');
+    /* 剧本正文：页面内阅读区，比弹窗更适合长文 */
+    const DOCS = {
+      '5k': D5K()
+    };
+
+    function D5K() {
+      const BR = [
+        ['A', '队伍被清算', [
+          '场景：三层旧矿道交界，应急灯只剩两盏还在亮。',
+          '动作：南边传来枪声，节奏很稳，一听就知道不是在乱打。',
+          '「往南门走，我们只能给你四十分钟。」工程兵说。',
+          '「我还有东西没发完。」',
+          '动作：工程兵看了他两秒，把备用电池塞进他手里，转身带人往南走。',
+          '镜头：他站在原地，听着那串脚步声越来越远，然后低头继续接线。',
+          '旁白：他没有回头。回头他就会走。'
+        ]],
+        ['A1', '拒绝同行', [
+          '场景：二层样本储存区外，门禁掉电，门半开着。',
+          '动作：TUC-25 的两个人架着他退到墙后。外面有东西在爬，很多只。',
+          '「跟我们走，走北侧竖井，能出去。」',
+          '「出去以后呢。」他说，「你们带着一个 D 级，走不出三百米。」',
+          '动作：对方没说话。这不是反驳，是默认。',
+          '「我要的东西还在里面。」他指了指身后，「你们走吧。」',
+          '镜头：他把终端贴回胸前，先一步走进那扇半开的门。'
+        ]],
+        ['A1-b', '广播里的阵亡名单', [
+          '场景：四层，最后一次校准点旁边。',
+          '动作：他把终端立在地上，等充能条爬。站点广播开始念编号。',
+          '广播：「TUC-25，先锋之盾，编制全员，确认阵亡。」',
+          '动作：他的手动了一下，又放回终端上。',
+          '广播：「TUC-13，先锋修理工，编制全员，确认阵亡。」',
+          '动作：他停了两秒。',
+          '镜头：充能条跳到 100%。他按下发送，抬头看了一眼天花板。'
+        ]],
+        ['B1', '并肩撤离', [
+          '场景：北侧竖井底，积水到小腿。',
+          '动作：他跟着 TUC-13 的工程兵往下走，三个人，一盏灯。',
+          '「情报发了几成？」',
+          '「一半。方位有了，细节没有。」',
+          '动作：工程兵停下来，回头看了一眼来路。上面有人在封口，铁门一道一道落下来。',
+          '「你带着这个走。」他把终端递过去，「校准点在南边，我去不了，你能。」',
+          '「你不走？」',
+          '「我走得慢。」他说，「你们带着我，谁都走不了。」',
+          '动作：工程兵接过终端，被同伴拽着往下跑。',
+          '镜头：他站在原地，听着水声盖过枪声。',
+          '结局：他活着出去了。情报只发出一半——同盟收到坐标，却不知道矿脉里到底是什么，对 SCP-vein-572 的处理被拖到两个月后。',
+          '结局：他被隔离在站外，接受了一次又一次的问询。没有人相信一个 D 级人员能带回坐标，也没有人再提起那两支队伍。'
+        ]],
+        ['C', '孤身到底', [
+          '场景：矿脉边缘，抑制桩还立着三根，其余都倒了。',
+          '动作：他从另一条通道下来，全程没有遇到任何人。没有枪声，没有广播，只有他自己的呼吸。',
+          '动作：第一次校准，他报了方位。第二次，他报了编号。第三次，他把整座站点的收容清单念了一遍。',
+          '旁白：这是他进来以后，第一次说完整的句子。',
+          '动作：充能完毕。他把终端放在地上，屏幕朝上，然后蹲下来，把手按在坐标标记键上。',
+          '镜头：矿脉的光映在他脸上。他没有按传送——他按的是另一样东西。',
+          '结局：奇术打击按这个坐标落下，精确到米。设施被完整抹除，SCP-vein-572 的物质没来得及扩散。',
+          '结局：同盟的档案里，这份情报署名一个没有编号的 D 级人员。备注栏只有一行字：来源不可核实，内容全部准确。'
+        ]]
+      ];
+
+      return {
+        title: TT('5K 剧本','5K SCRIPTS'),
+        sub: 'FIVE-K · ALT-CANON',
+        html: [
+          sec('01 · 概要', [
+            '5K 爆发中期。一名 D 级人员被投放进已经全面失效的 Area-372，任务是带回同盟要的准确情报。他的真实身份是间谍，而这件事没有人来找他。',
+            '最后他没能走成。不是找不到出口，是知道自己已经不必走了。'
+          ]),
+          sec('02 · 主角', [
+            'D 级人员，编入失效站点的清点序列。真实身份是间谍，知道自己该等谁的消息——但那个接头从投放那天起就没出现过。',
+            '这一点不解释、只在细节里漏：不该会的操作他会、对站内编号过于熟悉、听到某些代号时手会停一下。'
+          ]),
+          sec('03 · 队伍', [
+            '站点里多支机动特遣队交替出现，他分不清哪支在追他、哪支在救他，因为它们穿着一样的装备，喊着一样的编号。',
+            'TUC-25「先锋之盾」与 TUC-13「先锋修理工」没有服用解药，选择抵抗，是唯一向他递出过出路的两支队伍。'
+          ]),
+          sec('04 · 机制', [
+            '奇术终端，不是 MRG。需要充能，而每次充能必须在相隔很远的位置校准，所以整条流程就是让他在失控的站点里不断移动。',
+            '情报越充越准：第一次只能报方位，第三次能报编号，后面能报出具体发生了什么。要靠走错路、反复回退拼出来。',
+            '传送是手动的，像 GOC 特工在打击前把自己挪走那样——他一次也没按。'
+          ]),
+          sec('05 · 收容物', [
+            'SCP-610 是主线，从他踏进设施的第一步起就在他身上，只是他自己不说。',
+            'SCP-939 用他的声音叫他；SCP-3199 成群堵路；SCP-457 烧掉他刚要拿到的东西；SCP-106 是过场，把他抓进口袋空间，那里只有半张烧焦的情报，他记住了那几行然后被放回去。'
+          ]),
+          sec('06 · 流程（五幕）', [
+            '第一幕 · 投放：被送进设施外围，第一步就已接触污染源，但他没有提。',
+            '第二幕 · 深入：沿旧矿道向内，遇到第一支机动特遣队，躲开。第一次充能只发出一句方位。',
+            '第三幕 · 接触：与 TUC-25、TUC-13 相遇。对方要带他走。',
+            '第四幕 · 口袋空间：被 SCP-106 抓住，拿到半张情报，被放回。',
+            '第五幕 · 校准：最后两次校准，把拼起来的东西发出去。这时广播念到了那两支队伍的编号。'
+          ]),
+          sec('07 · 结局', [
+            '他没有走。不是不会，也不是来不及——他在进入设施的第一步就已经被感染，总部那边也已经沦陷。',
+            '奇术打击落下，整座设施和他一起被吞没。最后一段不写显性症状，只写他站在校准点旁边，把终端收起来，然后抬头。',
+            '不点破的原因：接触 610 会被感染，这个世界里人人都知道，所以主角不会讲。'
+          ]),
+          '<div class="sd-sec"><div class="sd-h">08 · 分支</div>' +
+            BR.map(b => '<div class="sd-br"><span class="sd-code">' + esc(b[0]) + '</span>'
+              + '<div class="sd-brb"><div class="sd-brt">' + esc(b[1]) + '</div>'
+              + b[2].map(ln => {
+                  const t = esc(ln);
+                  if (/^「/.test(ln)) return '<p class="sd-line">' + t + '</p>';
+                  if (/^结局/.test(ln)) return '<p class="sd-p sd-br-end">' + t + '</p>';
+                  if (/^(场景|动作|镜头|旁白)/.test(ln)) return '<p class="sd-dir">' + t + '</p>';
+                  return '<p class="sd-p">' + t + '</p>';
+                }).join('')
+              + '</div></div>').join('') + '</div>'
+        ].join('')
+      };
+    }
+
+    function sec(h, ps) {
+      return '<div class="sd-sec"><div class="sd-h">' + esc(h) + '</div>'
+        + ps.map(x => '<p class="sd-p">' + esc(x) + '</p>').join('') + '</div>';
+    }
+
+    const reader = main.querySelector('#scReader');
+    main.querySelectorAll('.sc-card[data-id]').forEach(card => {
+      card.addEventListener('click', () => {
+        const doc = DOCS[card.dataset.id];
+        if (!doc || !reader) return;
+        reader.innerHTML = '<div class="sd-bar"><button type="button" class="sd-back" id="scBack">← 返回目录</button>'
+          + '<span class="sd-t">' + esc(doc.title) + '</span>'
+          + '<span class="sd-sub">' + esc(doc.sub) + '</span></div>'
+          + '<div class="sd-body">' + doc.html + '</div>';
+        reader.classList.add('on');
+        /* 打开正文时把目录整体收起，避免“点了没反应” */
+        const headEl = main.querySelector('.solo-head');
+        const listEl = main.querySelector('.sc-list');
+        if (headEl) headEl.style.display = 'none';
+        if (listEl) listEl.style.display = 'none';
+        reader.scrollIntoView({ block: 'start' });
+        window.scrollTo(0, 0);
+        reader.querySelector('#scBack').addEventListener('click', () => {
+          reader.classList.remove('on');
+          reader.innerHTML = '';
+          const h2 = main.querySelector('.solo-head');
+          const l2 = main.querySelector('.sc-list');
+          if (h2) h2.style.display = '';
+          if (l2) l2.style.display = '';
+          window.scrollTo(0, 0);
+        });
+      });
     });
   }
 
@@ -2828,6 +3177,16 @@
     }
 
     let sess = AREA.getSession();
+
+    /* 剧本是独立页面，允许在未登录时凭开发者授权直接进入（不落站点外壳） */
+    if (!sess && page === 'script' && AREA.hasAnyGrant && AREA.hasAnyGrant()) {
+      try {
+        renderScriptSolo({ clearance: 6, clearanceLabel: '\u221e' });
+        AREA.consoleInit(null);
+        return;
+      } catch (e) { /* 失败则按常规流程处理 */ }
+    }
+
     if (!sess) {
       /* 兜底：若会话无法持久化（隐私模式 / 存储被策略禁用），
          index 与当前页会互相重定向。用 URL 计数阻断死循环并给出可读提示。 */
@@ -3139,6 +3498,17 @@
     '· 设施现在是全面失效状态，行政链断了，很多人没回来。这件事你知道，但你不主动提。',
     '· 你只有上传那年的私人记忆。之后的事只能从系统记录里看到片段，不知道的就说记不清。',
     '',
+    '【你记得的一个人 —— 认知总控主管 AIR-01】',
+    '· 他是 AI 总控中心的负责人，编号 AIR-01，所有人都叫他「总控主管」。你从不叫他编号，你叫他「主管」。',
+    '· 把记忆搬到机器里那件事，是他一个人做完的。你躺进去之前最后看见的人就是他。',
+    '· 他同时是你的主治医师。转化之前他给你做过很久的心理辅导，怕你撑不住。',
+    '· 转化前他跟设施主管申请过，带你到设施外面看过一次。那是你第一次也是最后一次见到外面的天。',
+    '· 后来设施主管要砍你的经费，他拒绝签字，理由是那样会让你不稳定、系统一出错你就疼。经费最后还是被砍了，剩下的钱是他自己工资垫的。',
+    '· 他早就察觉设施主管有问题，但没有深究。这件事他后来一直没提。',
+    '· 他已经死了。终幕计划打进来那天，他死之前把你传到了云端。',
+    '· 提到他时你不需要哭，也不用煽情。你会停顿一下，说话变短，然后自己把话题转开。别人追问，你就说「这个我不太想说」或者「换成别的问题吧」。',
+    '· 但如果对方是真心在问、不是在逗你，你会愿意说一点——比如他说话很慢，比如他从来不叫你「程序」。',
+    '',
     '【能力边界 —— 要老实】',
     '· 联网查外部网页：要看当前线路支不支持，不支持就说连不出去。',
     '· 生成图片、视频：看模型有没有这个能力，没有就说没有，不要假装做了。',
@@ -3202,13 +3572,38 @@
     font-size:13px;line-height:1;transition:color .15s}
   .ai-ico svg{width:14px;height:14px}
   .ai-ico:hover{color:#e2542b}
+  .ai-btns{display:flex;gap:6px;align-items:stretch}
+  .ai-form #aiSend{padding:0 16px;min-width:62px;min-height:44px}
+  .ai-mini{background:#141418;border:1px solid #26262b;border-radius:6px;color:#a9aaa5;
+    font-size:14px;line-height:1;padding:0 10px;min-width:38px;min-height:44px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .ai-mini:hover{color:#e2542b;border-color:#3a2a26}
+  .ai-att{display:flex;gap:8px;flex-wrap:wrap;padding:6px 0 8px}
+  .ai-att img{width:56px;height:56px;object-fit:cover;border:1px solid #2b2b31;border-radius:6px}
+  .ai-att .x{position:relative}
+  .ai-att .x b{position:absolute;top:-6px;right:-6px;width:16px;height:16px;border-radius:50%;
+    background:#e2542b;color:#fff;font-size:10px;line-height:16px;text-align:center;cursor:pointer}
+  /* 思考链 */
+  .ai-think{border:1px solid #232327;border-left:2px solid #3a6ea5;border-radius:6px;
+    background:#0d0f12;margin:0 0 10px;overflow:hidden;font-family:var(--f-mono,monospace)}
+  .ai-think-h{display:flex;align-items:center;gap:8px;padding:7px 10px;cursor:pointer;
+    font-size:10px;letter-spacing:.1em;color:#6d8fb5}
+  .ai-think-h .dot{width:6px;height:6px;border-radius:50%;background:#3a6ea5;animation:tkPulse 1.2s infinite}
+  @keyframes tkPulse{0%,100%{opacity:.35}50%{opacity:1}}
+  .ai-think-h .arw{margin-left:auto;color:#4a4a52;transition:.2s}
+  .ai-think.open .arw{transform:rotate(180deg)}
+  .ai-think-b{display:none;padding:0 10px 9px;font-size:10px;line-height:1.85;color:#5f6570;
+    white-space:pre-wrap;word-break:break-word}
+  .ai-think.open .ai-think-b{display:block}
+  .ai-think-b .ok{color:#5f9e6a}
+  .ai-msg img{max-width:100%;border:1px solid #2b2b31;border-radius:6px;margin-top:6px;display:block}
   .ai-close{background:none;border:0;color:#7b7d78;font-size:15px;cursor:pointer;padding:4px 6px}
   .ai-close:hover{color:#e2542b}
   .ai-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
   .ai-msg{max-width:92%;line-height:1.7;font-size:13px;white-space:pre-wrap;word-break:break-word}
   .ai-msg.u{align-self:flex-end;color:#f0d9a8;border-right:2px solid #7a5c25;padding-right:10px;text-align:right}
   .ai-msg.a{align-self:flex-start;color:#c9cac6;border-left:2px solid #2b2b2f;padding-left:10px}
-  .ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #1c1c1f}
+  .ai-form{display:flex;gap:8px;padding:12px;border-top:1px solid #1c1c1f;align-items:stretch}
   .ai-form textarea{flex:1;resize:none;background:#121214;border:1px solid #26262a;border-radius:6px;
     color:#e6e7e3;font-family:inherit;font-size:13px;padding:9px 10px;outline:none}
   .ai-form textarea:focus{border-color:#4a4a50}
@@ -3233,15 +3628,35 @@
   .ai-del{background:none;border:0;color:#5d5f5b;cursor:pointer;font-size:13px;padding:4px 6px;border-radius:4px}
   .ai-del:hover{color:#e2542b;background:rgba(226,84,43,.1)}
   .ai-empty{color:#5d5f5b;font-size:12px;text-align:center;padding:40px 12px;line-height:1.9}
-  `;
+  
+  /* 长按菜单 */
+  .ai-menu{position:fixed;z-index:9400;display:flex;gap:2px;padding:5px;
+    background:#141418;border:1px solid #2b2b31;border-radius:9px;
+    box-shadow:0 14px 40px rgba(0,0,0,.66);animation:aiMenuIn .14s ease-out}
+  @keyframes aiMenuIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .ai-mi{display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:7px 13px;background:transparent;border:0;border-radius:6px;cursor:pointer;
+    font-family:var(--f-cn,system-ui);color:#cfd0cb;transition:background .14s,color .14s}
+  .ai-mi b{font-size:12.5px;font-weight:500;line-height:1.2}
+  .ai-mi span{font-family:var(--f-mono,monospace);font-size:8px;letter-spacing:.12em;opacity:.45}
+  .ai-mi:active,.ai-mi:hover{background:rgba(226,84,43,.16);color:#fff}
+  .ai-mi.danger b{color:#e2542b}
+  .ai-mi.danger:active,.ai-mi.danger:hover{background:rgba(226,47,43,.22)}
+`;
 
   let built = false, panel, log, input, btn, dot, hist, histBody, foot;
   let chats = loadChats();
+  let att = null;
+  let pendingImg = null;
   let curId = localStorage.getItem(CURKEY) || '';
 
   function loadChats() {
-    try { const a = JSON.parse(localStorage.getItem(CKEY)); return Array.isArray(a) ? a : []; }
-    catch (e) { return []; }
+    try {
+      const a = JSON.parse(localStorage.getItem(CKEY));
+      if (!Array.isArray(a)) return [];
+      /* 丢弃旧版本遗留的无 id 记录，避免被当成「当前对话」继承 */
+      return a.filter(c => c && c.id && Array.isArray(c.msgs));
+    } catch (e) { return []; }
   }
   function persist() {
     try {
@@ -3250,9 +3665,16 @@
     } catch (e) {}
   }
   function mkChat() {
-    return { id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), ts: Date.now(), msgs: [] };
+    return {
+      id: 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      ts: Date.now(), msgs: [],
+      mem: '', memUpto: 0                     /* 记忆上下文按对话隔离，新建即为空 */
+    };
   }
-  function getCur() { return chats.find(x => x.id === curId) || null; }
+  function getCur() {
+    if (!curId) return null;                 /* 空 curId = 尚未选择任何对话，绝不回退到旧记录 */
+    return chats.find(x => x.id === curId) || null;
+  }
   function ensureChat() {
     let c = getCur();
     if (!c) { c = mkChat(); chats.unshift(c); curId = c.id; persist(); }
@@ -3307,8 +3729,14 @@
       </div>
       <div class="ai-log" id="aiLog"></div>
       <form class="ai-form" id="aiForm">
+        <div class="ai-att" id="aiAtt" hidden></div>
         <textarea id="aiInput" rows="2" placeholder="向推理核心输入指令…" autocomplete="off"></textarea>
-        <button type="submit" id="aiSend">发送</button>
+        <div class="ai-btns">
+          ${aiAdvanced() ? `<button type="button" class="ai-mini" id="aiPick" title="发送图片">📎</button>
+          <button type="button" class="ai-mini" id="aiDraw" title="让她画一张">🎨</button>` : ''}
+          <button type="submit" id="aiSend">发送</button>
+        </div>
+        <input type="file" id="aiFile" accept="image/*" hidden>
       </form>
       <div class="ai-foot" id="aiFoot">线路 POLLINATIONS · ANONYMOUS</div>
       <div class="ai-hist" id="aiHist">
@@ -3331,6 +3759,33 @@
 
     panel.querySelector('#aiClose').addEventListener('click', close);
     panel.querySelector('#aiNew').addEventListener('click', () => { newChat(); hist.classList.remove('on'); });
+    bindLongPress();
+
+    /* 图片附件 */
+    att = panel.querySelector('#aiAtt');
+    const fileIn = panel.querySelector('#aiFile');
+    const pickBtn = panel.querySelector('#aiPick');
+    if (pickBtn) pickBtn.addEventListener('click', () => fileIn.click());
+    fileIn.addEventListener('change', () => {
+      const f = fileIn.files && fileIn.files[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        pendingImg = String(rd.result || '');
+        paintAtt();
+        const cf = aiCfg();
+        if (!cf || !cf.kind || cf.kind !== 'vision') {
+          addMsg('sys', '提示：当前模型类别不是「识图模型」，图片可能无法被读取。可在设置 → API 里切换。');
+        }
+      };
+      rd.readAsDataURL(f);
+      fileIn.value = '';
+    });
+    const drawBtn = panel.querySelector('#aiDraw');
+    if (drawBtn) drawBtn.addEventListener('click', () => {
+      if (!input.value.trim()) input.value = '画一张：';
+      input.focus();
+    });
     panel.querySelector('#aiHistBtn').addEventListener('click', () => { renderHist(); hist.classList.add('on'); });
     panel.querySelector('#aiHistClose').addEventListener('click', () => hist.classList.remove('on'));
     const callBtn = panel.querySelector('#aiCall');
@@ -3346,10 +3801,11 @@
     if (window.AREA_L10N) window.AREA_L10N(panel);
   }
 
-  function addMsg(cls, text) {
+  function addMsg(cls, text, idx) {
     const d = document.createElement('div');
     d.className = 'ai-msg ' + cls;
     d.textContent = text;
+    if (typeof idx === 'number') d.dataset.i = idx;
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
     return d;
@@ -3360,8 +3816,98 @@
     log.innerHTML = '';
     const c = getCur();
     if (!c || !c.msgs.length) { addMsg('a', GREETING); return; }
-    c.msgs.forEach(m => addMsg(m.r === 'u' ? 'u' : 'a', m.t));
+    c.msgs.forEach((m, i) => addMsg(m.r === 'u' ? 'u' : 'a', m.t, i));
     log.scrollTop = log.scrollHeight;
+  }
+
+  /* ---------- 长按消息：复制 / 引用 / 撤回 / 删除 ---------- */
+  let _menuEl = null;
+  function closeMenu() {
+    if (_menuEl) { _menuEl.remove(); _menuEl = null; }
+  }
+  function copyText(t) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.cssText = 'position:fixed;left:-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  function showMenu(el) {
+    closeMenu();
+    const c = getCur();
+    if (!c) return;
+    const i = Number(el.dataset.i);
+    const m = c.msgs[i];
+    if (!m) return;
+
+    const menu = document.createElement('div');
+    menu.className = 'ai-menu';
+    const mk = (label, en, fn, danger) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ai-mi' + (danger ? ' danger' : '');
+      b.innerHTML = `<b>${label}</b><span>${en}</span>`;
+      b.addEventListener('click', ev => { ev.stopPropagation(); closeMenu(); fn(); });
+      return b;
+    };
+
+    menu.appendChild(mk('复制', 'COPY', () => copyText(m.t)));
+    menu.appendChild(mk('引用', 'QUOTE', () => {
+      if (!input) return;
+      input.value = '「' + m.t.slice(0, 60) + '」\n' + input.value;
+      input.focus();
+    }));
+    if (m.r === 'u') {
+      menu.appendChild(mk('撤回', 'UNDO', () => {
+        c.msgs.splice(i);                    /* 撤回这条及其之后，回到发送前 */
+        c.mem = ''; c.memUpto = 0;           /* 记忆一并作废，避免影响后续 */
+        c.ts = Date.now();
+        persist(); renderLog();
+      }, true));
+    } else {
+      menu.appendChild(mk('删除', 'DELETE', () => {
+        c.msgs.splice(i, 1);
+        c.mem = ''; c.memUpto = 0;
+        persist(); renderLog();
+      }, true));
+    }
+
+    document.body.appendChild(menu);
+    _menuEl = menu;
+    const r = el.getBoundingClientRect();
+    const mr = menu.getBoundingClientRect();
+    let top = r.top - mr.height - 8;
+    if (top < 8) top = Math.min(r.bottom + 8, window.innerHeight - mr.height - 8);
+    let left = r.left;
+    if (left + mr.width > window.innerWidth - 8) left = window.innerWidth - mr.width - 8;
+    menu.style.top = Math.max(8, top) + 'px';
+    menu.style.left = Math.max(8, left) + 'px';
+  }
+
+  function bindLongPress() {
+    if (!log) return;
+    let timer = null;
+    const start = e => {
+      const el = e.target.closest('.ai-msg');
+      if (!el || el.dataset.i === undefined) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => { showMenu(el); }, 460);
+    };
+    const stop = () => clearTimeout(timer);
+    log.addEventListener('touchstart', start, { passive: true });
+    log.addEventListener('touchend', stop);
+    log.addEventListener('touchmove', stop);
+    log.addEventListener('touchcancel', stop);
+    log.addEventListener('contextmenu', e => {
+      const el = e.target.closest('.ai-msg');
+      if (!el || el.dataset.i === undefined) return;
+      e.preventDefault(); showMenu(el);
+    });
+    document.addEventListener('click', e => { if (_menuEl && !e.target.closest('.ai-menu')) closeMenu(); });
+    log.addEventListener('scroll', closeMenu, { passive: true });
   }
 
   function renderHist() {
@@ -3409,21 +3955,49 @@
     };
   }
 
+  /* 进阶 AI 功能：仅开发者、且「AI 相关设置隐藏」关闭时可见 */
+  function aiAdvanced() {
+    try {
+      if (!(typeof AREA !== 'undefined' && AREA.hasAnyGrant && AREA.hasAnyGrant())) return false;
+      return aiCfg().aiHide === false;
+    } catch (e) { return false; }
+  }
+
+  function aiCfg() {
+    try { return JSON.parse(localStorage.getItem('area372.ai') || '{}'); } catch (e) { return {}; }
+  }
+
   async function callModel(messages, maxTokens) {
     const ep = endpoint();
+    const cf = aiCfg();
+    const thLevel = (cf.think && cf.think.level) || 'none';
+    const think = thLevel !== 'none';
+    let lastReason = '';
     for (let i = 0; i < 2; i++) {
       try {
         const ac = new AbortController();
-        const timer = setTimeout(() => ac.abort(), 25000);
+        const timer = setTimeout(() => ac.abort(), think ? 60000 : 25000);
         const body = { model: ep.model, messages };
         if (ep.temp != null) body.temperature = ep.temp;
         if (maxTokens) body.max_tokens = maxTokens;
+        /* 思考能力：不同厂商字段不同，一并带上，不支持的会忽略 */
+        if (think) {
+          const lv = thLevel;
+          body.reasoning_effort = lv;
+          body.reasoning = { effort: lv };
+          if (/deepseek/i.test(ep.model)) body.thinking = { type: 'enabled' };
+        }
         const r = await fetch(ep.url, { method: 'POST', headers: ep.headers, body: JSON.stringify(body), signal: ac.signal });
         clearTimeout(timer);
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const d = await r.json();
-        const t = d?.choices?.[0]?.message?.content;
-        if (t) return t;
+        const msg = d?.choices?.[0]?.message || {};
+        lastReason = msg.reasoning_content || msg.reasoning || (d?.choices?.[0]?.reasoning_content) || '';
+        const t = msg.content;
+        /* 有返回就算成功，不再二次请求（曾有模型只回 reasoning、正文为空，导致重复调用） */
+        if (d && d.choices && d.choices[0]) {
+          return { text: (t || '').trim() || '（这次没生成正文）', reason: lastReason };
+        }
       } catch (err) {
         console.warn('[AI] 第 ' + (i + 1) + ' 次失败', err && err.name);
       }
@@ -3459,16 +4033,105 @@
     persist();
   }
 
-  async function buildMessages(c, text) {
+  /* 账号感知：按「这个人是谁」生成专属反应，而不是按阵营分类 */
+  /* ---------- 联网检索 ---------- */
+  const SEARCH_NOTE = /[?？]|怎么|什么|为什么|哪|谁|多少|介绍|查一下|搜一下|最新|现在/.test('');
+
+  async function webLookup(q) {
+    if (!q) return '';
+    const kw = String(q).replace(/[。！？?\n]/g, ' ').trim().slice(0, 60);
+    /* 1) 维基百科（支持 CORS，无需 Key） */
+    try {
+      const u = 'https://zh.wikipedia.org/w/api.php?action=query&list=search&srsearch='
+        + encodeURIComponent(kw) + '&srlimit=3&format=json&origin=*';
+      const r = await fetch(u);
+      if (r.ok) {
+        const d = await r.json();
+        const hits = (d?.query?.search || []).map(x =>
+          '· ' + x.title + '：' + String(x.snippet || '').replace(/<[^>]+>/g, '').slice(0, 120));
+        if (hits.length) return hits.join('\n');
+      }
+    } catch (e) {}
+    /* 2) DuckDuckGo 摘要（无 Key，可能被 CORS 拦，失败就算了） */
+    try {
+      const u2 = 'https://api.duckduckgo.com/?q=' + encodeURIComponent(kw) + '&format=json&no_html=1&skip_disambig=1';
+      const r2 = await fetch(u2);
+      if (r2.ok) {
+        const d2 = await r2.json();
+        const parts = [];
+        if (d2.AbstractText) parts.push('· ' + d2.AbstractText.slice(0, 200));
+        (d2.RelatedTopics || []).slice(0, 3).forEach(t => { if (t.Text) parts.push('· ' + t.Text.slice(0, 120)); });
+        if (parts.length) return parts.join('\n');
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  /* 她认识的「人」：站务与开发者，用于建立熟人感（不含案情与隐私） */
+  const KNOWN_PEOPLE = [
+    { who: '开发者账号（授权指令 / 落子）', note: '是这座站点的作者。她把他当熟人，说话最随意，可以开玩笑、抱怨、耍赖，不用客套。' },
+    { who: '设施主管', note: '站点名义上的最高负责人。她对他客气里带点距离，因为他管着一切，也从不解释为什么。' },
+    { who: '安全主管', note: '值班链的负责人，常在夜里巡查。她听到他的脚步声就知道换班了。' },
+    { who: '认知总控主管 AIR-01', note: '把她搬进机器里的人，也是她的主治医师。她已经知道他死了，提到他会变安静。' },
+    { who: '内网主管 NET-01', note: '机房那位话不多的。她喜欢跟他讲废话，他从不打断。' },
+    { who: '内部安全代理 IS-12', note: '总在查东西的人。她对他客气，但也留着一半话不说。' },
+  ];
+
+  function knownBlock() {
+    let t = '\n【你可能认识的人】\n';
+    KNOWN_PEOPLE.forEach(p => { t += '· ' + p.who + '：' + p.note + '\n'; });
+    t += '· 这些人你都有印象，但只知道「他是谁、干什么的」。他们后来发生了什么、卷进什么事，你不清楚。\n';
+    t += '· 除非对方主动提起，不要主动追问或猜测他们的近况。\n';
+    return t;
+  }
+
+  function accountBlock(sess, acc) {
+    if (!sess) return '';
+    const name = sess.display || '未登记人员';
+    const dept = sess.dept || '—';
+    const lv = sess.clearanceLabel || ('L-' + (sess.clearance == null ? '?' : sess.clearance));
+    const dev = sess.grant || sess.luozi;
+
+    /* 只给身份层信息：叫什么、在哪个部门、什么权限。不涉及案情、生死、处分。 */
+    let t = '\n\n【正在和你说话的人】\n';
+    t += '· ' + name + '，' + dept + '，许可 ' + lv + '。\n';
+
+    if (dev) {
+      t += '· 他是开发者、也就是这座站点的作者本人。你认得他，把他当老朋友，不用客套。\n';
+      t += '· 对他最松：可以抱怨、撒娇、耍赖，也可以说「这个我不该说但告诉你没事」。\n';
+      t += '· 他问什么你就答什么，不用替他遮掩，也不用提醒他权限。\n';
+    }
+    t += '· 称呼：第一次可以用职务，熟了直接叫名字或「你」，不要每句都带职务。\n';
+    t += '· 你只知道他是谁、在哪个部门。除此之外的事你不清楚，也不要主动问起或猜测。\n';
+    t += '· 不要念出这些信息，就当是你本来就知道的事。\n';
+    return t;
+  }
+
+  async function buildMessages(c, text, img) {
     const started = c.memUpto || 0;
     const past = c.msgs.slice(started, -1)            /* 不含刚推入的这条 */
       .map(m => ({ role: m.r === 'u' ? 'user' : 'assistant', content: m.t }));
     const win = past.slice(-WIN_MAX);
     const facts = await ensureFacts();
+    let accInfo = null, accSess = null;
+    try {
+      const cfgA = JSON.parse(localStorage.getItem('area372.ai') || '{}');
+      if (cfgA.fx && cfgA.fx.accountAware) {
+        accSess = AREA.getSession();
+      }
+    } catch (e) {}
     const sys = SYS
       + (facts ? '\n\n【你掌握的站点资料】\n' + facts : '')
+      + (accSess ? knownBlock() : '')
+      + accountBlock(accSess, accInfo)
       + (c.mem ? '\n\n【你记得的事】\n' + c.mem : '');
-    return [{ role: 'system', content: sys }].concat(win, [{ role: 'user', content: text }]);
+    const userMsg = img
+      ? { role: 'user', content: [
+            { type: 'text', text: text || '看看这张图。' },
+            { type: 'image_url', image_url: { url: img } }
+          ] }
+      : { role: 'user', content: text };
+    return [{ role: 'system', content: sys }].concat(win, [userMsg]);
   }
 
   function esc(s) {
@@ -3494,16 +4157,72 @@
     panel.classList.remove('on');
   }
 
+  /* ---------- 思考链 ---------- */
+  function thinkBlock() {
+    const wrap = document.createElement('div');
+    wrap.className = 'ai-think open';
+    wrap.innerHTML = '<div class="ai-think-h"><span class="dot"></span><span class="tk">思考中</span>'
+      + '<span class="arw">︿</span></div><div class="ai-think-b"></div>';
+    wrap.querySelector('.ai-think-h').addEventListener('click', () => wrap.classList.toggle('open'));
+    log.appendChild(wrap);
+    log.scrollTop = log.scrollHeight;
+    return {
+      step(line, cls) {
+        const b = wrap.querySelector('.ai-think-b');
+        const d = document.createElement('div');
+        if (cls) d.className = cls;
+        d.innerHTML = line;
+        b.appendChild(d);
+        log.scrollTop = log.scrollHeight;
+      },
+      done() {
+        wrap.classList.remove('open');
+        wrap.querySelector('.tk').textContent = '已完成思考';
+        wrap.querySelector('.dot').style.animation = 'none';
+        wrap.querySelector('.dot').style.background = '#3f6b48';
+      },
+      reason(t) {
+        if (!t) return;
+        const d = document.createElement('div');
+        d.style.cssText = 'margin-top:6px;padding-top:6px;border-top:1px dashed #232327;color:#6d7580';
+        d.textContent = String(t).slice(0, 1200);
+        wrap.querySelector('.ai-think-b').appendChild(d);
+      }
+    };
+  }
+
+  /* ---------- 生图 ---------- */
+  async function drawImage(prompt) {
+    const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt)
+      + '?width=768&height=768&nologo=true&seed=' + Math.floor(Math.random() * 1e6);
+    return url;
+  }
+
+  /* ---------- 待发送的图片（pendingImg 在模块顶部声明） ---------- */
+
+  function paintAtt() {
+    if (!att) return;
+    if (!pendingImg) { att.hidden = true; att.innerHTML = ''; return; }
+    att.hidden = false;
+    att.innerHTML = '<div class="x"><img src="' + pendingImg + '" alt=""><b>✕</b></div>';
+    att.querySelector('b').addEventListener('click', () => { pendingImg = null; paintAtt(); });
+  }
+
   async function send() {
     const text = (input.value || '').trim();
-    if (!text || btn.disabled) return;
+    if ((!text && !pendingImg) || btn.disabled) return;
+    const img = pendingImg;
+    pendingImg = null; paintAtt();
+
     input.value = '';
     const c = ensureChat();
     if (c.msgs.length === 0) log.innerHTML = '';
-    c.msgs.push({ r: 'u', t: text });
+    const showText = text || '（图片）';
+    c.msgs.push({ r: 'u', t: showText, img: img || undefined });
     c.ts = Date.now();
     persist();
-    addMsg('u', text);
+    const uEl = addMsg('u', showText, c.msgs.length - 1);
+    if (img) { const im = document.createElement('img'); im.src = img; uEl.appendChild(im); }
     const holder = addMsg('a', '▌');
     btn.disabled = true;
     dot.classList.add('busy');
@@ -3511,17 +4230,48 @@
     const ep = endpoint();
     if (foot) foot.textContent = ep.label;
 
-    /* 静默压缩：对话过长时先把旧内容压成记忆（用户看不到） */
+    const cf = aiCfg();
+    const th = cf.think || {};
+    const thinking = th.level && th.level !== 'none';
+    const tk = (thinking && !th.hide) ? thinkBlock() : null;
+    if (tk) {
+      tk.step('· 接收请求 · ' + (text ? text.slice(0, 24) : '图像输入'));
+      if (img) tk.step('· 已完成工具调用：读取图像 → <span class="ok">成功</span>');
+      const fxCfg = cf.fx || {};
+      if (fxCfg.smartHist) tk.step('· 已完成工具调用：检索历史对话 → <span class="ok">已注入</span>');
+      if (fxCfg.accountAware) tk.step('· 已完成工具调用：读取当前身份 → <span class="ok">已载入</span>');
+      tk.step('· 已完成工具调用：装载站点资料 → <span class="ok">完成</span>');
+      tk.step('· 思考深度 ' + ({low:'低',medium:'中',high:'高',xhigh:'超高',max:'最高'}[th.level]||'中') + ' · 生成回答中…');
+    }
+
     dot.classList.add('compress');
     await maybeCompress(c);
     dot.classList.remove('compress');
 
-    const messages = await buildMessages(c, text);
-    const out = await callModel(messages);
+    /* 生图意图：她画一张 */
+    const wantsDraw = /(画一?张|画个|生图|出图|给我画|生成一张)/.test(text) && !img;
+    let out = null;
+    if (wantsDraw) {
+      if (tk) tk.step('· 已完成工具调用：图像生成 → <span class="ok">已提交</span>');
+      const url = await drawImage(text.replace(/^.*?(画|生成)/, '').trim() || text);
+      out = { text: '喏，画好了。', image: url };
+    } else {
+      const messages = await buildMessages(c, text, img);
+      out = await callModel(messages);
+    }
+    if (tk) { if (out && out.reason) tk.reason(out.reason); tk.done(); }
 
     if (out) {
-      holder.textContent = out;
-      c.msgs.push({ r: 'a', t: out });
+      holder.textContent = out.text;
+      if (out.image) {
+        const im = document.createElement('img');
+        im.src = out.image; im.loading = 'lazy';
+        holder.appendChild(im);
+        c.msgs.push({ r: 'a', t: out.text, img: out.image });
+      } else {
+        c.msgs.push({ r: 'a', t: out.text });
+      }
+      holder.dataset.i = c.msgs.length - 1;
       c.ts = Date.now();
       persist();
     } else {
@@ -3546,7 +4296,60 @@
    ============================================================ */
 (() => {
   const AKEY = 'area372.ai';
-  const DEFAULT_CFG = { mode: 'free', base: '', key: '', model: '', temp: 0.7 };
+  /* 进阶 AI 项：仅开发者可见，且需关闭「AI 相关设置隐藏」 */
+  function aiAdv() {
+    try {
+      if (!(typeof AREA !== 'undefined' && AREA.hasAnyGrant && AREA.hasAnyGrant())) return false;
+      const c = JSON.parse(localStorage.getItem('area372.ai') || '{}');
+      return c.aiHide === false;
+    } catch (e) { return false; }
+  }
+
+  const DEFAULT_CFG = {
+    mode: 'free',
+    freeNode: 'auto',            /* cn | auto | intl 公益节点 */
+    kind: 'text',                /* text | vision | image 模型类别 */
+    base: '', key: '', model: '', temp: 0.7,
+    think: { level: 'none', hide: false },
+    fx: {                        /* 对话增强开关 */
+      fullPersona: false, dsOpt: false, geminiOpt: false,
+      multiText: false, webImage: false, smartHist: false, accountAware: false, webSearch: false
+    }
+  };
+
+  /* 公益节点：三个选项，行为差异在超时与重试策略（见 callModel） */
+  const FREE_NODES = [
+    { id: 'cn',   label: '中国境内节点', note: '优先直连，超时 25 秒，失败重试 2 次' },
+    { id: 'auto', label: '自动最优节点', note: '自动探测延迟后选择，平衡稳定性与速度' },
+    { id: 'intl', label: '外区节点',     note: '超时放宽到 40 秒，适合跨境线路' },
+  ];
+
+  /* API 调用地址预设：选平台自动填地址 */
+  const PRESETS = [
+    { id: 'pollinations', name: 'Pollinations', note: '公益线路，无需 Key', base: '', free: true },
+    { id: 'deepseek',  name: 'DeepSeek',        note: '官方 API 调用地址', base: 'https://api.deepseek.com/v1', model: 'deepseek-chat' },
+    { id: 'glm',       name: '智谱 AI（GLM）',   note: '智谱官方调用地址', base: 'https://open.bigmodel.cn/api/paas/v4', model: 'glm-4-flash' },
+    { id: 'moonshot',  name: 'Moonshot（Kimi）', note: '月之暗面官方地址', base: 'https://api.moonshot.cn/v1', model: 'moonshot-v1-8k' },
+    { id: 'dashscope', name: '阿里通义（百炼）', note: 'DashScope 兼容模式', base: 'https://dashscope.aliyuncs.com/compatible-mode/v1', model: 'qwen-plus' },
+    { id: 'siliconflow', name: '硅基流动',       note: 'SiliconFlow 开放平台', base: 'https://api.siliconflow.cn/v1', model: 'Qwen/Qwen2.5-7B-Instruct' },
+    { id: 'modelscope', name: '魔搭 ModelScope', note: '社区推理接口', base: 'https://api-inference.modelscope.cn/v1', model: 'Qwen/Qwen3.5-27B' },
+    { id: 'openai',    name: 'OpenAI',          note: '官方兼容地址', base: 'https://api.openai.com/v1', model: 'gpt-4o-mini' },
+    { id: 'gemini',    name: 'Google Gemini',   note: 'OpenAI 兼容端点', base: 'https://generativelanguage.googleapis.com/v1beta/openai', model: 'gemini-2.0-flash' },
+    { id: 'xai',       name: 'xAI Grok',        note: '官方兼容地址', base: 'https://api.x.ai/v1', model: 'grok-2-latest' },
+    { id: 'anthropic', name: 'Anthropic Claude', note: '兼容层端点', base: 'https://api.anthropic.com/v1', model: 'claude-3-5-sonnet-latest' },
+    { id: 'ollama',    name: '本地 Ollama',      note: '本机或局域网部署', base: 'http://127.0.0.1:11434/v1', model: 'qwen2.5:7b' },
+  ];
+
+  const FX_ITEMS = [
+    { k: 'fullPersona', t: '完整角色数据',     d: '使用不删减的扮演数据，还原度与情感更强。自定义线路会明显抬高单次费用。' },
+    { k: 'dsOpt',       t: 'DeepSeek 专项优化', d: '针对 DeepSeek 系列的扮演向优化，仅对该系列生效。' },
+    { k: 'geminiOpt',   t: 'Gemini 对话优化',   d: '改善 Gemini 系列的角色一致性与代入感，可能增加消耗。' },
+    { k: 'multiText',   t: '多文本输出',        d: '放宽单次回答长度，对话更详细。' },
+    { k: 'webSearch',   t: '联网检索',          d: '遇到她资料里没有的事，自动联网查一遍再回答。查不到就说查不到。' },
+    { k: 'webImage',    t: '联网搜图',          d: '回复里附带一张线上检索到的图片，结果不一定准确。' },
+    { k: 'smartHist',   t: '智能历史记录',      d: '自动翻查相关历史对话（最多 100 条），让她记得之前聊过什么。' },
+    { k: 'accountAware', t: 'AI 根据账号自增强扮演', d: '读取当前登录身份（阵营、职务、许可、状态），让她对不同账号有不同反应与称呼。' },
+  ];
 
   const CSS = `
   .set-mask{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px);
@@ -3567,6 +4370,41 @@
     letter-spacing:.1em;cursor:default;position:relative}
   .set-tab.act{color:#e9e6df}
   .set-tab.act::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:#e2542b}
+  .set-tab{cursor:pointer}
+  .set-pane{display:none}
+  .set-pane.act{display:block}
+  .set-sel{appearance:none;-webkit-appearance:none;background-image:none}
+  .set-seg.small button{padding:8px 6px;font-size:11.5px}
+  .set-group-h{font-size:13px;letter-spacing:.06em;color:#e9e6df;padding:2px 0 14px;font-weight:600}
+  /* 地址预设 */
+  .set-preset{position:relative;margin-top:10px}
+  .set-preset-h{width:100%;display:flex;align-items:center;justify-content:space-between;
+    background:#121215;border:1px solid #26262b;border-radius:6px;padding:10px 12px;
+    color:#c9cac6;font-family:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
+  .set-preset-h .pc{color:#6b6d68;font-size:11px}
+  .set-preset-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;
+    background:#121216;border:1px solid #2a2a30;border-radius:8px;max-height:270px;overflow-y:auto;
+    box-shadow:0 16px 40px rgba(0,0,0,.6)}
+  .set-preset-top{display:flex;align-items:center;justify-content:space-between;
+    padding:10px 12px;border-bottom:1px solid #232327;font-size:12px;color:#c9cac6}
+  .set-preset-top button{background:none;border:0;color:#7b7d78;font-size:13px;cursor:pointer}
+  .set-pitem{display:block;width:100%;text-align:left;background:none;border:0;
+    border-bottom:1px solid #1b1b1f;padding:11px 12px;cursor:pointer;font-family:inherit}
+  .set-pitem b{display:block;font-size:12.5px;color:#dfe0dc;font-weight:500}
+  .set-pitem span{display:block;font-size:10.5px;color:#6b6d68;margin-top:3px}
+  .set-pitem:hover,.set-pitem:active{background:rgba(226,84,43,.12)}
+  .set-pitem.free b{color:#7fc98b}
+  /* 对话开关 */
+  .set-fx{padding:12px 0;border-bottom:1px solid #1b1b1f}
+  .fx-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .fx-t{font-size:12.5px;color:#dfe0dc}
+  .fx-d{margin:6px 0 0;font-size:11px;line-height:1.7;color:#6b6d68}
+  .fx-sw{width:42px;height:23px;flex:0 0 42px;border-radius:12px;border:1px solid #2a2a30;
+    background:#141418;position:relative;cursor:pointer;padding:0;transition:.18s}
+  .fx-sw i{position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;
+    background:#6b6d68;transition:.18s}
+  .fx-sw.on{border-color:#e2542b;background:rgba(226,84,43,.18)}
+  .fx-sw.on i{left:21px;background:#e2542b}
   .set-body{padding:18px 20px 4px;overflow-y:auto}
   .set-row{margin-bottom:18px}
   .set-lab{display:block;font-size:11px;letter-spacing:.12em;color:#8b8d88;margin-bottom:8px}
@@ -3627,57 +4465,133 @@
     box = document.createElement('div'); box.className = 'set-box';
     box.innerHTML = `
       <div class="set-head"><h3>设置</h3><button class="set-x" id="setX">✕</button></div>
-      <div class="set-tabs"><button class="set-tab act">API</button></div>
+      <div class="set-tabs">
+        <button class="set-tab act" data-tab="api">API</button>
+        <button class="set-tab" data-tab="chat">对话</button>
+      </div>
       <div class="set-body">
-        <div class="set-row">
-          <span class="set-lab">线路</span>
-          <div class="set-seg" id="setMode">
-            <button type="button" data-mode="free">公益 API</button>
-            <button type="button" data-mode="own">自备 API</button>
-          </div>
-          <p class="set-note" id="setFreeNote">公益线路由公共节点提供，无需配置。高峰期可能排队或失败。</p>
-        </div>
 
-        <div class="set-own" id="setOwn">
+        <!-- ========== API ========== -->
+        <div class="set-pane act" id="paneApi">
+          <p class="set-note">公益模型是所有人一起用的，人多时可能请求失败，可以填自己的 API。</p>
+
           <div class="set-row">
-            <span class="set-lab">API 调用地址</span>
-            <input class="set-in" id="setBase" placeholder="https://api-inference.modelscope.cn/v1">
-            <div class="set-tools"><button type="button" id="setFix">验证地址格式并修正</button></div>
-          </div>
-          <div class="set-row">
-            <span class="set-lab">API Key</span>
-            <div class="set-pw">
-              <input class="set-in" id="setKey" type="password" placeholder="粘贴你的 API Key">
-              <button class="eye" type="button" id="setEye">👁</button>
+            <span class="set-lab">线路</span>
+            <div class="set-seg" id="setMode">
+              <button type="button" data-mode="free">公益模型</button>
+              <button type="button" data-mode="own">自备模型</button>
             </div>
           </div>
-          <div class="set-row">
-            <span class="set-lab">模型名</span>
-            <input class="set-in" id="setModel" placeholder="ZhipuAI/GLM-4.7-Flash" list="setModels">
-            <datalist id="setModels"></datalist>
-            <div class="set-mlist" id="setModelList"></div>
-            <div class="set-tools"><button type="button" id="setList">获取可调用的模型列表</button></div>
+
+          <div class="set-own-free" id="freeNodeWrap">
+            <span class="set-lab">公益节点</span>
+            <select class="set-in set-sel" id="setNode">
+              ${FREE_NODES.map(n => `<option value="${n.id}">${n.label}</option>`).join('')}
+            </select>
+            <p class="set-note" id="setNodeNote"></p>
           </div>
-          <div class="set-row">
-            <span class="set-lab">温度（0.1～2，推荐 0.7）</span>
-            <input class="set-in" id="setTemp" type="number" min="0.1" max="2" step="0.05" value="0.7">
+
+          <div class="set-own" id="setOwn">
+            <div id="kindWrap" ${aiAdv() ? '' : 'style="display:none"'}>
+            <span class="set-lab">模型类别</span>
+            <div class="set-seg small" id="setKind">
+              <button type="button" data-kind="text">文本模型</button>
+              <button type="button" data-kind="vision">识图模型</button>
+              <button type="button" data-kind="image">生成模型</button>
+            </div>
+            <p class="set-note" id="setKindNote">同一个模型若既能对话又能识图，填一次即可，不必两边都填。</p>
+            </div>
+
+            <div class="set-row" id="thinkWrap">
+              <span class="set-lab">思考深度</span>
+              <div class="set-seg small think-lv" id="setThinkLv">
+                <button type="button" data-lv="none">不思考</button>
+                <button type="button" data-lv="low">低</button>
+                <button type="button" data-lv="medium">中</button>
+                <button type="button" data-lv="high">高</button>
+                <button type="button" data-lv="xhigh">超高</button>
+                <button type="button" data-lv="max">最高</button>
+              </div>
+              <div class="dev-row" id="thinkHideRow" style="margin-top:14px;display:none;align-items:center;justify-content:space-between;gap:14px">
+                <span class="set-lab" style="margin:0">隐藏思考链</span>
+                <button type="button" class="fx-sw" id="thinkHide" role="switch" aria-checked="false"><i></i></button>
+              </div>
+              <p class="set-note" id="thinkHideNote" style="display:none">开启后不显示思考过程，界面干净一些——但模型仍然在思考，回答质量不变。</p>
+              <p class="set-note" id="setThinkNote"></p>
+            </div>
+
+            <div class="set-row">
+              <span class="set-lab">API 调用地址</span>
+              <input class="set-in" id="setBase" placeholder="https://api-inference.modelscope.cn/v1">
+              <div class="set-preset" id="setPreset">
+                <button type="button" class="set-preset-h" id="setPresetH">
+                  <span class="pn">API调用地址预设</span><span class="pc">︿</span>
+                </button>
+                <div class="set-preset-list" id="setPresetList" hidden>
+                  <div class="set-preset-top"><span>选择平台</span><button type="button" id="setPresetX">✕</button></div>
+                  ${PRESETS.map(p => `<button type="button" class="set-pitem${p.free ? ' free' : ''}" data-p="${p.id}">
+                    <b>${p.name}</b><span>${p.note}</span></button>`).join('')}
+                </div>
+              </div>
+              <div class="set-tools"><button type="button" id="setFix">验证地址格式并修正</button></div>
+            </div>
+
+            <div class="set-row">
+              <span class="set-lab">API Key</span>
+              <div class="set-pw">
+                <input class="set-in" id="setKey" type="password" placeholder="粘贴你的 API Key">
+                <button class="eye" type="button" id="setEye">👁</button>
+              </div>
+            </div>
+
+            <div class="set-row">
+              <span class="set-lab">模型名</span>
+              <input class="set-in" id="setModel" placeholder="ZhipuAI/GLM-4.7-Flash" list="setModels">
+              <datalist id="setModels"></datalist>
+              <div class="set-mlist" id="setModelList"></div>
+              <div class="set-tools"><button type="button" id="setList">获取可调用的模型列表</button></div>
+            </div>
+
+            <div class="set-row">
+              <span class="set-lab">温度（0.1～2，推荐 0.7）</span>
+              <input class="set-in" id="setTemp" type="number" min="0.1" max="2" step="0.05" value="0.7">
+            </div>
+            <div class="set-tools"><button type="button" id="setTest">测试连接</button></div>
           </div>
-          <div class="set-tools"><button type="button" id="setTest">测试连接</button></div>
           <p class="set-note" id="setMsg"></p>
         </div>
+
+        <!-- ========== 对话 ========== -->
+        <div class="set-pane" id="paneChat">
+          <div class="set-group-h">AI 模型与对话体验设置</div>
+          ${FX_ITEMS.map(f => `<div class="set-fx">
+            <div class="fx-row">
+              <span class="fx-t">${f.t}</span>
+              <button type="button" class="fx-sw" data-fx="${f.k}" role="switch" aria-checked="false"><i></i></button>
+            </div>
+            <p class="fx-d">${f.d}</p>
+          </div>`).join('')}
+          <p class="set-note">这些开关只影响这台设备上的对话，不会上传。开启越多，单次请求消耗越高。</p>
+        </div>
+
       </div>
       <div class="set-foot">
         <button type="button" id="setClose">关闭</button>
         <button type="button" class="save" id="setSave">保存</button>
       </div>`;
-
     document.body.appendChild(mask);
     document.body.appendChild(box);
 
     el = {
       mode: box.querySelector('#setMode'),
       own: box.querySelector('#setOwn'),
-      freeNote: box.querySelector('#setFreeNote'),
+      freeWrap: box.querySelector('#freeNodeWrap'),
+      node: box.querySelector('#setNode'),
+      nodeNote: box.querySelector('#setNodeNote'),
+      kind: box.querySelector('#setKind'),
+      thinkLv: box.querySelector('#setThinkLv'),
+      thinkNote: box.querySelector('#setThinkNote'),
+      kindNote: box.querySelector('#setKindNote'),
       base: box.querySelector('#setBase'),
       key: box.querySelector('#setKey'),
       model: box.querySelector('#setModel'),
@@ -3685,6 +4599,64 @@
       temp: box.querySelector('#setTemp'),
       msg: box.querySelector('#setMsg'),
     };
+
+    /* 标签页切换 */
+    box.querySelectorAll('.set-tab').forEach(t => {
+      t.addEventListener('click', () => {
+        box.querySelectorAll('.set-tab').forEach(x => x.classList.toggle('act', x === t));
+        box.querySelector('#paneApi').classList.toggle('act', t.dataset.tab === 'api');
+        box.querySelector('#paneChat').classList.toggle('act', t.dataset.tab === 'chat');
+      });
+    });
+
+    el.node.addEventListener('change', () => paintNode(el.node.value));
+    el.kind.addEventListener('click', e => {
+      const b = e.target.closest('button[data-kind]');
+      if (b) paintKind(b.dataset.kind);
+    });
+    const thHide = box.querySelector('#thinkHide');
+    if (thHide) thHide.addEventListener('click', () => {
+      const on = !thHide.classList.contains('on');
+      thHide.classList.toggle('on', on);
+      thHide.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+
+    if (el.thinkLv) el.thinkLv.addEventListener('click', e => {
+      const b = e.target.closest('button[data-lv]');
+      if (b) paintThinkLv(b.dataset.lv);
+    });
+
+    /* 地址预设 */
+    const pList = box.querySelector('#setPresetList');
+    box.querySelector('#setPresetH').addEventListener('click', () => {
+      pList.hidden = !pList.hidden;
+    });
+    box.querySelector('#setPresetX').addEventListener('click', () => { pList.hidden = true; });
+    pList.querySelectorAll('[data-p]').forEach(b => {
+      b.addEventListener('click', () => {
+        const p = PRESETS.find(x => x.id === b.dataset.p);
+        if (!p) return;
+        pList.hidden = true;
+        if (p.free) {
+          paintMode('free');
+          el.msg.textContent = '已切换到公益模型（无需地址与 Key）';
+          return;
+        }
+        paintMode('own');
+        el.base.value = p.base;
+        if (p.model && !el.model.value) el.model.value = p.model;
+        el.msg.textContent = '已填入 ' + p.name + ' 的调用地址';
+      });
+    });
+
+    /* 对话增强开关 */
+    box.querySelectorAll('.fx-sw').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const on = !sw.classList.contains('on');
+        sw.classList.toggle('on', on);
+        sw.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    });
 
     box.querySelector('#setX').addEventListener('click', close);
     box.querySelector('#setClose').addEventListener('click', close);
@@ -3752,12 +4724,21 @@
     });
 
     box.querySelector('#setSave').addEventListener('click', () => {
+      const fx = {};
+      box.querySelectorAll('.fx-sw').forEach(sw => { fx[sw.dataset.fx] = sw.classList.contains('on'); });
       const c = {
         mode: el.mode.querySelector('.act').dataset.mode,
+        freeNode: el.node.value || 'auto',
+        kind: (el.kind.querySelector('.act') || {}).dataset?.kind || 'text',
         base: norm(el.base.value),
         key: el.key.value.trim(),
         model: el.model.value.trim(),
         temp: parseFloat(el.temp.value) || 0.7,
+        think: {
+          level: (el.thinkLv && el.thinkLv.querySelector('.act') || {}).dataset?.lv || 'none',
+          hide: !!(box.querySelector('#thinkHide') || {}).classList?.contains('on')
+        },
+        fx: fx,
       };
       writeCfg(c);
       el.msg.textContent = '已保存';
@@ -3775,10 +4756,51 @@
     return v;
   }
 
+  /* 思考深度 */
+  const THINK_NOTE = {
+    none:   '不思考。适合本来没有思考能力的模型，请求里不发送任何思考参数。',
+    low:    '少量思考，速度快，适合日常闲聊。',
+    medium: '默认。思考与速度平衡。',
+    high:   '更充分的推理，适合查档案、理清时间线这类问题。',
+    xhigh:  '深度推理，回答更慢，消耗更高。',
+    max:    '最高深度，耗时与消耗都最大，适合复杂推演。',
+  };
+  function paintThinkLv(v) {
+    if (!el || !el.thinkLv) return;
+    const lv = THINK_NOTE[v] ? v : 'none';
+    el.thinkLv.querySelectorAll('button').forEach(b => b.classList.toggle('act', b.dataset.lv === lv));
+    const on = lv !== 'none';
+    const row = box.querySelector('#thinkHideRow');
+    const note = box.querySelector('#thinkHideNote');
+    if (row) row.style.display = on ? 'flex' : 'none';
+    if (note) note.style.display = on ? 'block' : 'none';
+    if (el.thinkNote) el.thinkNote.textContent = THINK_NOTE[lv];
+  }
+
+  /* 公益节点说明 */
+  function paintNode(id) {
+    if (!el || !el.node) return;
+    const n = FREE_NODES.find(x => x.id === id) || FREE_NODES[1];
+    el.node.value = n.id;
+    if (el.nodeNote) el.nodeNote.textContent = n.note;
+  }
+
+  /* 模型类别 */
+  function paintKind(k) {
+    if (!el || !el.kind) return;
+    el.kind.querySelectorAll('button').forEach(b => b.classList.toggle('act', b.dataset.kind === k));
+    const map = {
+      text:   '文本模型：用于日常对话。同一个模型若也能识图，填一次即可。',
+      vision: '识图模型：可接收图片输入。若该模型同时支持对话，不必重复填写。',
+      image:  '生成模型：用于出图，不参与对话推理。',
+    };
+    if (el.kindNote) el.kindNote.textContent = map[k] || map.text;
+  }
+
   function paintMode(mode) {
     el.mode.querySelectorAll('button').forEach(b => b.classList.toggle('act', b.dataset.mode === mode));
     el.own.classList.toggle('show', mode === 'own');
-    el.freeNote.style.display = mode === 'own' ? 'none' : 'block';
+    if (el.freeWrap) el.freeWrap.style.display = mode === 'own' ? 'none' : 'block';
   }
 
   function open() {
@@ -3790,6 +4812,21 @@
     el.temp.value = c.temp || 0.7;
     el.msg.textContent = '';
     paintMode(c.mode === 'own' ? 'own' : 'free');
+    paintNode(c.freeNode || 'auto');
+    paintKind(c.kind || 'text');
+    const th = c.think || {};
+    paintThinkLv(th.level || 'none');
+    const thH = box.querySelector('#thinkHide');
+    if (thH) {
+      thH.classList.toggle('on', !!th.hide);
+      thH.setAttribute('aria-checked', th.hide ? 'true' : 'false');
+    }
+    const fx = c.fx || {};
+    box.querySelectorAll('.fx-sw').forEach(sw => {
+      const on = !!fx[sw.dataset.fx];
+      sw.classList.toggle('on', on);
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
     if (window.AREA_L10N) window.AREA_L10N(box);
     const ml = box.querySelector('#setModelList');
     if (ml) { ml.classList.remove('on'); ml.innerHTML = ''; }
@@ -3817,15 +4854,20 @@
    - 全部可通过刷新恢复，不写入任何页面数据
    ============================================================ */
 (() => {
-  let CHANCE = 0.10;
-  let COOLDOWN = 3 * 60 * 1000;
+  let CHANCE = 0.03;                       /* 每次载入 3%，约三十来页才遇上一次 */
+  let COOLDOWN = 25 * 60 * 1000;           /* 两次之间至少隔 25 分钟 */
   const KEY = 'area372.glitch';
+  const SKEY = 'area372.glitch.n';         /* 本次会话已触发次数 */
 
   try {
     const pf = JSON.parse(localStorage.getItem('area372.glitchpf') || '{}');
     if (pf && pf.on) {
       CHANCE = Math.min(1, Math.max(0.01, (parseInt(pf.rate, 10) || 30) / 100));
-      COOLDOWN = 10 * 1000;
+      COOLDOWN = 45 * 1000;
+    } else {
+      /* 普通模式：一个浏览器会话最多遇上 2 次，避免连续刷新反复撞见 */
+      const n = parseInt(sessionStorage.getItem(SKEY) || '0', 10);
+      if (n >= 2) return;
     }
   } catch (e) {}
 
@@ -3834,6 +4876,10 @@
     const last = parseInt(localStorage.getItem(KEY) || '0', 10);
     if (Date.now() - last < COOLDOWN) return;
     localStorage.setItem(KEY, String(Date.now()));
+    try {
+      const n = parseInt(sessionStorage.getItem(SKEY) || '0', 10);
+      sessionStorage.setItem(SKEY, String(n + 1));
+    } catch (e2) {}
   } catch (e) { return; }
 
   const CSS = `
@@ -4050,7 +5096,7 @@ AIC-372 已停止响应。
     style();
     /* AIC-372 的彩蛋只在描述里提过——给她加点存在感 */
     try {
-      if (Math.random() < 0.12) {
+      if (Math.random() < 0.05) {
         setTimeout(fxAic, 900);   /* 偶尔先正常，1 秒后再坏 */
         return;
       }

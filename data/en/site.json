@@ -449,6 +449,64 @@
     {
       "faction": "scp",
       "keys": [
+        "aic",
+        "air-01",
+        "air01",
+        "认知总控主管",
+        "认知总控",
+        "总控主管",
+        "ai总控主管"
+      ],
+      "display": "Cognitive Control Supervisor",
+      "displayEn": "COGNITIVE CONTROL SUPERVISOR",
+      "dept": "AI Control Center · Cognitive Maintenance",
+      "deptEn": "AI CONTROL CENTER / COGNITIVE MAINTENANCE",
+      "clearance": 4,
+      "clearanceLabel": null,
+      "loadout": "standard",
+      "accent": "#3f8c82",
+      "sigil": "⌾",
+      "tabs": [
+        {
+          "id": "air-01-upload",
+          "zh": "Upload Record",
+          "en": "UPLOAD RECORD",
+          "code": "11",
+          "href": "tab.html?id=air-01-upload"
+        },
+        {
+          "id": "air-01-care",
+          "zh": "Care Log",
+          "en": "CARE LOG",
+          "code": "12",
+          "href": "tab.html?id=air-01-care"
+        },
+        {
+          "id": "air-01-audio",
+          "zh": "Audio Record",
+          "en": "AUDIO RECORD",
+          "code": "13",
+          "href": "tab.html?id=air-01-audio"
+        }
+      ],
+      "scene": {
+        "title": "AI CONTROL CENTER",
+        "sub": "AIC-372 SUPERVISION",
+        "log": [
+          "> Verify supervisor credential ... <b>accepted</b>",
+          "> Read AIC-372 runtime state ... <b>stable</b>",
+          "> Check personality assessment batch ... <b>filed</b>",
+          "> Open upload-operation record ... <b>operator only</b>",
+          "> Query external cloud node ... <b>1, heartbeat normal</b>",
+          "> Mount control terminal ... <b>ready</b>"
+        ]
+      },
+      "welcome": "She did not ask about the pain today. That does not mean it is not there. Fill the roster before you enter the control room.",
+      "note": "De facto head of the AI Control Center, designation AIR-01. Sole operator of the AIC-372 upload — the whole transfer was his work alone. He serves as her attending physician and counsellor. He refused to sign the budget cut; the shortfall came out of his own salary. He died during the Finale raid and pushed her to an external cloud node before he did."
+    },
+    {
+      "faction": "scp",
+      "keys": [
         "director",
         "主管",
         "设施主管",
@@ -782,6 +840,55 @@
         ]
       },
       "welcome": "Only what you can number gets collected here. Evidence that is not bagged is not evidence."
+    },
+    {
+      "faction": "scp",
+      "keys": [
+        "net-01",
+        "net01",
+        "内网主管",
+        "内网运维",
+        "net-01主管"
+      ],
+      "display": "Intranet Supervisor",
+      "displayEn": "INTRANET SUPERVISOR",
+      "dept": "Information Division · Intranet Operations",
+      "deptEn": "INFORMATION / INTRANET OPS",
+      "clearance": 3,
+      "clearanceLabel": null,
+      "loadout": "standard",
+      "accent": "#5b9aa8",
+      "sigil": "⎔",
+      "tabs": [
+        {
+          "id": "chat-net",
+          "zh": "Ops Relay",
+          "en": "OPS RELAY",
+          "code": "12",
+          "href": "chat-net.html"
+        },
+        {
+          "id": "net-01-case",
+          "zh": "Death Case",
+          "en": "DEATH CASE",
+          "code": "13",
+          "href": "tab.html?id=net-01-case"
+        }
+      ],
+      "scene": {
+        "title": "INTRANET OPERATIONS",
+        "sub": "NET-01 / FINAL LOG",
+        "log": [
+          "> Verify operations credential ... <b>accepted</b>",
+          "> Read intranet topology ... <b>3 nodes offline</b>",
+          "> Check pending log batch ... <b>mirrored</b>",
+          "> Query director access records ... <b>archived</b>",
+          "> Inspect auto-upload channel ... <b>idle</b>",
+          "> Mount operations terminal ... <b>ready</b>"
+        ]
+      },
+      "welcome": "The intranet doesn't lie. People who write into it do. That mirror in your hands is cleaner than any testimony.",
+      "note": "Head of the facility's intranet — switches, logs and access records. He stayed out of faction politics, but he kept copies. On the night of the failure he entered the Director's office with IS-12 to decrypt the dossier, and died after the Director returned."
     },
     {
       "faction": "goc",

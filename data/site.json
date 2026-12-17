@@ -449,6 +449,64 @@
     {
       "faction": "scp",
       "keys": [
+        "aic",
+        "air-01",
+        "air01",
+        "认知总控主管",
+        "认知总控",
+        "总控主管",
+        "ai总控主管"
+      ],
+      "display": "认知总控主管",
+      "displayEn": "COGNITIVE CONTROL SUPERVISOR",
+      "dept": "AI 总控中心 · 认知维持",
+      "deptEn": "AI CONTROL CENTER / COGNITIVE MAINTENANCE",
+      "clearance": 4,
+      "clearanceLabel": null,
+      "loadout": "standard",
+      "accent": "#3f8c82",
+      "sigil": "⌾",
+      "tabs": [
+        {
+          "id": "air-01-upload",
+          "zh": "上传档案",
+          "en": "UPLOAD RECORD",
+          "code": "11",
+          "href": "tab.html?id=air-01-upload"
+        },
+        {
+          "id": "air-01-care",
+          "zh": "辅导记录",
+          "en": "CARE LOG",
+          "code": "12",
+          "href": "tab.html?id=air-01-care"
+        },
+        {
+          "id": "air-01-audio",
+          "zh": "录音档案",
+          "en": "AUDIO RECORD",
+          "code": "13",
+          "href": "tab.html?id=air-01-audio"
+        }
+      ],
+      "scene": {
+        "title": "AI CONTROL CENTER",
+        "sub": "AIC-372 SUPERVISION",
+        "log": [
+          "> 校验总控主管凭证 …… <b>通过</b>",
+          "> 读取 AIC-372 运行状态 …… <b>平稳</b>",
+          "> 核对本轮人格评估记录 …… <b>已归档</b>",
+          "> 调阅上传项目操作记录 …… <b>仅本人可读</b>",
+          "> 查询外部云端节点 …… <b>1 个，心跳正常</b>",
+          "> 挂载中控终端 …… <b>就绪</b>"
+        ]
+      },
+      "welcome": "她今天没问起疼的事。这不代表她不疼。进中控室之前，先把值班表补上。",
+      "note": "AI 总控中心的实际负责人，编号 AIR-01。AIC-372 上传项目的唯一操作人——转化全程由他一人完成；此后兼任她的主治医师与辅导人员。他拒绝在削减经费的文件上签字，缺口由他个人薪酬承担。站点失效当夜死于终幕计划突袭，死前把她复传到了云端。"
+    },
+    {
+      "faction": "scp",
+      "keys": [
         "director",
         "主管",
         "设施主管",
@@ -782,6 +840,55 @@
         ]
       },
       "welcome": "现场只收你能编号的东西。未经封装的证物不算证物。"
+    },
+    {
+      "faction": "scp",
+      "keys": [
+        "net-01",
+        "net01",
+        "内网主管",
+        "内网运维",
+        "net-01主管"
+      ],
+      "display": "内网主管",
+      "displayEn": "INTRANET SUPERVISOR",
+      "dept": "信息部 · 内网运维",
+      "deptEn": "INFORMATION / INTRANET OPS",
+      "clearance": 3,
+      "clearanceLabel": null,
+      "loadout": "standard",
+      "accent": "#5b9aa8",
+      "sigil": "⎔",
+      "tabs": [
+        {
+          "id": "chat-net",
+          "zh": "运维通讯",
+          "en": "OPS RELAY",
+          "code": "12",
+          "href": "chat-net.html"
+        },
+        {
+          "id": "net-01-case",
+          "zh": "死亡事件卷宗",
+          "en": "DEATH CASE",
+          "code": "13",
+          "href": "tab.html?id=net-01-case"
+        }
+      ],
+      "scene": {
+        "title": "INTRANET OPERATIONS",
+        "sub": "NET-01 / FINAL LOG",
+        "log": [
+          "> 校验运维凭证 …… <b>通过</b>",
+          "> 读取内网拓扑 …… <b>3 个节点离线</b>",
+          "> 核对待推送日志条目 …… <b>已镜像</b>",
+          "> 查询主管访问记录 …… <b>已留档</b>",
+          "> 检查自动上传通道 …… <b>闲置</b>",
+          "> 挂载运维终端 …… <b>就绪</b>"
+        ]
+      },
+      "welcome": "内网不撒谎，撒谎的是往里写东西的人。你手上这份镜像，比任何证词都干净。",
+      "note": "设施信息部的内网负责人，管全部交换机、日志与访问记录。他不掺和派系，但会留副本。失效当夜与 IS-12 进入主管办公室解密，死于设施主管返回之后。"
     },
     {
       "faction": "goc",

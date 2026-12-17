@@ -1,0 +1,216 @@
+{
+  "header": {
+    "code": "AREA-372/NET-01/RELAY",
+    "zh": "Intranet Supervisor · Operations Relay",
+    "en": "INTRANET SUPERVISOR · OPERATIONS RELAY",
+    "holder": "NET-01",
+    "note": "Auto-archived on the intranet supervisor's own terminal. Operations traffic bypasses the administrative server; recipients may recall messages, but the local copy survives until the next reformat. After NET-01's death the terminal was sealed with the hardware."
+  },
+  "caution": "Unedited terminal copy. Some timestamps drift by up to 40 seconds against the master clock. Read alongside AREA-372/CB-02 to reconstruct the final two hours.",
+  "threads": [
+    {
+      "id": "N-01",
+      "kind": "Final night",
+      "with": "Internal Security Agent IS-12",
+      "accent": "isa",
+      "risk": "High",
+      "title": "On the decryption in the Director's office",
+      "flag": "CB-02",
+      "summary": "After the lockdown the two went in. He opened the door; NET-01 started the threads. The log ends there.",
+      "msgs": [
+        {
+          "from": "them",
+          "name": "IS-12",
+          "t": "23:12",
+          "x": "Lockdown. Nobody honours his orders now."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "23:12",
+          "x": "Mm."
+        },
+        {
+          "from": "them",
+          "name": "IS-12",
+          "t": "23:13",
+          "x": "That thing you mentioned. Can you do it now."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "23:14",
+          "x": "Yes. The key is on the machine in his office. I've been sitting in it since July."
+        },
+        {
+          "from": "them",
+          "name": "IS-12",
+          "t": "23:14",
+          "x": "...since July?"
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "23:15",
+          "x": "Never touched it. Don't ask."
+        },
+        {
+          "from": "them",
+          "name": "IS-12",
+          "t": "23:16",
+          "x": "Fine. On my way. What about the door."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "23:16",
+          "x": "I'll open the B-side passage. Two minutes. Don't bring anyone."
+        },
+        {
+          "from": "them",
+          "name": "IS-12",
+          "t": "23:40",
+          "x": "Here. Anyone inside?"
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "23:40",
+          "x": "No. Threads are up. They fire at 23:41."
+        },
+        {
+          "from": "them",
+          "name": "IS-12",
+          "t": "23:41",
+          "x": "In. Don't drop the link."
+        }
+      ]
+    },
+    {
+      "id": "N-02",
+      "kind": "Before failure · management chain",
+      "with": "Facility Director Dr.████",
+      "accent": "finale",
+      "risk": "Critical",
+      "title": "Order to purge intranet access logs",
+      "flag": "Key",
+      "summary": "An order to clean the pre-June intranet logs, called routine. He logged it as scheduled, didn't do it, and mirrored that window instead.",
+      "msgs": [
+        {
+          "from": "them",
+          "name": "Dr.████",
+          "t": "██-██ 21:40",
+          "x": "Access logs before June. Clean them."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "21:47",
+          "x": "Archive or delete."
+        },
+        {
+          "from": "them",
+          "name": "Dr.████",
+          "t": "21:48",
+          "x": "Routine maintenance. Book it as archive."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "21:48",
+          "x": "And the delete."
+        },
+        {
+          "from": "them",
+          "name": "Dr.████",
+          "t": "21:55",
+          "x": "Your judgement."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "22:03",
+          "x": "Understood. Scheduled."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "22:04",
+          "x": "(not scheduled. mirrored.)"
+        }
+      ]
+    },
+    {
+      "id": "N-03",
+      "kind": "Before failure · cross-department",
+      "with": "Cognitive Control Supervisor AIR-01",
+      "accent": "isa",
+      "risk": "Medium",
+      "title": "Backup request after the AIC-372 budget cut",
+      "flag": "",
+      "summary": "After the budget cut the Cognitive Control Supervisor came for the hall's power and cooling figures. He handed over a read-only copy without a ticket.",
+      "msgs": [
+        {
+          "from": "them",
+          "name": "AIR-01",
+          "t": "██-██ 15:20",
+          "x": "Power and cooling for the hall. You keep those."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "15:31",
+          "x": "I keep the readings. Admin owns the books."
+        },
+        {
+          "from": "them",
+          "name": "AIR-01",
+          "t": "15:32",
+          "x": "A read-only copy is enough."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "15:44",
+          "x": "For what."
+        },
+        {
+          "from": "them",
+          "name": "AIR-01",
+          "t": "15:45",
+          "x": "They cut her budget and said the hall is fine. I want to see if it is."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "15:52",
+          "x": "..."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "15:58",
+          "x": "Sent. Not from me."
+        },
+        {
+          "from": "them",
+          "name": "AIR-01",
+          "t": "15:59",
+          "x": "Understood."
+        },
+        {
+          "from": "me",
+          "name": "NET-01",
+          "t": "16:02",
+          "x": "One more. Don't let her go down and come back up. When it drops, the pain is hers alone."
+        },
+        {
+          "from": "them",
+          "name": "AIR-01",
+          "t": "16:04",
+          "x": "I know."
+        }
+      ]
+    }
+  ]
+}

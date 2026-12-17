@@ -2,6 +2,59 @@
   "announce": {
     "versions": [
       {
+        "version": "1.6",
+        "title": "1.6 Update",
+        "badge": "RELEASE 1.6",
+        "subtitle": "AREA-372 Terminal · Bilingual, Identity Customisation & AIC Enhancements",
+        "date": "20██ ██ ██",
+        "lead": "This update adds bilingual support, identity customisation and faction skins, reworks the reasoning core settings and thinking chain, and fixes several portrait and loading issues.",
+        "sections": [
+          {
+            "h": "1. Bilingual",
+            "items": [
+              "Site interface, archive content and identity sign-in copy now switch between Chinese and English",
+              "Language switch lives in developer-mode settings; reload the page after switching"
+            ]
+          },
+          {
+            "h": "2. Identities & Factions",
+            "items": [
+              "47 identities each have their own sigil, accent colour, entry scene and welcome text",
+              "9 faction skins added, applied automatically by identity"
+            ]
+          },
+          {
+            "h": "3. Reasoning Core AIC-372",
+            "items": [
+              "Settings split into **API / Chat** tabs: model kind, public node, 12 API URL presets",
+              "New **thinking depth** with six levels; the thinking chain folds above the reply",
+              "New **hide thinking chain**: hides the UI only, the model still thinks",
+              "New **account awareness**: adjusts tone and address based on the signed-in identity",
+              "New **web lookup**, **longer replies**, **smart history**",
+              "Long-press message menu: copy / quote / retract / delete",
+              "Image input, vision and image-generation options stay hidden until enabled in developer mode"
+            ]
+          },
+          {
+            "h": "4. Scripts",
+            "items": [
+              "Script archive is now a standalone page without the site shell, visible to authorised users only",
+              "Card layout with placeholders for unbuilt entries"
+            ]
+          },
+          {
+            "h": "5. Fixes",
+            "items": [
+              "Fixed top-bar title and icons overlapping in portrait",
+              "Fixed loading screen clipping in landscape",
+              "Fixed changes not taking effect because the stylesheet lacked a version tag",
+              "Fixed some settings items failing to open on small screens"
+            ]
+          }
+        ],
+        "footer": "These are all changes in 1.6. See below for 1.5 and earlier."
+      },
+      {
         "version": "1.5",
         "title": "1.5 Update",
         "badge": "RELEASE 1.5",
@@ -146,9 +199,7 @@
             "h": "II. Script Catalogue",
             "items": [
               "The script catalogue is now a **standalone page**: it no longer inherits the site sidebar and top bar, keeping only the page name and clearance rating",
-              "The page is a card catalogue, one full-width card per script; entries not yet created show a \"not added\" placeholder",
-              "Currently **1** script: The 5K Script, marked as an alternate world line, with the body not yet wired in",
-              "The entry sits in the world-line selector at the bottom right of the splash screen, alongside \"standard version\" and \"5K\""
+              "The page is a card catalogue, one full-width card per script; entries not yet created show a \"not added\" placeholder"
             ]
           },
           {
@@ -240,8 +291,6 @@
           {
             "h": "V. Script Catalogue",
             "items": [
-              "New **world-line selector** at the bottom right of the splash screen, switching between \"standard version\" and \"5K\"",
-              "**5K** is marked in red with the note `(coming soon)` alongside",
               "The \"scripts\" directory is visible only to authorized users; it lists the titles and numbers of recorded footage and broadcast scripts, with **1 / 4** in use so far"
             ]
           },

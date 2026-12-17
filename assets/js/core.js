@@ -171,6 +171,8 @@ const AREA = (function () {
   function clearSession() {
     _mem = null;
     try { localStorage.removeItem(KEY); } catch (e) {}
+    /* 登出同时把世界观选择复位为「普通版本」，避免残留 5K 选中态 */
+    try { localStorage.setItem('area372.dom', 'normal'); } catch (e) {}
   }
 
   /* 会话是否存在（含内存退化副本） */
